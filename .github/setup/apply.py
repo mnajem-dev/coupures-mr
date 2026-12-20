@@ -57,11 +57,22 @@ def main(repo):
             except RuntimeError as err:
                 print("invitation impossible pour", login, ":", err)
 
-    titles = {i["title"] for i in paged(f"repos/{repo}/issues?state=all")}
+    existing_issues = {i["title"]: i for i in paged(f"repos/{repo}/issues?state=all")}
     for it in plan["issues"]:
-        if it["title"] in titles:
-            continue
         login = team.get(it["owner"], "")
+        found = existing_issues.get(it["title"])
+        if found:
+            # Relancer le script après l'acceptation des invitations attribue les tâches restées sans responsable.
+            if login and not found["assignees"]:
+                try:
+                    res = gh(f"repos/{repo}/issues/{found['number']}/assignees", "-X", "POST", data={"assignees": [login]})
+                    if any(a["login"].lower() == login.lower() for a in res["assignees"]):
+                        print("attribuée", it["title"], "→", login)
+                    else:
+                        print("en attente (invitation pas encore acceptée) :", login, "→", it["title"])
+                except RuntimeError as err:
+                    print("attribution impossible", it["title"], ":", err)
+            continue
         body = f"**Responsable :** {it['owner']}\n\n{it['body']}".strip()
         payload = {"title": it["title"], "body": body, "labels": it["labels"], "milestone": ms[it["milestone"]]}
         try:
