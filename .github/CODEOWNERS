@@ -1,0 +1,14 @@
+# Relecteurs demandés automatiquement sur chaque pull request
+/backend/apps/accounts/       @Nz-DEV1
+/backend/apps/incidents/      @kyrhm7
+/backend/apps/geo/            @itsoussamax1
+/backend/apps/stats/          @itsoussamax1
+/backend/apps/notifications/  @itsoussamax1
+/backend/apps/bot/            @mnajem-dev
+/backend/apps/realtime/       @mnajem-dev
+/backend/config/              @mnajem-dev
+/mobile/                      @Eminou122 @hassen24155
+/web/                         @abdallahi-abou-ba
+/docs/                        @mnajem-dev
+/docker-compose.yml           @mnajem-dev
+/.github/                     @mnajem-dev

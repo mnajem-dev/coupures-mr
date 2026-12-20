@@ -1,0 +1,26 @@
+name: Tâche
+description: Une fonctionnalité ou un travail à faire
+labels: []
+body:
+  - type: textarea
+    id: objectif
+    attributes:
+      label: Objectif
+      description: Ce qui doit marcher à la fin, en une ou deux phrases.
+    validations:
+      required: true
+  - type: textarea
+    id: criteres
+    attributes:
+      label: Critères de fin
+      description: Comment on sait que c'est fini.
+      value: |
+        - [ ]
+        - [ ]
+    validations:
+      required: true
+  - type: input
+    id: routes
+    attributes:
+      label: Routes du contrat concernées
+      placeholder: "ex. 20, 21, 22"

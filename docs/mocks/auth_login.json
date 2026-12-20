@@ -1,0 +1,15 @@
+{
+  "user": {
+    "id": 12,
+    "phone": "+22236000000",
+    "full_name": "Aicha Mint Ahmed",
+    "role": "citizen",
+    "operator": null,
+    "language": "ar",
+    "reliability": 1.0,
+    "is_blocked": false,
+    "created_at": "2026-12-24T09:12:00Z"
+  },
+  "access": "eyJ...exemple-de-jeton-d-acces",
+  "refresh": "eyJ...exemple-de-jeton-de-rafraichissement"
+}

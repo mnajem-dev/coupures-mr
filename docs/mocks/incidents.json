@@ -1,0 +1,41 @@
+{
+  "count": 2,
+  "next": null,
+  "previous": null,
+  "results": [
+    {
+      "id": 88,
+      "type": "power",
+      "status": "confirmed",
+      "severity": "medium",
+      "neighborhood": { "id": 1, "name": "Tevragh Zeina" },
+      "center": { "lat": 18.1015, "lng": -15.979 },
+      "reports_count": 4,
+      "still_out_count": 6,
+      "restored_count": 0,
+      "assigned_agent": null,
+      "scheduled_outage_id": null,
+      "started_at": "2026-12-24T20:01:00Z",
+      "estimated_end_at": "2026-12-24T22:10:00Z",
+      "resolved_at": null,
+      "my_confirmation": "still_out"
+    },
+    {
+      "id": 91,
+      "type": "water",
+      "status": "in_progress",
+      "severity": "high",
+      "neighborhood": { "id": 5, "name": "Arafat" },
+      "center": { "lat": 18.0503, "lng": -15.9561 },
+      "reports_count": 11,
+      "still_out_count": 14,
+      "restored_count": 1,
+      "assigned_agent": { "id": 3, "full_name": "Agent SNDE Arafat" },
+      "scheduled_outage_id": null,
+      "started_at": "2026-12-24T07:30:00Z",
+      "estimated_end_at": null,
+      "resolved_at": null,
+      "my_confirmation": null
+    }
+  ]
+}

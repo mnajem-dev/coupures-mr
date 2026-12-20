@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "invalid_transition",
+    "message": "Un incident résolu ne peut pas être pris en charge.",
+    "fields": {}
+  }
+}

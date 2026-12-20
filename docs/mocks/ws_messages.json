@@ -1,0 +1,5 @@
+[
+  { "event": "incident.created", "data": { "id": 92, "type": "power", "status": "reported", "reports_count": 1, "center": { "lat": 18.093, "lng": -15.955 } } },
+  { "event": "incident.updated", "data": { "id": 88, "status": "in_progress", "reports_count": 5, "center": { "lat": 18.1015, "lng": -15.979 } } },
+  { "event": "incident.resolved", "data": { "id": 91, "status": "resolved" } }
+]

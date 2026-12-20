@@ -1,0 +1,560 @@
+{
+  "labels": [
+    {
+      "name": "backend",
+      "color": "1d76db",
+      "description": "API Django"
+    },
+    {
+      "name": "mobile",
+      "color": "0e8a16",
+      "description": "App Expo"
+    },
+    {
+      "name": "web",
+      "color": "5319e7",
+      "description": "Dashboard React"
+    },
+    {
+      "name": "data",
+      "color": "fbca04",
+      "description": "PostGIS, regroupement, stats"
+    },
+    {
+      "name": "devops",
+      "color": "c5def5",
+      "description": "Git, Docker, CI"
+    },
+    {
+      "name": "docs",
+      "color": "d4c5f9",
+      "description": "Documentation, rapport"
+    },
+    {
+      "name": "bug",
+      "color": "d73a4a",
+      "description": "Quelque chose ne marche pas"
+    },
+    {
+      "name": "contrat-api",
+      "color": "b60205",
+      "description": "Changement du contrat d'API"
+    },
+    {
+      "name": "niveau-1",
+      "color": "0b3d91",
+      "description": "Le cœur (obligatoire)"
+    },
+    {
+      "name": "niveau-2",
+      "color": "1b8a8f",
+      "description": "Ce qui rend le projet solide"
+    },
+    {
+      "name": "niveau-3",
+      "color": "b07b00",
+      "description": "Bonus"
+    }
+  ],
+  "milestones": [
+    {
+      "title": "Phase 0 — Préparation",
+      "due_on": "2026-12-23T23:59:59Z",
+      "description": "Contrat d'API et modèle de données figés"
+    },
+    {
+      "title": "Niveau 1 — Le cœur",
+      "due_on": "2026-12-31T23:59:59Z",
+      "description": "Démo interne : signaler une coupure sur le mobile, la voir sur la carte"
+    },
+    {
+      "title": "Niveau 2 — Solide",
+      "due_on": "2027-01-07T23:59:59Z",
+      "description": "Démo interne du niveau 2"
+    },
+    {
+      "title": "Niveau 3 — Bonus",
+      "due_on": "2027-01-13T23:59:59Z",
+      "description": "Gel du code le 13 janvier"
+    },
+    {
+      "title": "Finition",
+      "due_on": "2027-01-18T23:59:59Z",
+      "description": "Tests, rapport, répétition le 17, rendu le 18"
+    }
+  ],
+  "issues": [
+    {
+      "title": "Créer le tableau GitHub Projects et les règles du dépôt",
+      "owner": "Mouhamed",
+      "milestone": "Phase 0 — Préparation",
+      "labels": [
+        "devops"
+      ],
+      "body": "Tableau avec les colonnes À faire / En cours / En relecture / Terminé, protection de `main` (PR + 1 approbation), invitation des membres.\n\nVoir `docs/api-contract.md` et le document partagé du contrat."
+    },
+    {
+      "title": "Valider le contrat d'API et le modèle de données en groupe",
+      "owner": "Mouhamed",
+      "milestone": "Phase 0 — Préparation",
+      "labels": [
+        "docs"
+      ],
+      "body": "Réunion du groupe, réponses aux 4 questions ouvertes du document, gel le 23 décembre.\n\nVoir `docs/api-contract.md` et le document partagé du contrat."
+    },
+    {
+      "title": "Vérifier que `docker compose up` marche chez chaque membre",
+      "owner": "Mouhamed",
+      "milestone": "Phase 0 — Préparation",
+      "labels": [
+        "devops"
+      ],
+      "body": "Chaque membre lance PostGIS, Redis et l'API, puis `migrate`. Noter les problèmes Windows dans le README.\n\nVoir `docs/api-contract.md` et le document partagé du contrat."
+    },
+    {
+      "title": "Trouver ou dessiner les contours des quartiers de Nouakchott",
+      "owner": "Oussama",
+      "milestone": "Phase 0 — Préparation",
+      "labels": [
+        "data"
+      ],
+      "body": "Source des contours (ou dessin à la main dans l'admin Django) et commande de chargement `load_neighborhoods`. Bloquant pour tout le reste.\n\nVoir `docs/api-contract.md` et le document partagé du contrat."
+    },
+    {
+      "title": "Maquettes de l'app mobile",
+      "owner": "Eminou",
+      "milestone": "Phase 0 — Préparation",
+      "labels": [
+        "mobile"
+      ],
+      "body": "Écrans : carte, signalement, détail d'un incident. À faire avec Hassen pour la navigation commune.\n\nVoir `docs/api-contract.md` et le document partagé du contrat."
+    },
+    {
+      "title": "Maquettes mobile : comptes, abonnements, notifications",
+      "owner": "Hassen",
+      "milestone": "Phase 0 — Préparation",
+      "labels": [
+        "mobile"
+      ],
+      "body": "Écrans : inscription, connexion, profil, abonnements. Structure des dossiers et navigation fixées avec Eminou.\n\nVoir `docs/api-contract.md` et le document partagé du contrat."
+    },
+    {
+      "title": "Maquettes du dashboard web",
+      "owner": "Abdellahi",
+      "milestone": "Phase 0 — Préparation",
+      "labels": [
+        "web"
+      ],
+      "body": "Écrans : liste et carte des incidents, actions des agents, modération, statistiques.\n\nVoir `docs/api-contract.md` et le document partagé du contrat."
+    },
+    {
+      "title": "Inscription, connexion, jetons JWT, profil",
+      "owner": "Nane",
+      "milestone": "Niveau 1 — Le cœur",
+      "labels": [
+        "backend",
+        "niveau-1"
+      ],
+      "body": "Connexion par téléphone et mot de passe, réponse avec `user`, `access`, `refresh`.\n\n**Routes du contrat :** 1, 2, 3, 4, 5\n\nVoir `docs/api-contract.md` et le document partagé du contrat."
+    },
+    {
+      "title": "Rôles et permissions (citoyen, agent, modérateur, admin)",
+      "owner": "Nane",
+      "milestone": "Niveau 1 — Le cœur",
+      "labels": [
+        "backend",
+        "niveau-1"
+      ],
+      "body": "Classes de permission DRF réutilisables par tout le backend.\n\nVoir `docs/api-contract.md` et le document partagé du contrat."
+    },
+    {
+      "title": "Documentation Swagger de l'API",
+      "owner": "Nane",
+      "milestone": "Niveau 1 — Le cœur",
+      "labels": [
+        "backend",
+        "docs",
+        "niveau-1"
+      ],
+      "body": "`/api/docs/` à jour avec des exemples.\n\nVoir `docs/api-contract.md` et le document partagé du contrat."
+    },
+    {
+      "title": "Créer un signalement (avec client_id et photo)",
+      "owner": "Khyarhom",
+      "milestone": "Niveau 1 — Le cœur",
+      "labels": [
+        "backend",
+        "niveau-1"
+      ],
+      "body": "Réponse 200 si le `client_id` existe déjà, limite 5 par heure.\n\n**Routes du contrat :** 20, 21, 22\n\nVoir `docs/api-contract.md` et le document partagé du contrat."
+    },
+    {
+      "title": "Liste et détail des incidents, « Moi aussi » et « C'est revenu »",
+      "owner": "Khyarhom",
+      "milestone": "Niveau 1 — Le cœur",
+      "labels": [
+        "backend",
+        "niveau-1"
+      ],
+      "body": "Inclure `still_out_count`, `restored_count`, `my_confirmation`.\n\n**Routes du contrat :** 23, 24, 25, 26\n\nVoir `docs/api-contract.md` et le document partagé du contrat."
+    },
+    {
+      "title": "Changer le statut d'un incident (cycle de vie)",
+      "owner": "Khyarhom",
+      "milestone": "Niveau 1 — Le cœur",
+      "labels": [
+        "backend",
+        "niveau-1"
+      ],
+      "body": "Utiliser `Incident.can_transition_to`, écrire un `IncidentEvent`, 409 sinon.\n\n**Routes du contrat :** 27\n\nVoir `docs/api-contract.md` et le document partagé du contrat."
+    },
+    {
+      "title": "Quartiers : liste, détail, localiser un point",
+      "owner": "Oussama",
+      "milestone": "Niveau 1 — Le cœur",
+      "labels": [
+        "backend",
+        "data",
+        "niveau-1"
+      ],
+      "body": "\n\n**Routes du contrat :** 14, 15, 16\n\nVoir `docs/api-contract.md` et le document partagé du contrat."
+    },
+    {
+      "title": "Carte des incidents en GeoJSON",
+      "owner": "Oussama",
+      "milestone": "Niveau 1 — Le cœur",
+      "labels": [
+        "backend",
+        "data",
+        "niveau-1"
+      ],
+      "body": "\n\n**Routes du contrat :** 19\n\nVoir `docs/api-contract.md` et le document partagé du contrat."
+    },
+    {
+      "title": "Script de données de démo réalistes",
+      "owner": "Oussama",
+      "milestone": "Niveau 1 — Le cœur",
+      "labels": [
+        "data",
+        "niveau-1"
+      ],
+      "body": "Commande `seed_demo` : utilisateurs, signalements et incidents répartis sur les quartiers.\n\nVoir `docs/api-contract.md` et le document partagé du contrat."
+    },
+    {
+      "title": "Écran de signalement",
+      "owner": "Eminou",
+      "milestone": "Niveau 1 — Le cœur",
+      "labels": [
+        "mobile",
+        "niveau-1"
+      ],
+      "body": "Type, GPS ou choix du quartier, photo, commentaire. `client_id` créé au moment de l'appui.\n\nVoir `docs/api-contract.md` et le document partagé du contrat."
+    },
+    {
+      "title": "Carte des incidents",
+      "owner": "Eminou",
+      "milestone": "Niveau 1 — Le cœur",
+      "labels": [
+        "mobile",
+        "niveau-1"
+      ],
+      "body": "Couleur selon la gravité, filtres eau / électricité, détail au toucher.\n\nVoir `docs/api-contract.md` et le document partagé du contrat."
+    },
+    {
+      "title": "Connexion, inscription et profil",
+      "owner": "Hassen",
+      "milestone": "Niveau 1 — Le cœur",
+      "labels": [
+        "mobile",
+        "niveau-1"
+      ],
+      "body": "Stockage sécurisé des jetons, rafraîchissement automatique.\n\nVoir `docs/api-contract.md` et le document partagé du contrat."
+    },
+    {
+      "title": "Arabe et français, affichage de droite à gauche",
+      "owner": "Hassen",
+      "milestone": "Niveau 1 — Le cœur",
+      "labels": [
+        "mobile",
+        "niveau-1"
+      ],
+      "body": "i18next, choix de la langue au premier lancement, RTL dès le départ.\n\nVoir `docs/api-contract.md` et le document partagé du contrat."
+    },
+    {
+      "title": "Dashboard : connexion et liste des incidents",
+      "owner": "Abdellahi",
+      "milestone": "Niveau 1 — Le cœur",
+      "labels": [
+        "web",
+        "niveau-1"
+      ],
+      "body": "Filtres par statut, type et quartier.\n\n**Routes du contrat :** 2, 3, 4, 23, 24\n\nVoir `docs/api-contract.md` et le document partagé du contrat."
+    },
+    {
+      "title": "Démo interne du niveau 1 (31 décembre)",
+      "owner": "Mouhamed",
+      "milestone": "Niveau 1 — Le cœur",
+      "labels": [
+        "devops",
+        "niveau-1"
+      ],
+      "body": "Signaler une coupure sur le mobile et la voir sur la carte et le dashboard.\n\nVoir `docs/api-contract.md` et le document partagé du contrat."
+    },
+    {
+      "title": "Regroupement automatique des signalements (DBSCAN)",
+      "owner": "Oussama",
+      "milestone": "Niveau 2 — Solide",
+      "labels": [
+        "backend",
+        "data",
+        "niveau-2"
+      ],
+      "body": "Même type, moins de 500 m, moins de 2 h. Passage auto à `confirmed` au seuil.\n\nVoir `docs/api-contract.md` et le document partagé du contrat."
+    },
+    {
+      "title": "Notifications : envoi par Celery et Expo Push",
+      "owner": "Oussama",
+      "milestone": "Niveau 2 — Solide",
+      "labels": [
+        "backend",
+        "data",
+        "niveau-2"
+      ],
+      "body": "Début et fin de coupure pour les abonnés.\n\n**Routes du contrat :** 36, 37, 38\n\nVoir `docs/api-contract.md` et le document partagé du contrat."
+    },
+    {
+      "title": "Appareils et abonnements",
+      "owner": "Nane",
+      "milestone": "Niveau 2 — Solide",
+      "labels": [
+        "backend",
+        "niveau-2"
+      ],
+      "body": "\n\n**Routes du contrat :** 6, 7, 8, 9, 10, 11\n\nVoir `docs/api-contract.md` et le document partagé du contrat."
+    },
+    {
+      "title": "Administration des utilisateurs",
+      "owner": "Nane",
+      "milestone": "Niveau 2 — Solide",
+      "labels": [
+        "backend",
+        "niveau-2"
+      ],
+      "body": "\n\n**Routes du contrat :** 12, 13\n\nVoir `docs/api-contract.md` et le document partagé du contrat."
+    },
+    {
+      "title": "Coupures programmées",
+      "owner": "Khyarhom",
+      "milestone": "Niveau 2 — Solide",
+      "labels": [
+        "backend",
+        "niveau-2"
+      ],
+      "body": "Annulation : prévenir les abonnés.\n\n**Routes du contrat :** 28, 29, 30, 31, 32\n\nVoir `docs/api-contract.md` et le document partagé du contrat."
+    },
+    {
+      "title": "Modération et anti-abus",
+      "owner": "Khyarhom",
+      "milestone": "Niveau 2 — Solide",
+      "labels": [
+        "backend",
+        "niveau-2"
+      ],
+      "body": "Rejet, blocage, baisse du score de fiabilité.\n\n**Routes du contrat :** 33, 34, 35\n\nVoir `docs/api-contract.md` et le document partagé du contrat."
+    },
+    {
+      "title": "Mode hors ligne (file d'attente des signalements)",
+      "owner": "Eminou",
+      "milestone": "Niveau 2 — Solide",
+      "labels": [
+        "mobile",
+        "niveau-2"
+      ],
+      "body": "Envoi automatique au retour du réseau, sans doublon grâce au `client_id`.\n\nVoir `docs/api-contract.md` et le document partagé du contrat."
+    },
+    {
+      "title": "Abonnements aux quartiers et notifications push",
+      "owner": "Hassen",
+      "milestone": "Niveau 2 — Solide",
+      "labels": [
+        "mobile",
+        "niveau-2"
+      ],
+      "body": "Enregistrer le jeton Expo (route 6), écran des abonnements et des notifications.\n\nVoir `docs/api-contract.md` et le document partagé du contrat."
+    },
+    {
+      "title": "Dashboard : carte, actions des agents, modération",
+      "owner": "Abdellahi",
+      "milestone": "Niveau 2 — Solide",
+      "labels": [
+        "web",
+        "niveau-2"
+      ],
+      "body": "\n\n**Routes du contrat :** 19, 27, 33, 34, 35\n\nVoir `docs/api-contract.md` et le document partagé du contrat."
+    },
+    {
+      "title": "Dashboard : coupures programmées",
+      "owner": "Abdellahi",
+      "milestone": "Niveau 2 — Solide",
+      "labels": [
+        "web",
+        "niveau-2"
+      ],
+      "body": "\n\n**Routes du contrat :** 28, 29, 30, 31, 32\n\nVoir `docs/api-contract.md` et le document partagé du contrat."
+    },
+    {
+      "title": "Démo interne du niveau 2 (7 janvier)",
+      "owner": "Mouhamed",
+      "milestone": "Niveau 2 — Solide",
+      "labels": [
+        "devops",
+        "niveau-2"
+      ],
+      "body": "\n\nVoir `docs/api-contract.md` et le document partagé du contrat."
+    },
+    {
+      "title": "Statistiques et export CSV",
+      "owner": "Oussama",
+      "milestone": "Niveau 3 — Bonus",
+      "labels": [
+        "backend",
+        "data",
+        "niveau-3"
+      ],
+      "body": "\n\n**Routes du contrat :** 39, 40, 41, 42\n\nVoir `docs/api-contract.md` et le document partagé du contrat."
+    },
+    {
+      "title": "Estimation de la durée d'une coupure",
+      "owner": "Oussama",
+      "milestone": "Niveau 3 — Bonus",
+      "labels": [
+        "backend",
+        "data",
+        "niveau-3"
+      ],
+      "body": "Modèle simple sur l'historique, avec un niveau de confiance.\n\n**Routes du contrat :** 43\n\nVoir `docs/api-contract.md` et le document partagé du contrat."
+    },
+    {
+      "title": "Temps réel : WebSocket des incidents",
+      "owner": "Mouhamed",
+      "milestone": "Niveau 3 — Bonus",
+      "labels": [
+        "backend",
+        "niveau-3"
+      ],
+      "body": "Appeler `broadcast()` à chaque changement d'incident.\n\nVoir `docs/api-contract.md` et le document partagé du contrat."
+    },
+    {
+      "title": "Bot Telegram",
+      "owner": "Mouhamed",
+      "milestone": "Niveau 3 — Bonus",
+      "labels": [
+        "backend",
+        "niveau-3"
+      ],
+      "body": "Lier un compte par code, signaler par message.\n\n**Routes du contrat :** 44, 45\n\nVoir `docs/api-contract.md` et le document partagé du contrat."
+    },
+    {
+      "title": "Dashboard : graphiques de statistiques",
+      "owner": "Abdellahi",
+      "milestone": "Niveau 3 — Bonus",
+      "labels": [
+        "web",
+        "niveau-3"
+      ],
+      "body": "\n\n**Routes du contrat :** 39, 40, 41\n\nVoir `docs/api-contract.md` et le document partagé du contrat."
+    },
+    {
+      "title": "Mobile : finitions de la carte (temps réel)",
+      "owner": "Eminou",
+      "milestone": "Niveau 3 — Bonus",
+      "labels": [
+        "mobile",
+        "niveau-3"
+      ],
+      "body": "Mise à jour de la carte par WebSocket.\n\nVoir `docs/api-contract.md` et le document partagé du contrat."
+    },
+    {
+      "title": "Mobile : finitions de l'interface",
+      "owner": "Hassen",
+      "milestone": "Niveau 3 — Bonus",
+      "labels": [
+        "mobile",
+        "niveau-3"
+      ],
+      "body": "\n\nVoir `docs/api-contract.md` et le document partagé du contrat."
+    },
+    {
+      "title": "Tests de l'API et corrections",
+      "owner": "Nane",
+      "milestone": "Finition",
+      "labels": [
+        "backend"
+      ],
+      "body": "\n\nVoir `docs/api-contract.md` et le document partagé du contrat."
+    },
+    {
+      "title": "Tests des incidents et corrections",
+      "owner": "Khyarhom",
+      "milestone": "Finition",
+      "labels": [
+        "backend"
+      ],
+      "body": "\n\nVoir `docs/api-contract.md` et le document partagé du contrat."
+    },
+    {
+      "title": "Données de démo finales",
+      "owner": "Oussama",
+      "milestone": "Finition",
+      "labels": [
+        "data"
+      ],
+      "body": "Données réalistes pour la soutenance.\n\nVoir `docs/api-contract.md` et le document partagé du contrat."
+    },
+    {
+      "title": "Tests sur vrais téléphones Android",
+      "owner": "Eminou",
+      "milestone": "Finition",
+      "labels": [
+        "mobile"
+      ],
+      "body": "\n\nVoir `docs/api-contract.md` et le document partagé du contrat."
+    },
+    {
+      "title": "Tests sur vrais téléphones : comptes et notifications",
+      "owner": "Hassen",
+      "milestone": "Finition",
+      "labels": [
+        "mobile"
+      ],
+      "body": "\n\nVoir `docs/api-contract.md` et le document partagé du contrat."
+    },
+    {
+      "title": "Tests et corrections du dashboard",
+      "owner": "Abdellahi",
+      "milestone": "Finition",
+      "labels": [
+        "web"
+      ],
+      "body": "\n\nVoir `docs/api-contract.md` et le document partagé du contrat."
+    },
+    {
+      "title": "Rapport du projet",
+      "owner": "Mouhamed",
+      "milestone": "Finition",
+      "labels": [
+        "docs"
+      ],
+      "body": "\n\nVoir `docs/api-contract.md` et le document partagé du contrat."
+    },
+    {
+      "title": "Répétition de la soutenance (17 janvier)",
+      "owner": "Mouhamed",
+      "milestone": "Finition",
+      "labels": [
+        "docs"
+      ],
+      "body": "Scénario de démo : voir le PDF de présentation, section 6.\n\nVoir `docs/api-contract.md` et le document partagé du contrat."
+    }
+  ]
+}

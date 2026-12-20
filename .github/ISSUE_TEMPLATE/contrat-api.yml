@@ -1,0 +1,29 @@
+name: Changement du contrat d'API
+description: Proposer de modifier une route ou un format après le gel du 23 décembre
+labels: ["contrat-api"]
+body:
+  - type: input
+    id: route
+    attributes:
+      label: Route concernée
+      placeholder: "ex. 20 POST /reports"
+    validations:
+      required: true
+  - type: textarea
+    id: changement
+    attributes:
+      label: Changement proposé
+      description: Avant / après, avec un exemple JSON.
+    validations:
+      required: true
+  - type: textarea
+    id: raison
+    attributes:
+      label: Pourquoi
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Qui doit modifier son code
+      description: Backend, mobile, web ? Mouhamed décide, puis docs/ et les mocks sont mis à jour.
