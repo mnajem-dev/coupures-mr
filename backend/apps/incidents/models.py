@@ -50,7 +50,7 @@ class Incident(models.Model):
 
     # Transitions autorisées (voir « Cycle de vie d'un incident » dans le contrat)
     TRANSITIONS = {
-        Status.REPORTED: {Status.CONFIRMED, Status.RESOLVED, Status.REJECTED},
+        Status.REPORTED: {Status.CONFIRMED, Status.REJECTED},
         Status.CONFIRMED: {Status.IN_PROGRESS, Status.RESOLVED, Status.REJECTED},
         Status.IN_PROGRESS: {Status.RESOLVED, Status.REJECTED},
         Status.RESOLVED: set(),
