@@ -12,7 +12,7 @@ from django.urls import path  # noqa: F401
 #   4  GET    /auth/me
 #   5  PATCH  /auth/me
 #   6  POST   /devices
-#   7  DELETE /devices/{expo_token}
+#   7  DELETE /devices/{id}
 #   8  GET    /subscriptions
 #   9  POST   /subscriptions
 #   10 PATCH  /subscriptions/{id}
