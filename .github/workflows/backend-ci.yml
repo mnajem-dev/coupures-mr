@@ -1,8 +1,9 @@
 name: Backend CI
 
 on:
+  # Sans filtre de chemins : la vérification « test » est obligatoire pour fusionner,
+  # elle doit donc tourner sur toutes les PR (docs, mobile, web compris).
   pull_request:
-    paths: ["backend/**", ".github/workflows/backend-ci.yml"]
   push:
     branches: [main]
     paths: ["backend/**", ".github/workflows/backend-ci.yml"]
