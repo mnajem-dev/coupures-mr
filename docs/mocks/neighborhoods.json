@@ -1,7 +1,7 @@
 [
-  { "id": 1, "name": "Tevragh Zeina", "moughataa": "Tevragh Zeina", "center": { "lat": 18.1015, "lng": -15.979 } },
-  { "id": 2, "name": "Ksar", "moughataa": "Ksar", "center": { "lat": 18.093, "lng": -15.955 } },
-  { "id": 3, "name": "Sebkha", "moughataa": "Sebkha", "center": { "lat": 18.073, "lng": -15.98 } },
-  { "id": 4, "name": "Teyarett", "moughataa": "Teyarett", "center": { "lat": 18.122, "lng": -15.95 } },
-  { "id": 5, "name": "Arafat", "moughataa": "Arafat", "center": { "lat": 18.05, "lng": -15.955 } }
+  { "id": 1, "name": "Tevragh Zeina", "moughataa": "Tevragh Zeina", "city": "Nouakchott", "center": { "lat": 18.1015, "lng": -15.979 } },
+  { "id": 2, "name": "Ksar", "moughataa": "Ksar", "city": "Nouakchott", "center": { "lat": 18.093, "lng": -15.955 } },
+  { "id": 3, "name": "Sebkha", "moughataa": "Sebkha", "city": "Nouakchott", "center": { "lat": 18.073, "lng": -15.98 } },
+  { "id": 4, "name": "Teyarett", "moughataa": "Teyarett", "city": "Nouakchott", "center": { "lat": 18.122, "lng": -15.95 } },
+  { "id": 5, "name": "Arafat", "moughataa": "Arafat", "city": "Nouakchott", "center": { "lat": 18.05, "lng": -15.955 } }
 ]

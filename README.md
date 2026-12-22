@@ -9,9 +9,9 @@ Projet de module — Supnum, Licence 3 DSI — groupe de 7 membres — **rendu l
 - **Dashboard web** (agents, modérateurs, admins) : React
 - **Bot** : Telegram (bonus)
 
-> Le modèle de données et le contrat d'API de référence sont dans le document partagé
-> « Coupures.mr — Modèle de données et contrat d'API ». Une copie de travail est dans [`docs/`](docs/).
-> Après le **23 décembre**, le contrat est figé : tout changement passe par une issue avec l'étiquette `contrat-api`.
+> Le modèle de données et le contrat d'API de référence sont dans [`docs/api-contract.md`](docs/api-contract.md),
+> copie complète du document « Coupures.mr — Modèle de données et contrat d'API ».
+> Depuis le **22 décembre**, le contrat est figé (v1.0) : tout changement passe par une issue avec l'étiquette `contrat-api`.
 
 ## Équipe
 
@@ -67,7 +67,7 @@ Le mobile et le web n'ont pas besoin du backend pour commencer : ils utilisent l
 
 | Phase | Dates | Jalon |
 | --- | --- | --- |
-| 0. Préparation | 20 – 23 déc. | Contrat d'API figé le 23 déc. |
+| 0. Préparation | 20 – 23 déc. | Contrat d'API figé le 22 déc. (v1.0) |
 | 1. Niveau 1 : le cœur | 24 – 31 déc. | Démo interne le 31 déc. |
 | 2. Niveau 2 : solide | 1 – 7 janv. | Démo interne le 7 janv. |
 | 3. Niveau 3 : bonus | 8 – 13 janv. | **Gel du code le 13 janv.** |

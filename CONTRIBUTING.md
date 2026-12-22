@@ -53,11 +53,11 @@ Relecteurs conseillés :
 | web (Abdellahi) | Mouhamed |
 | docker, CI, bot, temps réel (Mouhamed) | Nane |
 
-## 5. Le contrat d'API est figé le 23 décembre
+## 5. Le contrat d'API est figé depuis le 22 décembre (v1.0)
 
 - Le backend respecte exactement les routes et les formats de `docs/api-contract.md`.
 - Le mobile et le web codent avec les fausses données de `docs/mocks/` en attendant le backend.
-- Un changement du contrat après le 23 décembre : ouvrez une issue avec le modèle « Changement du contrat d'API ». Mouhamed décide, puis le document, `docs/` et les mocks sont mis à jour dans la même PR.
+- Un changement du contrat : ouvrez une issue avec le modèle « Changement du contrat d'API ». Mouhamed décide, puis `docs/api-contract.md` et les mocks sont mis à jour dans la même PR.
 
 ## 6. Gel du code le 13 janvier
 

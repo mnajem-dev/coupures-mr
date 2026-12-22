@@ -1,5 +1,5 @@
 name: Changement du contrat d'API
-description: Proposer de modifier une route ou un format après le gel du 23 décembre
+description: Proposer de modifier une route ou un format après le gel du 22 décembre (v1.0)
 labels: ["contrat-api"]
 body:
   - type: input
