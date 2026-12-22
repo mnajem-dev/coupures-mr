@@ -1,6 +1,6 @@
 # Relecteurs demandés automatiquement sur chaque pull request
 /backend/apps/accounts/       @Nz-DEV1
-/backend/apps/incidents/      @kyrhm7
+/backend/apps/incidents/      @kyrhm
 /backend/apps/geo/            @itsoussamax1
 /backend/apps/stats/          @itsoussamax1
 /backend/apps/notifications/  @itsoussamax1
