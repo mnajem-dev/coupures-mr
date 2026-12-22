@@ -1,0 +1,78 @@
+/* Généré par design/build_tokens.py à partir de design/tokens.json. Ne pas modifier à la main. */
+
+:root,
+[data-theme="light"] {
+  --surface: #f7f8fa;
+  --surface-raised: #ffffff;
+  --border: #d5dae3;
+  --ink: #14213d;
+  --ink-muted: #5b6270;
+  --brand: #14213d;
+  --on-brand: #ffffff;
+  --power: #b07b00;
+  --power-text: #8a5a00;
+  --power-tint: #fdf1cc;
+  --water: #1b8a8f;
+  --water-text: #126266;
+  --water-tint: #d7f0f1;
+  --status-reported: #4a505c;
+  --status-reported-bg: #eceef2;
+  --status-confirmed: #9a4408;
+  --status-confirmed-bg: #fdebd3;
+  --status-in-progress: #1d4ed8;
+  --status-in-progress-bg: #dee7fd;
+  --status-resolved: #1a6b44;
+  --status-resolved-bg: #d9f2e5;
+  --status-rejected: #b42318;
+  --status-rejected-bg: #fbe1de;
+  --focus: #2f6feb;
+  --shadow-card: 0 1px 2px #14213d14, 0 2px 8px #14213d0f;
+}
+[data-theme="dark"] {
+  --surface: #0f1524;
+  --surface-raised: #182036;
+  --border: #2b3550;
+  --ink: #eef1f7;
+  --ink-muted: #a3acbd;
+  --brand: #8fa8e0;
+  --on-brand: #0f1524;
+  --power: #f5b92e;
+  --power-text: #f5b92e;
+  --power-tint: #3a2e0c;
+  --water: #3fb8bd;
+  --water-text: #5cc8cc;
+  --water-tint: #0e3436;
+  --status-reported: #c2c9d6;
+  --status-reported-bg: #262e44;
+  --status-confirmed: #f8b15a;
+  --status-confirmed-bg: #3d2610;
+  --status-in-progress: #9db8fa;
+  --status-in-progress-bg: #1b2a55;
+  --status-resolved: #6fd3a2;
+  --status-resolved-bg: #113526;
+  --status-rejected: #f7958b;
+  --status-rejected-bg: #45191a;
+  --focus: #7aa2f7;
+  --shadow-card: none;
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --tap-min: 48px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+  --font-sans: "IBM Plex Sans Arabic", "IBM Plex Sans", system-ui, sans-serif;
+}
+.text-display { font: 700 32px/40px var(--font-sans); }
+.text-title { font: 600 22px/30px var(--font-sans); }
+.text-heading { font: 600 18px/26px var(--font-sans); }
+.text-body { font: 400 16px/24px var(--font-sans); }
+.text-body-strong { font: 600 16px/24px var(--font-sans); }
+.text-small { font: 400 14px/20px var(--font-sans); }
+.text-label { font: 600 13px/16px var(--font-sans); }
