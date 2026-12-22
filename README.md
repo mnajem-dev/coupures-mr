@@ -54,6 +54,7 @@ cp .env.example .env
 docker compose up --build
 # dans un autre terminal :
 docker compose exec api python manage.py migrate
+docker compose exec api python manage.py load_neighborhoods   # contours des quartiers (© OpenStreetMap, ODbL)
 docker compose exec api python manage.py createsuperuser
 ```
 
