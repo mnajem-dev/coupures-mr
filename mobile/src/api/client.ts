@@ -9,6 +9,7 @@ const ACCESS_TOKEN_KEY = "@coupures/access-token";
 
 type QueuedReport = { input: CreateReportInput; language: AppLanguage; accessToken: string };
 type ReportResult = CreateReportResponse | QueuedReportResponse;
+class NetworkError extends Error {}
 
 async function readQueue(): Promise<QueuedReport[]> {
   const raw = await AsyncStorage.getItem(QUEUE_KEY);
@@ -20,16 +21,21 @@ async function writeQueue(queue: QueuedReport[]) {
 }
 
 async function post(input: CreateReportInput, options: CreateReportOptions): Promise<CreateReportResponse> {
-  const response = await fetch(`${API_BASE_URL}/reports/`, {
-    method: "POST",
-    headers: {
-      Accept: "application/json",
-      "Content-Type": "application/json",
-      "Accept-Language": options.language,
-      Authorization: `Bearer ${options.accessToken}`,
-    },
-    body: JSON.stringify(input),
-  });
+  let response: Response;
+  try {
+    response = await fetch(`${API_BASE_URL}/reports/`, {
+      method: "POST",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+        "Accept-Language": options.language,
+        Authorization: `Bearer ${options.accessToken}`,
+      },
+      body: JSON.stringify(input),
+    });
+  } catch (error) {
+    throw new NetworkError(error instanceof Error ? error.message : "Network unavailable");
+  }
   if (!response.ok) throw new Error(`Report request failed: ${response.status}`);
   return response.json() as Promise<CreateReportResponse>;
 }
@@ -39,7 +45,9 @@ async function flushQueue() {
   if (!queue.length) return;
   const remaining: QueuedReport[] = [];
   for (const queued of queue) {
-    try { await post(queued.input, queued); } catch { remaining.push(queued); }
+    try { await post(queued.input, queued); } catch (error) {
+      if (error instanceof NetworkError) remaining.push(queued);
+    }
   }
   await writeQueue(remaining);
 }
@@ -53,7 +61,8 @@ export const reportApi = {
     await flushQueue();
     try {
       return await post(input, options);
-    } catch {
+    } catch (error) {
+      if (!(error instanceof NetworkError)) throw error;
       const queue = await readQueue();
       await writeQueue([...queue, { input, ...options }]);
       return { queued: true, report: null, incident: null };
