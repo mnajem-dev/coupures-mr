@@ -47,7 +47,7 @@ coupures-mr/
 
 ## Démarrer le backend
 
-Il faut Docker et Docker Compose.
+Il faut Docker et Docker Compose (sous Windows : Docker Desktop, voir [Problèmes connus sous Windows](#problèmes-connus-sous-windows)).
 
 ```bash
 cp .env.example .env
@@ -60,6 +60,32 @@ docker compose exec api python manage.py createsuperuser
 - API : http://localhost:8000/api/v1/
 - Swagger : http://localhost:8000/api/docs/
 - Admin Django : http://localhost:8000/admin/
+
+Le premier `docker compose up --build` télécharge les images et installe GDAL : comptez **5 à 10 minutes**. Les lancements suivants prennent quelques secondes.
+`createsuperuser` demande un **numéro de téléphone** (pas un nom d'utilisateur), un nom complet et un mot de passe.
+
+### Vérifier que tout marche
+
+| Vérification | Résultat attendu |
+| --- | --- |
+| `docker compose ps` | `db` en `Up (healthy)`, `redis` et `api` en `Up` |
+| `docker compose exec api python manage.py migrate` | une suite de `OK`, sans erreur |
+| http://localhost:8000/api/docs/ | la page Swagger s'affiche |
+| http://localhost:8000/admin/ | la page de connexion de l'admin s'affiche |
+
+Tant que les routes du contrat ne sont pas codées, http://localhost:8000/api/v1/ répond **404** : c'est normal.
+
+### Problèmes connus sous Windows
+
+Vérifié le 23 décembre sous Windows 11 avec Docker Desktop (moteur WSL 2), depuis PowerShell et Git Bash.
+
+- **Docker Desktop doit tourner sur WSL 2.** Installez WSL avec `wsl --install` (PowerShell en administrateur), redémarrez, puis dans Docker Desktop cochez *Settings → General → Use the WSL 2 based engine*. Si Docker Desktop dit que la virtualisation est désactivée, activez-la dans le BIOS (*Intel VT-x* ou *AMD-V / SVM*).
+- **`cp` n'existe pas dans l'invite de commandes (cmd).** Utilisez PowerShell ou Git Bash, où `cp .env.example .env` marche. Dans cmd : `copy .env.example .env`.
+- **Port déjà utilisé** (`port is already allocated` ou `Ports are not available: exposing port TCP 0.0.0.0:5432`). Souvent un PostgreSQL installé sur Windows, ou un autre projet Docker. Trouvez qui tient le port avec `netstat -ano | findstr :5432`, puis arrêtez ce service (`services.msc`) ou ce conteneur (`docker ps`). Même chose pour `6379` (Redis) et `8000` (API).
+- **`the input device is not a TTY` dans Git Bash** (sur `createsuperuser`). Préfixez la commande par `winpty` : `winpty docker compose exec api python manage.py createsuperuser`, ou lancez-la depuis PowerShell.
+- **Fins de ligne (CRLF).** Avec `core.autocrlf=true` (réglage par défaut de Git pour Windows), les fichiers sont en CRLF sur le disque. Ce n'est pas un problème pour Python ni pour `.env`. Mais un script `.sh` lancé dans un conteneur doit rester en LF, sinon il échoue avec `/bin/sh^M: bad interpreter`. Dans VS Code, choisissez `LF` en bas à droite de la fenêtre avant d'enregistrer le script (ou installez l'extension *EditorConfig*, qui applique la règle LF de `.editorconfig`).
+- **Rechargement automatique.** Une modification d'un fichier `.py` sous Windows recharge bien l'API (`... changed, reloading.` dans les logs). Si ce n'est pas le cas, relancez avec `docker compose restart api`.
+- **Repartir de zéro** (base cassée, migrations en désordre) : `docker compose down -v` supprime le volume de la base, puis relancez `up` et `migrate`.
 
 Le mobile et le web n'ont pas besoin du backend pour commencer : ils utilisent les fausses données de [`docs/mocks/`](docs/mocks/), qui ont exactement la forme du contrat d'API.
 
