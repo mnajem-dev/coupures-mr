@@ -1,0 +1,4 @@
+{
+  "report": { "id": 301, "client_id": "mock-client-id", "status": "attached", "incident_id": 88 },
+  "incident": { "id": 88, "status": "reported", "reports_count": 2 }
+}
