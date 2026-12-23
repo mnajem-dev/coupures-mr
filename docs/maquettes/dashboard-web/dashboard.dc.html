@@ -10,80 +10,156 @@
 <helmet>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--surface:light-dark(#f7f8fa,#0f1524);--surface-raised:light-dark(#ffffff,#182036);--border:light-dark(#d5dae3,#2b3550);--ink:light-dark(#14213d,#eef1f7);--ink-muted:light-dark(#5b6270,#a3acbd);--brand:light-dark(#14213d,#8fa8e0);--on-brand:light-dark(#ffffff,#0f1524);--power:light-dark(#b07b00,#f5b92e);--power-text:light-dark(#8a5a00,#f5b92e);--power-tint:light-dark(#fdf1cc,#3a2e0c);--water:light-dark(#1b8a8f,#3fb8bd);--water-text:light-dark(#126266,#5cc8cc);--water-tint:light-dark(#d7f0f1,#0e3436);--status-reported:light-dark(#4a505c,#c2c9d6);--status-reported-bg:light-dark(#eceef2,#262e44);--status-confirmed:light-dark(#9a4408,#f8b15a);--status-confirmed-bg:light-dark(#fdebd3,#3d2610);--status-in-progress:light-dark(#1d4ed8,#9db8fa);--status-in-progress-bg:light-dark(#dee7fd,#1b2a55);--status-resolved:light-dark(#1a6b44,#6fd3a2);--status-resolved-bg:light-dark(#d9f2e5,#113526);--status-rejected:light-dark(#b42318,#f7958b);--status-rejected-bg:light-dark(#fbe1de,#45191a);--focus:light-dark(#2f6feb,#7aa2f7);--shadow-card:light-dark(0 1px 2px #14213d14,none)}
-body{margin:0;font:400 16px/24px "IBM Plex Sans","IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--ink);background:var(--surface)}
-[lang=ar]{font-family:"IBM Plex Sans Arabic","IBM Plex Sans",system-ui,sans-serif}
-h1{margin:0;font-size:32px;line-height:40px;font-weight:700}h2{margin:0;font-size:22px;line-height:30px;font-weight:600}h3{margin:0;font-size:18px;line-height:26px;font-weight:600}
+/* design/tokens.css, copié tel quel */
+/* Généré par design/build_tokens.py à partir de design/tokens.json. Ne pas modifier à la main. */
+
+:root,
+[data-theme="light"] {
+  --surface: #f7f8fa;
+  --surface-raised: #ffffff;
+  --border: #d5dae3;
+  --ink: #14213d;
+  --ink-muted: #5b6270;
+  --brand: #14213d;
+  --on-brand: #ffffff;
+  --power: #b07b00;
+  --power-text: #8a5a00;
+  --power-tint: #fdf1cc;
+  --water: #1b8a8f;
+  --water-text: #126266;
+  --water-tint: #d7f0f1;
+  --status-reported: #4a505c;
+  --status-reported-bg: #eceef2;
+  --status-confirmed: #9a4408;
+  --status-confirmed-bg: #fdebd3;
+  --status-in-progress: #1d4ed8;
+  --status-in-progress-bg: #dee7fd;
+  --status-resolved: #1a6b44;
+  --status-resolved-bg: #d9f2e5;
+  --status-rejected: #b42318;
+  --status-rejected-bg: #fbe1de;
+  --focus: #2f6feb;
+  --shadow-card: 0 1px 2px #14213d14, 0 2px 8px #14213d0f;
+}
+[data-theme="dark"] {
+  --surface: #0f1524;
+  --surface-raised: #182036;
+  --border: #2b3550;
+  --ink: #eef1f7;
+  --ink-muted: #a3acbd;
+  --brand: #8fa8e0;
+  --on-brand: #0f1524;
+  --power: #f5b92e;
+  --power-text: #f5b92e;
+  --power-tint: #3a2e0c;
+  --water: #3fb8bd;
+  --water-text: #5cc8cc;
+  --water-tint: #0e3436;
+  --status-reported: #c2c9d6;
+  --status-reported-bg: #262e44;
+  --status-confirmed: #f8b15a;
+  --status-confirmed-bg: #3d2610;
+  --status-in-progress: #9db8fa;
+  --status-in-progress-bg: #1b2a55;
+  --status-resolved: #6fd3a2;
+  --status-resolved-bg: #113526;
+  --status-rejected: #f7958b;
+  --status-rejected-bg: #45191a;
+  --focus: #7aa2f7;
+  --shadow-card: none;
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --tap-min: 48px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+  --font-sans: "IBM Plex Sans Arabic", "IBM Plex Sans", system-ui, sans-serif;
+}
+.text-display { font: 700 32px/40px var(--font-sans); }
+.text-title { font: 600 22px/30px var(--font-sans); }
+.text-heading { font: 600 18px/26px var(--font-sans); }
+.text-body { font: 400 16px/24px var(--font-sans); }
+.text-body-strong { font: 600 16px/24px var(--font-sans); }
+.text-small { font: 400 14px/20px var(--font-sans); }
+.text-label { font: 600 13px/16px var(--font-sans); }
+/* composants, uniquement avec les tokens */
+html,body{margin:0}
+body{background:var(--surface);color:var(--ink)}
+[data-theme="dark"]{color-scheme:dark}
+h1,h2,h3,p{margin:0}
 button,input,textarea{font:inherit}
-.b{min-height:48px;padding:0 16px;border-radius:12px;border:1px solid var(--border);background:var(--surface-raised);color:var(--ink);font-weight:600;cursor:pointer}
-.b:disabled{opacity:.45;cursor:not-allowed}
-.bk{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+.b,.p,.lk{min-height:var(--tap-min);padding:0 var(--space-4);border-radius:var(--radius-md);border:1px solid var(--border);background:var(--surface-raised);color:var(--ink);font:600 16px/24px var(--font-sans);cursor:pointer}
+.p{border-radius:var(--radius-pill)}
+.b:disabled,.lk:disabled{opacity:.45;cursor:not-allowed}
+.bk,.on{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
 .rd{color:var(--status-rejected);border-color:var(--status-rejected)}
-.p{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface-raised);font-size:14px;font-weight:600;cursor:pointer;color:var(--ink)}
-.on{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
-.ro{background:transparent;color:var(--on-brand);border-color:currentColor}
-.c{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;font-size:13px;line-height:16px;font-weight:600;text-transform:uppercase;white-space:nowrap}
-.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px;line-height:20px;background:var(--surface-raised)}
-.t th{text-align:start;font-size:13px;color:var(--ink-muted);font-weight:600;padding:12px;border-bottom:1px solid var(--border);white-space:nowrap}
-.t td{padding:8px 12px;border-bottom:1px solid var(--border);vertical-align:middle}
+.c{display:inline-flex;align-items:center;gap:var(--space-1);padding:var(--space-1) var(--space-3);border-radius:var(--radius-pill);font:600 13px/16px var(--font-sans);text-transform:uppercase;white-space:nowrap}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font:400 14px/20px var(--font-sans);background:var(--surface-raised)}
+.t th{text-align:start;font:600 13px/16px var(--font-sans);color:var(--ink-muted);padding:var(--space-3);border-bottom:1px solid var(--border);white-space:nowrap}
+.t td{padding:var(--space-2) var(--space-3);border-bottom:1px solid var(--border);vertical-align:middle}
 .t tbody tr:hover td{background:var(--surface)}
-.lk{min-height:40px;padding:0 10px;border-radius:6px;border:1px solid var(--border);background:var(--surface-raised);color:var(--ink);font-weight:600;cursor:pointer;font-size:14px}
-.f{width:100%;box-sizing:border-box;min-height:48px;padding:8px 12px;border:1px solid var(--border);border-radius:6px;font-size:16px;background:var(--surface-raised);color:var(--ink)}
-label{font-size:14px;font-weight:600;display:block;margin-bottom:4px}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding:0 12px;border-radius:12px;border:0;background:transparent;width:100%;text-align:start;font-weight:600;color:var(--on-brand);cursor:pointer;opacity:.85}
-.nav.on{background:var(--surface-raised);color:var(--ink);opacity:1}
-.b:focus-visible,.p:focus-visible,.nav:focus-visible,.lk:focus-visible,.f:focus-visible,.mk:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.f{width:100%;box-sizing:border-box;min-height:var(--tap-min);padding:var(--space-2) var(--space-3);border:1px solid var(--border);border-radius:var(--radius-sm);font:400 16px/24px var(--font-sans);background:var(--surface-raised);color:var(--ink)}
+label{display:block;margin-bottom:var(--space-1);font:600 13px/16px var(--font-sans)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);min-height:var(--tap-min);padding:0 var(--space-3);border-radius:var(--radius-md);border:0;background:transparent;width:100%;text-align:start;font:600 16px/24px var(--font-sans);color:var(--on-brand);cursor:pointer}
+.nav.on{background:var(--surface-raised);color:var(--ink)}
+.b:focus-visible,.p:focus-visible,.nav:focus-visible,.lk:focus-visible,.f:focus-visible,.mk:focus-visible,.x:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .grid{background-color:var(--surface);background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:64px 64px}
-.mk{position:absolute;transform:translate(-50%,-50%);border-radius:50%;border:2px solid var(--surface-raised);box-shadow:var(--shadow-card);cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;color:#ffffff}
-.box{background:var(--surface-raised);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow-card)}
-.tg{display:inline-flex;align-items:center;gap:8px}
+.mk{position:absolute;transform:translate(-50%,-50%);border-radius:50%;border:2px solid var(--surface-raised);box-shadow:var(--shadow-card);cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;color:var(--surface-raised)}
+.box{background:var(--surface-raised);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-card)}
+.tg{display:inline-flex;align-items:center;gap:var(--space-2)}
 .nw{white-space:nowrap}
-@media (min-width: 800px){.shell{height:100vh;flex-wrap:nowrap!important;overflow:hidden}.shell>nav{flex:0 0 248px!important;height:100vh;box-sizing:border-box;overflow-y:auto}.shell>main{height:100vh;box-sizing:border-box;overflow-y:auto}}
-.scrim{position:fixed;inset:0;z-index:19;border:0;padding:0;background:rgba(15,21,36,.4);cursor:pointer}
+.scrim{position:fixed;inset:0;z-index:19;border:0;padding:0;background:color-mix(in srgb,var(--ink) 40%,transparent);cursor:pointer}
 .drawer{position:fixed;top:0;inset-inline-end:0;z-index:20;height:100vh;width:min(460px,100vw);box-sizing:border-box;overflow-y:auto;border-radius:0}
-.x{width:44px;height:44px;border-radius:12px;border:1px solid var(--border);background:var(--surface-raised);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:none}
-.x:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.x{width:var(--tap-min);height:var(--tap-min);border-radius:var(--radius-md);border:1px solid var(--border);background:var(--surface-raised);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:none}
+@media (min-width: 800px){.shell{height:100vh;flex-wrap:nowrap!important;overflow:hidden}.shell>nav{flex:0 0 248px!important;height:100vh;box-sizing:border-box;overflow-y:auto}.shell>main{height:100vh;box-sizing:border-box;overflow-y:auto}}
 </style>
 </helmet>
-<div dir="{{ dir }}" lang="{{ lang }}" style="min-height: 100vh; background: var(--surface); color: var(--ink); color-scheme: {{ scheme }}">
+<div data-theme="{{ scheme }}" dir="{{ dir }}" lang="{{ lang }}" class="text-body" style="min-height: 100vh; background: var(--surface); color: var(--ink); ">
 
 <sc-if value="{{ isApp }}" hint-placeholder-val="{{ true }}">
 <div class="shell" style="display: flex; flex-wrap: wrap; min-height: 100vh">
-<nav aria-label="{{ t.menu }}" style="flex: 1 1 232px; background: var(--brand); color: var(--on-brand); padding: 24px 16px; display: flex; flex-direction: column; gap: 24px">
-<div style="display: flex; align-items: center; gap: 12px; padding: 0 4px">
+<nav aria-label="{{ t.menu }}" style="flex: 1 1 232px; background: var(--brand); color: var(--on-brand); padding: var(--space-6) var(--space-4); display: flex; flex-direction: column; gap: var(--space-6)">
+<div style="display: flex; align-items: center; gap: var(--space-3); padding: 0 var(--space-1)">
 <svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="var(--on-brand)"></rect><path d="M15 7 8 21h6l-2 11 9-16h-6l3-9z" fill="var(--power)"></path><path d="M29 12c-4 5-5 8-5 10a5 5 0 0 0 10 0c0-2-1-5-5-10z" fill="var(--water)"></path></svg>
-<span style="font-size: 18px; line-height: 26px; font-weight: 700" dir="ltr">Coupures.mr</span>
+<span class="text-heading"  dir="ltr">Coupures.mr</span>
 </div>
-<div style="display: flex; flex-direction: column; gap: 4px">
-<span style="font-size: 13px; line-height: 16px; font-weight: 600; opacity: .7; padding: 0 12px 4px">{{ t.grpOps }}</span>
+<div style="display: flex; flex-direction: column; gap: var(--space-1)">
+<span class="text-label" style="opacity: .7; padding: 0 var(--space-3) var(--space-1)">{{ t.grpOps }}</span>
 <sc-for list="{{ navOps }}" as="n" hint-placeholder-count="5">
-<button class="{{ n.cls }}" onClick="{{ n.go }}" aria-current="{{ n.cur }}"><span style="display: inline-flex; align-items: center; gap: 12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ n.icon }}"></path></svg>{{ n.label }}</span><sc-if value="{{ n.badge }}" hint-placeholder-val="{{ false }}"><span class="c" style="background: var(--status-confirmed-bg); color: var(--status-confirmed); padding: 2px 8px">{{ n.badge }}</span></sc-if></button>
+<button class="{{ n.cls }}" onClick="{{ n.go }}" aria-current="{{ n.cur }}"><span style="display: inline-flex; align-items: center; gap: var(--space-3)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ n.icon }}"></path></svg>{{ n.label }}</span><sc-if value="{{ n.badge }}" hint-placeholder-val="{{ false }}"><span class="c" style="background: var(--surface-raised); color: var(--ink); padding: var(--space-1) var(--space-2)">{{ n.badge }}</span></sc-if></button>
 </sc-for>
 </div>
 </nav>
 
-<main style="flex: 999 1 560px; min-width: 0; padding: 24px clamp(16px, 3vw, 32px) 32px; display: flex; flex-direction: column; gap: 24px">
-<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--border)">
-<div style="font-size: 14px; line-height: 20px; color: var(--ink-muted)">{{ crumbGroup }} <span aria-hidden="true">/</span> <strong style="color: var(--ink); font-weight: 600">{{ crumb }}</strong></div>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<main style="flex: 999 1 560px; min-width: 0; padding: var(--space-6) clamp(var(--space-4), 3vw, var(--space-8)) var(--space-8); display: flex; flex-direction: column; gap: var(--space-6)">
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); padding-bottom: var(--space-4); border-bottom: 1px solid var(--border)">
+<div class="text-small" style="color: var(--ink-muted)">{{ crumbGroup }} <span aria-hidden="true">/</span> <strong style="color: var(--ink)">{{ crumb }}</strong></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2)">
 <button class="b tg" onClick="{{ toggleTheme }}" aria-label="{{ t.themeAria }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ themeIcon }}"></path></svg>{{ themeLabel }}</button>
 <button class="b" onClick="{{ toggleLang }}" lang="{{ otherLang }}">{{ t.otherLangName }}</button>
-<div style="display: flex; align-items: center; gap: 8px"><span style="width: 40px; height: 40px; border-radius: 50%; background: var(--brand); color: var(--on-brand); display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600">{{ me.ini }}</span><span style="font-size: 14px; line-height: 20px"><strong style="font-weight: 600">{{ me.name }}</strong><br><span style="color: var(--ink-muted)">{{ me.label }}</span></span></div>
+<div style="display: flex; align-items: center; gap: var(--space-2)"><span class="text-label" style="width: 40px; height: 40px; border-radius: 50%; background: var(--brand); color: var(--on-brand); display: inline-flex; align-items: center; justify-content: center">{{ me.ini }}</span><span class="text-small" ><strong >{{ me.name }}</strong><br><span style="color: var(--ink-muted)">{{ me.label }}</span></span></div>
 </div>
 </header>
 
 <sc-if value="{{ isInc }}" hint-placeholder-val="{{ true }}">
-<div style="display: flex; flex-direction: column; gap: 16px">
-<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: end; justify-content: space-between">
-<div><h1>{{ t.incidents }}</h1><p style="margin: 4px 0 0; color: var(--ink-muted)">{{ t.incLead }}</p></div>
+<div style="display: flex; flex-direction: column; gap: var(--space-4)">
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: end; justify-content: space-between">
+<div><h1 class="text-display">{{ t.incidents }}</h1><p style="margin: var(--space-1) 0 0; color: var(--ink-muted)">{{ t.incLead }}</p></div>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center">
 <sc-for list="{{ fTypes }}" as="x" hint-placeholder-count="3"><button class="{{ x.cls }}" onClick="{{ x.go }}">{{ x.label }}</button></sc-for>
-<span style="width: 1px; height: 24px; background: var(--border); margin: 0 4px"></span>
+<span style="width: 1px; height: 24px; background: var(--border); margin: 0 var(--space-1)"></span>
 <sc-for list="{{ fStats }}" as="x" hint-placeholder-count="6"><button class="{{ x.cls }}" onClick="{{ x.go }}">{{ x.label }}</button></sc-for>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
-<div style="flex: 999 1 520px; min-width: 0; border: 1px solid var(--border); border-radius: 12px; overflow-x: auto">
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-6); align-items: flex-start">
+<div style="flex: 999 1 520px; min-width: 0; border: 1px solid var(--border); border-radius: var(--radius-md); overflow-x: auto">
 <table class="t" style="min-width: 760px">
 <thead><tr><th scope="col" style="width: 8%">{{ t.thNo }}</th><th scope="col" style="width: 15%">{{ t.thType }}</th><th scope="col" style="width: 16%">{{ t.thNb }}</th><th scope="col" style="width: 16%">{{ t.thStatus }}</th><th scope="col" style="width: 11%">{{ t.thSev }}</th><th scope="col" style="width: 10%">{{ t.thPeople }}</th><th scope="col" style="width: 9%">{{ t.thStart }}</th><th scope="col" style="width: 15%">{{ t.thAgent }}</th></tr></thead>
 <tbody>
@@ -93,49 +169,49 @@ label{font-size:14px;font-weight:600;display:block;margin-bottom:4px}
 <td><span class="c" style="background: {{ i.tBg }}; color: {{ i.tFg }}"><sc-if value="{{ i.isP }}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"></path></svg></sc-if><sc-if value="{{ i.isW }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-4 5-6 8-6 11a6 6 0 0 0 12 0c0-3-2-6-6-11z"></path></svg></sc-if>{{ i.tLabel }}</span></td>
 <td class="nw">{{ i.nbName }}</td>
 <td><span class="c" style="background: {{ i.sBg }}; color: {{ i.sFg }}">{{ i.sLabel }}</span></td>
-<td><span style="display: inline-flex; align-items: center; gap: 4px"><span style="width: 8px; height: 8px; border-radius: 50%; background: {{ i.sevCol }}"></span>{{ i.sevLabel }}</span></td>
+<td><span style="display: inline-flex; align-items: center; gap: var(--space-1)">{{ i.sevLabel }}</span></td>
 <td>{{ i.people }}</td>
 <td class="nw"><span dir="ltr">{{ i.startTxt }}</span></td>
-<td class="nw"><sc-if value="{{ i.agent }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 28px; height: 28px; border-radius: 50%; background: var(--status-in-progress-bg); color: var(--status-in-progress); display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600">{{ i.agentIni }}</span>{{ i.agent }}</span></sc-if><sc-if value="{{ i.noAgent }}" hint-placeholder-val="{{ true }}"><span style="color: var(--ink-muted)">{{ t.notAssigned }}</span></sc-if></td>
+<td class="nw"><sc-if value="{{ i.agent }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: var(--space-2)"><span class="text-label" style="width: 28px; height: 28px; border-radius: 50%; background: var(--status-in-progress-bg); color: var(--status-in-progress); display: inline-flex; align-items: center; justify-content: center">{{ i.agentIni }}</span>{{ i.agent }}</span></sc-if><sc-if value="{{ i.noAgent }}" hint-placeholder-val="{{ true }}"><span style="color: var(--ink-muted)">{{ t.notAssigned }}</span></sc-if></td>
 </tr>
 </sc-for>
 </tbody>
 </table>
-<sc-if value="{{ noInc }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 24px; text-align: center; color: var(--ink-muted); background: var(--surface-raised)">{{ t.noInc }}</p></sc-if>
-<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; background: var(--surface-raised); font-size: 14px; color: var(--ink-muted)"><span>{{ incCountTxt }}</span><span style="display: flex; gap: 8px"><button class="lk" disabled="{{ true }}" style="opacity: .5">{{ t.prev }}</button><button class="lk" disabled="{{ true }}" style="opacity: .5">{{ t.next }}</button></span></div>
+<sc-if value="{{ noInc }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: var(--space-6); text-align: center; color: var(--ink-muted); background: var(--surface-raised)">{{ t.noInc }}</p></sc-if>
+<div class="text-small" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); padding: var(--space-2) var(--space-3); background: var(--surface-raised); color: var(--ink-muted)"><span>{{ incCountTxt }}</span><span style="display: flex; gap: var(--space-2)"><button class="lk" disabled="{{ true }}" style="opacity: .5">{{ t.prev }}</button><button class="lk" disabled="{{ true }}" style="opacity: .5">{{ t.next }}</button></span></div>
 </div>
 
 <sc-if value="{{ hasSel }}" hint-placeholder-val="{{ true }}">
 <button class="scrim" aria-label="{{ t.close }}" onClick="{{ closeSel }}"></button>
-<aside class="box drawer" role="dialog" aria-label="{{ t.incCard }}" style="padding: 24px; display: flex; flex-direction: column; gap: 24px">
-<div style="display: flex; flex-direction: column; gap: 8px">
-<div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center"><button class="x" onClick="{{ closeSel }}" aria-label="{{ t.close }}" style="order: 2; margin-inline-start: auto"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button><span class="c" style="background: {{ sel.tBg }}; color: {{ sel.tFg }}"><sc-if value="{{ sel.isP }}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"></path></svg></sc-if><sc-if value="{{ sel.isW }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-4 5-6 8-6 11a6 6 0 0 0 12 0c0-3-2-6-6-11z"></path></svg></sc-if>{{ sel.tLabel }}</span><span class="c" style="background: {{ sel.sBg }}; color: {{ sel.sFg }}">{{ sel.sLabel }}</span><span class="c" style="background: var(--status-reported-bg); color: var(--status-reported)">{{ t.sevWord }} {{ sel.sevLabel }}</span></div>
-<h2>{{ sel.headline }}</h2>
-<p style="margin: 0; color: var(--ink-muted); font-size: 14px; line-height: 20px">{{ sel.metaLine }}</p>
+<aside class="box drawer" role="dialog" aria-label="{{ t.incCard }}" style="padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-6)">
+<div style="display: flex; flex-direction: column; gap: var(--space-2)">
+<div style="display: flex; gap: var(--space-2); flex-wrap: wrap; align-items: center"><button class="x" onClick="{{ closeSel }}" aria-label="{{ t.close }}" style="order: 2; margin-inline-start: auto"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button><span class="c" style="background: {{ sel.tBg }}; color: {{ sel.tFg }}"><sc-if value="{{ sel.isP }}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"></path></svg></sc-if><sc-if value="{{ sel.isW }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-4 5-6 8-6 11a6 6 0 0 0 12 0c0-3-2-6-6-11z"></path></svg></sc-if>{{ sel.tLabel }}</span><span class="c" style="background: {{ sel.sBg }}; color: {{ sel.sFg }}">{{ sel.sLabel }}</span><span class="c" style="background: var(--surface); color: var(--ink-muted)">{{ t.sevWord }} {{ sel.sevLabel }}</span></div>
+<h2 class="text-title">{{ sel.headline }}</h2>
+<p class="text-small" style="margin: 0; color: var(--ink-muted)">{{ sel.metaLine }}</p>
 </div>
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
-<div style="background: var(--surface); border-radius: 12px; padding: 12px"><div style="font-size: 22px; line-height: 30px; font-weight: 700">{{ sel.rep }}</div><div style="font-size: 14px; line-height: 20px; color: var(--ink-muted)">{{ t.reports }}</div></div>
-<div style="background: var(--surface); border-radius: 12px; padding: 12px"><div style="font-size: 22px; line-height: 30px; font-weight: 700">{{ sel.still }}</div><div style="font-size: 14px; line-height: 20px; color: var(--ink-muted)">{{ t.meToo }}</div></div>
-<div style="background: var(--surface); border-radius: 12px; padding: 12px"><div style="font-size: 22px; line-height: 30px; font-weight: 700">{{ sel.rest }}</div><div style="font-size: 14px; line-height: 20px; color: var(--ink-muted)">{{ t.backOn }}</div></div>
-<div style="background: var(--status-in-progress-bg); border-radius: 12px; padding: 12px"><div style="font-size: 22px; line-height: 30px; font-weight: 700" dir="ltr">{{ sel.estTxt }}</div><div style="font-size: 14px; line-height: 20px; color: var(--ink-muted)">{{ sel.confLine }}</div></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3)">
+<div style="background: var(--surface); border-radius: var(--radius-md); padding: var(--space-3)"><div class="text-title" >{{ sel.rep }}</div><div class="text-small" style="color: var(--ink-muted)">{{ t.reports }}</div></div>
+<div style="background: var(--surface); border-radius: var(--radius-md); padding: var(--space-3)"><div class="text-title" >{{ sel.still }}</div><div class="text-small" style="color: var(--ink-muted)">{{ t.meToo }}</div></div>
+<div style="background: var(--surface); border-radius: var(--radius-md); padding: var(--space-3)"><div class="text-title" >{{ sel.rest }}</div><div class="text-small" style="color: var(--ink-muted)">{{ t.backOn }}</div></div>
+<div style="background: var(--status-in-progress-bg); border-radius: var(--radius-md); padding: var(--space-3)"><div class="text-title"  dir="ltr">{{ sel.estTxt }}</div><div class="text-small" style="color: var(--ink-muted)">{{ sel.confLine }}</div></div>
 </div>
-<div style="display: flex; flex-direction: column; gap: 12px">
-<h3>{{ t.actions }}</h3>
+<div style="display: flex; flex-direction: column; gap: var(--space-3)">
+<h3 class="text-heading">{{ t.actions }}</h3>
 <sc-if value="{{ act.any }}" hint-placeholder-val="{{ true }}">
 <div><label for="note">{{ t.noteLabel }}</label><textarea id="note" class="f" rows="2" maxlength="280" value="{{ note }}" onChange="{{ onNote }}" placeholder="{{ t.notePh }}"></textarea></div>
 </sc-if>
-<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-2)">
 <sc-if value="{{ act.take }}" hint-placeholder-val="{{ true }}"><button class="b bk" onClick="{{ take }}">{{ t.take }}</button></sc-if>
 <sc-if value="{{ act.resolve }}" hint-placeholder-val="{{ false }}"><button class="b bk" onClick="{{ resolve }}">{{ t.resolve }}</button></sc-if>
 <sc-if value="{{ act.reject }}" hint-placeholder-val="{{ false }}"><button class="b rd" onClick="{{ rejectInc }}">{{ t.rejectInc }}</button></sc-if>
 </div>
-<sc-if value="{{ act.hint }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 14px; line-height: 20px; color: var(--ink-muted); padding: 12px; border-radius: 12px; background: var(--surface)">{{ act.hint }}</p></sc-if>
+<sc-if value="{{ act.hint }}" hint-placeholder-val="{{ false }}"><p class="text-small" style="margin: 0; color: var(--ink-muted); padding: var(--space-3); border-radius: var(--radius-md); background: var(--surface)">{{ act.hint }}</p></sc-if>
 </div>
-<div style="display: flex; flex-direction: column; gap: 12px">
-<h3>{{ t.history }}</h3>
-<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: var(--space-3)">
+<h3 class="text-heading">{{ t.history }}</h3>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--space-3)">
 <sc-for list="{{ sel.hist }}" as="e" hint-placeholder-count="3">
-<li style="display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; font-size: 14px; line-height: 20px"><span style="font-weight: 600" dir="ltr">{{ e.t }}</span><span><strong>{{ e.change }}</strong><br><span style="color: var(--ink-muted)">{{ e.who }}{{ e.noteTxt }}</span></span></li>
+<li class="text-small" style="display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: var(--space-3)"><span  dir="ltr">{{ e.t }}</span><span><strong>{{ e.change }}</strong><br><span style="color: var(--ink-muted)">{{ e.who }}{{ e.noteTxt }}</span></span></li>
 </sc-for>
 </ol>
 </div>
@@ -146,19 +222,19 @@ label{font-size:14px;font-weight:600;display:block;margin-bottom:4px}
 </sc-if>
 
 <sc-if value="{{ isMap }}" hint-placeholder-val="{{ false }}">
-<div style="display: flex; flex-direction: column; gap: 16px">
-<div><h1>{{ t.mapTitle }}</h1><p style="margin: 4px 0 0; color: var(--ink-muted)">{{ mapLead }}</p></div>
-<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ fTypes }}" as="x" hint-placeholder-count="3"><button class="{{ x.cls }}" onClick="{{ x.go }}">{{ x.label }}</button></sc-for></div>
-<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
-<div class="grid" dir="ltr" style="flex: 999 1 520px; position: relative; height: 560px; border-radius: 20px; border: 1px solid var(--border); overflow: hidden">
-<sc-for list="{{ nbLabels }}" as="q" hint-placeholder-count="9"><span style="position: absolute; left: {{ q.x }}%; top: {{ q.y }}%; transform: translate(-50%, 20px); font-size: 14px; font-weight: 600; color: var(--ink-muted); white-space: nowrap">{{ q.name }}</span></sc-for>
+<div style="display: flex; flex-direction: column; gap: var(--space-4)">
+<div><h1 class="text-display">{{ t.mapTitle }}</h1><p style="margin: var(--space-1) 0 0; color: var(--ink-muted)">{{ mapLead }}</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-2)"><sc-for list="{{ fTypes }}" as="x" hint-placeholder-count="3"><button class="{{ x.cls }}" onClick="{{ x.go }}">{{ x.label }}</button></sc-for></div>
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-6); align-items: flex-start">
+<div class="grid" dir="ltr" style="flex: 999 1 520px; position: relative; height: 560px; border-radius: var(--radius-lg); border: 1px solid var(--border); overflow: hidden">
+<sc-for list="{{ nbLabels }}" as="q" hint-placeholder-count="9"><span class="text-label" style="position: absolute; left: {{ q.x }}%; top: {{ q.y }}%; transform: translate(-50%, 20px); color: var(--ink-muted); white-space: nowrap">{{ q.name }}</span></sc-for>
 <sc-for list="{{ markers }}" as="m" hint-placeholder-count="5"><button class="mk" style="left: {{ m.x }}%; top: {{ m.y }}%; width: {{ m.sz }}px; height: {{ m.sz }}px; background: {{ m.col }}; outline: {{ m.ring }}" onClick="{{ m.pick }}" aria-label="{{ m.aria }}"><sc-if value="{{ m.isP }}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"></path></svg></sc-if><sc-if value="{{ m.isW }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-4 5-6 8-6 11a6 6 0 0 0 12 0c0-3-2-6-6-11z"></path></svg></sc-if></button></sc-for>
-<span dir="{{ dir }}" style="position: absolute; left: 12px; bottom: 12px; font-size: 13px; color: var(--ink-muted); background: var(--surface-raised); padding: 4px 8px; border-radius: 6px">{{ t.mapNote }}</span>
+<span class="text-small" dir="{{ dir }}" style="position: absolute; left: var(--space-3); bottom: var(--space-3); color: var(--ink-muted); background: var(--surface-raised); padding: var(--space-1) var(--space-2); border-radius: var(--radius-sm)">{{ t.mapNote }}</span>
 </div>
-<aside class="box" style="flex: 1 1 300px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<aside class="box" style="flex: 1 1 300px; padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-3)">
 <sc-if value="{{ mapSel }}" hint-placeholder-val="{{ true }}">
-<div style="display: flex; gap: 8px; flex-wrap: wrap"><span class="c" style="background: {{ mapSel.tBg }}; color: {{ mapSel.tFg }}"><sc-if value="{{ mapSel.isP }}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"></path></svg></sc-if><sc-if value="{{ mapSel.isW }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-4 5-6 8-6 11a6 6 0 0 0 12 0c0-3-2-6-6-11z"></path></svg></sc-if>{{ mapSel.tLabel }}</span><span class="c" style="background: {{ mapSel.sBg }}; color: {{ mapSel.sFg }}">{{ mapSel.sLabel }}</span></div>
-<h2>{{ mapSel.headline }}</h2>
+<div style="display: flex; gap: var(--space-2); flex-wrap: wrap"><span class="c" style="background: {{ mapSel.tBg }}; color: {{ mapSel.tFg }}"><sc-if value="{{ mapSel.isP }}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"></path></svg></sc-if><sc-if value="{{ mapSel.isW }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-4 5-6 8-6 11a6 6 0 0 0 12 0c0-3-2-6-6-11z"></path></svg></sc-if>{{ mapSel.tLabel }}</span><span class="c" style="background: {{ mapSel.sBg }}; color: {{ mapSel.sFg }}">{{ mapSel.sLabel }}</span></div>
+<h2 class="text-title">{{ mapSel.headline }}</h2>
 <p style="margin: 0; color: var(--ink-muted)">{{ mapSel.peopleLine }}</p>
 <button class="b bk" onClick="{{ openSel }}">{{ t.openCard }}</button>
 </sc-if>
@@ -169,11 +245,11 @@ label{font-size:14px;font-weight:600;display:block;margin-bottom:4px}
 </sc-if>
 
 <sc-if value="{{ isMod }}" hint-placeholder-val="{{ false }}">
-<div style="display: flex; flex-direction: column; gap: 16px">
-<div><h1>{{ t.moderation }}</h1><p style="margin: 4px 0 0; color: var(--ink-muted)">{{ t.modLead }}</p></div>
-<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ modTabs }}" as="x" hint-placeholder-count="3"><button class="{{ x.cls }}" onClick="{{ x.go }}">{{ x.label }}</button></sc-for></div>
-<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
-<div style="flex: 999 1 520px; min-width: 0; border: 1px solid var(--border); border-radius: 12px; overflow-x: auto">
+<div style="display: flex; flex-direction: column; gap: var(--space-4)">
+<div><h1 class="text-display">{{ t.moderation }}</h1><p style="margin: var(--space-1) 0 0; color: var(--ink-muted)">{{ t.modLead }}</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-2)"><sc-for list="{{ modTabs }}" as="x" hint-placeholder-count="3"><button class="{{ x.cls }}" onClick="{{ x.go }}">{{ x.label }}</button></sc-for></div>
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-6); align-items: flex-start">
+<div style="flex: 999 1 520px; min-width: 0; border: 1px solid var(--border); border-radius: var(--radius-md); overflow-x: auto">
 <table class="t" style="min-width: 700px">
 <thead><tr><th scope="col" style="width: 10%">{{ t.thNo }}</th><th scope="col" style="width: 15%">{{ t.thType }}</th><th scope="col" style="width: 22%">{{ t.thAuthor }}</th><th scope="col" style="width: 10%">{{ t.thRel }}</th><th scope="col" style="width: 27%">{{ t.thComment }}</th><th scope="col" style="width: 16%">{{ t.thStatus }}</th></tr></thead>
 <tbody>
@@ -181,7 +257,7 @@ label{font-size:14px;font-weight:600;display:block;margin-bottom:4px}
 <tr style="background: {{ r.rowBg }}">
 <td><button class="lk" onClick="{{ r.pick }}" aria-label="{{ r.aria }}">#{{ r.id }}</button></td>
 <td><span class="c" style="background: {{ r.tBg }}; color: {{ r.tFg }}"><sc-if value="{{ r.isP }}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"></path></svg></sc-if><sc-if value="{{ r.isW }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-4 5-6 8-6 11a6 6 0 0 0 12 0c0-3-2-6-6-11z"></path></svg></sc-if>{{ r.tLabel }}</span></td>
-<td>{{ r.author }}<br><span style="font-size: 13px; color: var(--ink-muted)">{{ r.nbName }} · <span dir="ltr">{{ r.atTxt }}</span></span></td>
+<td>{{ r.author }}<br><span class="text-small" style="color: var(--ink-muted)">{{ r.nbName }} · <span dir="ltr">{{ r.atTxt }}</span></span></td>
 <td><strong style="color: {{ r.relCol }}">{{ r.relTxt }}</strong></td>
 <td style="color: var(--ink-muted)">{{ r.commentTxt }}</td>
 <td><span class="c" style="background: {{ r.sBg }}; color: {{ r.sFg }}">{{ r.sLabel }}</span></td>
@@ -192,17 +268,17 @@ label{font-size:14px;font-weight:600;display:block;margin-bottom:4px}
 </div>
 <sc-if value="{{ modSel }}" hint-placeholder-val="{{ true }}">
 <button class="scrim" aria-label="{{ t.close }}" onClick="{{ closeMod }}"></button>
-<aside class="box drawer" role="dialog" aria-label="{{ t.report }}" style="padding: 24px; display: flex; flex-direction: column; gap: 16px">
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><h2>{{ t.report }} #{{ modSel.id }}</h2><button class="x" onClick="{{ closeMod }}" aria-label="{{ t.close }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div>
-<div style="height: 150px; border-radius: 12px; background: {{ modSel.photoBg }}; display: flex; align-items: center; justify-content: center; color: var(--ink-muted); font-size: 14px; font-weight: 600">{{ modSel.photoTxt }}</div>
+<aside class="box drawer" role="dialog" aria-label="{{ t.report }}" style="padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-4)">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-3)"><h2 class="text-title">{{ t.report }} #{{ modSel.id }}</h2><button class="x" onClick="{{ closeMod }}" aria-label="{{ t.close }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div>
+<div class="text-label" style="height: 150px; border-radius: var(--radius-md); background: {{ modSel.photoBg }}; display: flex; align-items: center; justify-content: center; color: var(--ink-muted)">{{ modSel.photoTxt }}</div>
 <p style="margin: 0">« {{ modSel.commentTxt }} »</p>
-<p style="margin: 0; font-size: 14px; line-height: 20px; color: var(--ink-muted)">{{ modSel.authorLine }}<br>{{ modSel.incLine }}</p>
-<div><span style="font-size: 14px; font-weight: 600; display: block; margin-bottom: 4px">{{ t.rejectReason }}</span><div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{ reasons }}" as="x" hint-placeholder-count="4"><button class="{{ x.cls }}" onClick="{{ x.go }}">{{ x.label }}</button></sc-for></div></div>
-<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<p class="text-small" style="margin: 0; color: var(--ink-muted)">{{ modSel.authorLine }}<br>{{ modSel.incLine }}</p>
+<div><span class="text-label" style="display: block; margin-bottom: var(--space-1)">{{ t.rejectReason }}</span><div style="display: flex; gap: var(--space-2); flex-wrap: wrap"><sc-for list="{{ reasons }}" as="x" hint-placeholder-count="4"><button class="{{ x.cls }}" onClick="{{ x.go }}">{{ x.label }}</button></sc-for></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-2)">
 <button class="b rd" onClick="{{ rejectRep }}" disabled="{{ modSel.noReject }}">{{ t.rejectRep }}</button>
 <button class="b" onClick="{{ blockUser }}" disabled="{{ modSel.blocked }}">{{ t.blockAuthor }}</button>
 </div>
-<sc-if value="{{ modSel.reasonTxt }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 14px; color: var(--status-rejected)">{{ modSel.reasonTxt }}</p></sc-if>
+<sc-if value="{{ modSel.reasonTxt }}" hint-placeholder-val="{{ false }}"><p class="text-small" style="margin: 0; color: var(--status-rejected)">{{ modSel.reasonTxt }}</p></sc-if>
 </aside>
 </sc-if>
 </div>
@@ -210,37 +286,37 @@ label{font-size:14px;font-weight:600;display:block;margin-bottom:4px}
 </sc-if>
 
 <sc-if value="{{ isStats }}" hint-placeholder-val="{{ false }}">
-<div style="display: flex; flex-direction: column; gap: 24px">
-<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: end; justify-content: space-between">
-<div><h1>{{ t.stats }}</h1><p style="margin: 4px 0 0; color: var(--ink-muted)">{{ t.statsPeriod }}</p></div>
+<div style="display: flex; flex-direction: column; gap: var(--space-6)">
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: end; justify-content: space-between">
+<div><h1 class="text-display">{{ t.stats }}</h1><p style="margin: var(--space-1) 0 0; color: var(--ink-muted)">{{ t.statsPeriod }}</p></div>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-3)">
 <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4">
-<div style="border-radius: 12px; padding: 16px; background: {{ k.bg }}; color: var(--ink)"><div style="font-size: 14px; line-height: 20px; font-weight: 600; color: {{ k.fg }}; text-transform: uppercase; display: flex; align-items: center; gap: 4px"><sc-if value="{{ k.isP }}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"></path></svg></sc-if><sc-if value="{{ k.isW }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-4 5-6 8-6 11a6 6 0 0 0 12 0c0-3-2-6-6-11z"></path></svg></sc-if>{{ k.label }}</div><div style="font-size: 32px; line-height: 40px; font-weight: 700" dir="ltr">{{ k.value }}</div><div style="font-size: 14px; line-height: 20px; color: var(--ink-muted)">{{ k.sub }}</div></div>
+<div style="border-radius: var(--radius-md); padding: var(--space-4); background: {{ k.bg }}; color: var(--ink)"><div class="text-label" style="color: {{ k.fg }}; text-transform: uppercase; display: flex; align-items: center; gap: var(--space-1)"><sc-if value="{{ k.isP }}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"></path></svg></sc-if><sc-if value="{{ k.isW }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-4 5-6 8-6 11a6 6 0 0 0 12 0c0-3-2-6-6-11z"></path></svg></sc-if>{{ k.label }}</div><div class="text-display"  dir="ltr">{{ k.value }}</div><div class="text-small" style="color: var(--ink-muted)">{{ k.sub }}</div></div>
 </sc-for>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
-<section class="box" style="flex: 3 1 460px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
-<div><h3>{{ t.byHour }}</h3><p style="margin: 4px 0 0; font-size: 14px; line-height: 20px; color: var(--ink-muted)">{{ t.byHourFinding }}</p></div>
-<div style="display: flex; align-items: flex-end; gap: 4px; height: 200px" role="img" aria-label="{{ t.byHourAria }}">
-<sc-for list="{{ hours }}" as="b" hint-placeholder-count="24"><div style="flex: 1 1 0; height: {{ b.h }}%; min-height: 2px; background: {{ b.col }}; border-radius: 6px 6px 0 0"></div></sc-for>
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-6); align-items: stretch">
+<section class="box" style="flex: 3 1 460px; padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-4)">
+<div><h3 class="text-heading">{{ t.byHour }}</h3><p class="text-small" style="margin: var(--space-1) 0 0; color: var(--ink-muted)">{{ t.byHourFinding }}</p></div>
+<div style="display: flex; align-items: flex-end; gap: var(--space-1); height: 200px" role="img" aria-label="{{ t.byHourAria }}">
+<sc-for list="{{ hours }}" as="b" hint-placeholder-count="24"><div style="flex: 1 1 0; height: {{ b.h }}%; min-height: 2px; background: {{ b.col }}; border-radius: var(--radius-sm) var(--radius-sm) 0 0"></div></sc-for>
 </div>
-<div style="display: flex; gap: 4px; font-size: 13px; color: var(--ink-muted)"><sc-for list="{{ hours }}" as="b" hint-placeholder-count="24"><span style="flex: 1 1 0; text-align: center">{{ b.lab }}</span></sc-for></div>
+<div class="text-small" style="display: flex; gap: var(--space-1); color: var(--ink-muted)"><sc-for list="{{ hours }}" as="b" hint-placeholder-count="24"><span style="flex: 1 1 0; text-align: center">{{ b.lab }}</span></sc-for></div>
 </section>
-<section class="box" style="flex: 2 1 340px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
-<h3>{{ t.byNb }}</h3>
+<section class="box" style="flex: 2 1 340px; padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-3)">
+<h3 class="text-heading">{{ t.byNb }}</h3>
 <sc-for list="{{ ranking }}" as="q" hint-placeholder-count="8">
-<div style="display: grid; grid-template-columns: 110px minmax(0, 1fr) 64px; gap: 12px; align-items: center; font-size: 14px"><span style="font-weight: 600">{{ q.name }}</span><span style="height: 12px; border-radius: 999px; background: var(--surface)"><span style="display: block; height: 12px; width: {{ q.w }}%; background: var(--brand); border-radius: 999px"></span></span><span style="text-align: end">{{ q.hTxt }}</span></div>
+<div class="text-small" style="display: grid; grid-template-columns: 110px minmax(0, 1fr) 64px; gap: var(--space-3); align-items: center"><span >{{ q.name }}</span><span style="height: 12px; border-radius: var(--radius-pill); background: var(--surface)"><span style="display: block; height: 12px; width: {{ q.w }}%; background: var(--brand); border-radius: var(--radius-pill)"></span></span><span style="text-align: end">{{ q.hTxt }}</span></div>
 </sc-for>
 </section>
 </div>
 </div>
 </sc-if>
 
-<p style="margin: auto 0 0; padding-top: 16px; border-top: 1px solid var(--border); font-size: 13px; color: var(--ink-muted)">{{ t.footer }}</p>
+<p class="text-small" style="margin: auto 0 0; padding-top: var(--space-4); border-top: 1px solid var(--border); color: var(--ink-muted)">{{ t.footer }}</p>
 </main>
 </div>
-<sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div role="status" style="position: fixed; inset-inline-end: 24px; bottom: 24px; max-width: 420px; background: var(--brand); color: var(--on-brand); padding: 16px; border-radius: 12px; box-shadow: var(--shadow-card)">{{ toast }}</div></sc-if>
+<sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div role="status" style="position: fixed; inset-inline-end: var(--space-6); bottom: var(--space-6); max-width: 420px; background: var(--brand); color: var(--on-brand); padding: var(--space-4); border-radius: var(--radius-md); box-shadow: var(--shadow-card)">{{ toast }}</div></sc-if>
 </sc-if>
 </div>
 </x-dc>
@@ -435,7 +511,7 @@ class Component extends DCLogic {
     const curNav = NAV.find(n => n[0] === cur);
     const fType = s.fType || 'all', fStat = s.fStat || 'active';
     const active = ['reported', 'confirmed', 'in_progress'];
-    const selBg = V('status-in-progress-bg');
+    const selBg = V('surface');
     const ty = x => ({ tLabel: t[x], tBg: V(TYC[x][0]), tFg: V(TYC[x][1]), isP: x === 'power', isW: x === 'water' });
     const stf = x => ({ sLabel: t.st[x], sBg: V(STC[x][0]), sFg: V(STC[x][1]) });
     const deco = i => ({ ...i, ...ty(i.type), ...stf(i.status), sevLabel: t.sev[i.sev], sevCol: V(SEVC[i.sev]), nbName: nbName(i.nb), people: i.rep + i.still, startTxt: t.tm(i.start), estTxt: t.tm(i.est), headline: (i.type === 'power' ? t.headPower : t.headWater) + nbName(i.nb) });
