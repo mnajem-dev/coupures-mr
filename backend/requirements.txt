@@ -10,6 +10,8 @@ channels==4.2.0
 channels-redis==4.2.1
 daphne==4.1.2
 celery==5.4.0
+# Épinglé : kombu 5.6+ exige redis-py 6, que celery 5.4 refuse (le worker plantait)
+kombu==5.4.2
 redis==5.2.1
 Pillow==11.0.0
 requests==2.32.3
