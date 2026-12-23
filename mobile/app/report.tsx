@@ -7,13 +7,18 @@ import type { ReportType } from "@/src/api/types";
 export default function ReportScreen() {
   const [type, setType] = useState<ReportType>("power");
   const [comment, setComment] = useState("");
+  const [neighborhoodId, setNeighborhoodId] = useState("");
+  const [language, setLanguage] = useState<"fr" | "ar">("fr");
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
   async function submit() {
     setState("sending");
     try {
       // The UUID is created only when the user presses submit, including offline.
-      await reportApi.create({ client_id: uuid(), type, comment: comment.trim() || undefined, reported_at: new Date().toISOString() });
+      const parsedNeighborhoodId = Number.parseInt(neighborhoodId, 10);
+      if (!Number.isInteger(parsedNeighborhoodId) || parsedNeighborhoodId < 1) throw new Error("Neighborhood is required");
+      const accessToken = await reportApi.getStoredAccessToken();
+      const result = await reportApi.create({ client_id: uuid(), type, neighborhood_id: parsedNeighborhoodId, comment: comment.trim() || undefined, reported_at: new Date().toISOString() }, { language, accessToken: accessToken ?? "" });
       setState("sent");
       setComment("");
     } catch {
@@ -32,9 +37,13 @@ export default function ReportScreen() {
     <Text style={styles.label}>Commentaire (facultatif)</Text>
     <TextInput multiline maxLength={280} value={comment} onChangeText={setComment} placeholder="Décrivez la coupure" style={styles.input} />
     <Text style={styles.counter}>{comment.length}/280</Text>
+    <Text style={styles.label}>Identifiant du quartier</Text>
+    <TextInput keyboardType="number-pad" value={neighborhoodId} onChangeText={setNeighborhoodId} placeholder="Ex. 12" style={styles.input} />
+    <Text style={styles.label}>Langue des messages</Text>
+    <View style={styles.row}>{(["fr", "ar"] as const).map((option) => <Pressable key={option} onPress={() => setLanguage(option)} style={[styles.choice, language === option && styles.choiceSelected]}><Text style={language === option ? styles.choiceTextSelected : styles.choiceText}>{option.toUpperCase()}</Text></Pressable>)}</View>
     <Pressable disabled={state === "sending"} onPress={submit} style={styles.submit}><Text style={styles.submitText}>{state === "sending" ? "Envoi…" : "Envoyer le signalement"}</Text></Pressable>
     {state === "sent" && <Text style={styles.success}>Signalement envoyé.</Text>}
-    {state === "error" && <Text style={styles.error}>Impossible d’envoyer maintenant. Le signalement pourra être mis en file hors ligne.</Text>}
+    {state === "error" && <Text style={styles.error}>Impossible d’envoyer le signalement.</Text>}
   </View>;
 }
 

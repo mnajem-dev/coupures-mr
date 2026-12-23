@@ -1,4 +1,5 @@
 export type ReportType = "water" | "power";
+export type AppLanguage = "fr" | "ar";
 
 export type CreateReportInput = {
   client_id: string;
@@ -9,6 +10,10 @@ export type CreateReportInput = {
   comment?: string;
   reported_at: string;
 };
+
+export type CreateReportOptions = { language: AppLanguage; accessToken: string };
+
+export type QueuedReportResponse = { queued: true; report: null; incident: null };
 
 export type CreateReportResponse = {
   report: { id: number; client_id: string; status: string; incident_id: number | null };
