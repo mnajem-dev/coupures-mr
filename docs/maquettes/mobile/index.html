@@ -24,7 +24,11 @@ h1, h2, p { margin: 0 }
 .power { background: var(--power-tint); color: var(--power-text) }
 .water { background: var(--water-tint); color: var(--water-text) }
 .status { background: var(--status-confirmed-bg); color: var(--status-confirmed) }
-.map { min-height: 220px; position: relative; display: grid; place-items: center; border: 1px solid var(--border); border-radius: var(--radius-md); background: repeating-linear-gradient(35deg, var(--surface) 0 24px, var(--border) 25px 28px, var(--surface) 29px 48px) }
+.map { min-height: 240px; position: relative; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface) }
+.map .streets { position: absolute; inset: 0; width: 100%; height: 100%; stroke: var(--border); stroke-width: 3; fill: none }
+.map .marker { position: relative; align-self: center; border: 2px solid currentColor; border-radius: var(--radius-pill) }
+.map .district { position: absolute; inset-block-start: var(--space-2); inset-inline-start: var(--space-2); background: var(--surface-raised); padding: var(--space-1) var(--space-2); border-radius: var(--radius-sm) }
+.map[hidden] { display: none }
 label { display: grid; gap: var(--space-1) }
 svg { width: 20px; height: 20px; vertical-align: middle; fill: none; stroke: currentColor; stroke-width: 2 }
 </style>
@@ -38,7 +42,13 @@ svg { width: 20px; height: 20px; vertical-align: middle; fill: none; stroke: cur
 <article id="map"><header><h2 class="text-title" data-fr="Carte des coupures" data-ar="خريطة الانقطاعات">Carte des coupures</h2></header>
 <section>
 <div class="row" id="filters"><button data-filter="all" data-fr="Tous" data-ar="الكل">Tous</button><button data-filter="power" data-fr="Électricité" data-ar="الكهرباء">Électricité</button><button data-filter="water" data-fr="Eau" data-ar="الماء">Eau</button></div>
-<div class="map"><button class="power" data-go="detail"><svg viewBox="0 0 24 24"><path d="M13 2 5 14h7l-1 8 8-12h-7z"/></svg> <span data-fr="Électricité" data-ar="الكهرباء">Électricité</span></button></div>
+<div class="map">
+<svg class="streets" viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<path d="M-20 40 90 75 180 35 340 70 M-20 100 80 135 190 90 340 125 M-20 175 100 195 210 145 340 175 M-10 230 110 240 240 200 340 220 M35 -20 55 65 40 120 65 185 50 260 M105 -20 90 75 115 120 100 195 125 260 M170 -20 180 35 160 100 185 155 170 260 M245 -20 225 50 245 100 210 145 240 200 260 260 M300 -20 280 60 300 120 280 180 305 260"/>
+</svg>
+<span class="district">Tevragh Zeina</span>
+<button class="marker power" data-go="detail"><svg viewBox="0 0 24 24"><path d="M13 2 5 14h7l-1 8 8-12h-7z"/></svg> <span data-fr="Électricité" data-ar="الكهرباء">Électricité</span></button>
+</div>
 <button data-go="detail" data-fr="Tevragh Zeina · 4 signalements" data-ar="تفرغ زينة · 4 بلاغات">Tevragh Zeina · 4 signalements</button>
 <button class="primary" data-go="report" data-fr="Signaler une coupure" data-ar="الإبلاغ عن انقطاع">Signaler une coupure</button>
 </section><nav><button data-go="map" data-fr="Carte" data-ar="الخريطة">Carte</button><button data-go="report" data-fr="Signalement" data-ar="بلاغ">Signalement</button></nav></article>
