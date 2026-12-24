@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Dashboard Coupures.mr</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* design/tokens.css, copié tel quel */
+/* Généré par design/build_tokens.py à partir de design/tokens.json. Ne pas modifier à la main. */
+
+:root,
+[data-theme="light"] {
+  --surface: #f7f8fa;
+  --surface-raised: #ffffff;
+  --border: #d5dae3;
+  --ink: #14213d;
+  --ink-muted: #5b6270;
+  --brand: #14213d;
+  --on-brand: #ffffff;
+  --power: #b07b00;
+  --power-text: #8a5a00;
+  --power-tint: #fdf1cc;
+  --water: #1b8a8f;
+  --water-text: #126266;
+  --water-tint: #d7f0f1;
+  --status-reported: #4a505c;
+  --status-reported-bg: #eceef2;
+  --status-confirmed: #9a4408;
+  --status-confirmed-bg: #fdebd3;
+  --status-in-progress: #1d4ed8;
+  --status-in-progress-bg: #dee7fd;
+  --status-resolved: #1a6b44;
+  --status-resolved-bg: #d9f2e5;
+  --status-rejected: #b42318;
+  --status-rejected-bg: #fbe1de;
+  --focus: #2f6feb;
+  --shadow-card: 0 1px 2px #14213d14, 0 2px 8px #14213d0f;
+}
+[data-theme="dark"] {
+  --surface: #0f1524;
+  --surface-raised: #182036;
+  --border: #2b3550;
+  --ink: #eef1f7;
+  --ink-muted: #a3acbd;
+  --brand: #8fa8e0;
+  --on-brand: #0f1524;
+  --power: #f5b92e;
+  --power-text: #f5b92e;
+  --power-tint: #3a2e0c;
+  --water: #3fb8bd;
+  --water-text: #5cc8cc;
+  --water-tint: #0e3436;
+  --status-reported: #c2c9d6;
+  --status-reported-bg: #262e44;
+  --status-confirmed: #f8b15a;
+  --status-confirmed-bg: #3d2610;
+  --status-in-progress: #9db8fa;
+  --status-in-progress-bg: #1b2a55;
+  --status-resolved: #6fd3a2;
+  --status-resolved-bg: #113526;
+  --status-rejected: #f7958b;
+  --status-rejected-bg: #45191a;
+  --focus: #7aa2f7;
+  --shadow-card: none;
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --tap-min: 48px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+  --font-sans: "IBM Plex Sans Arabic", "IBM Plex Sans", system-ui, sans-serif;
+}
+.text-display { font: 700 32px/40px var(--font-sans); }
+.text-title { font: 600 22px/30px var(--font-sans); }
+.text-heading { font: 600 18px/26px var(--font-sans); }
+.text-body { font: 400 16px/24px var(--font-sans); }
+.text-body-strong { font: 600 16px/24px var(--font-sans); }
+.text-small { font: 400 14px/20px var(--font-sans); }
+.text-label { font: 600 13px/16px var(--font-sans); }
+/* composants, uniquement avec les tokens */
+html,body{margin:0}
+body{background:var(--surface);color:var(--ink)}
+[data-theme="dark"]{color-scheme:dark}
+h1,h2,h3,p{margin:0}
+button,input,textarea{font:inherit}
+.b,.p,.lk{min-height:var(--tap-min);padding:0 var(--space-4);border-radius:var(--radius-md);border:1px solid var(--border);background:var(--surface-raised);color:var(--ink);font:600 16px/24px var(--font-sans);cursor:pointer}
+.p{border-radius:var(--radius-pill)}
+.b:disabled,.lk:disabled{opacity:.45;cursor:not-allowed}
+.bk,.on{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+.rd{color:var(--status-rejected);border-color:var(--status-rejected)}
+.c{display:inline-flex;align-items:center;gap:var(--space-1);padding:var(--space-1) var(--space-3);border-radius:var(--radius-pill);font:600 13px/16px var(--font-sans);text-transform:uppercase;white-space:nowrap}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font:400 14px/20px var(--font-sans);background:var(--surface-raised)}
+.t th{text-align:start;font:600 13px/16px var(--font-sans);color:var(--ink-muted);padding:var(--space-3);border-bottom:1px solid var(--border);white-space:nowrap}
+.t td{padding:var(--space-2) var(--space-3);border-bottom:1px solid var(--border);vertical-align:middle}
+.t tbody tr:hover td{background:var(--surface)}
+.f{width:100%;box-sizing:border-box;min-height:var(--tap-min);padding:var(--space-2) var(--space-3);border:1px solid var(--border);border-radius:var(--radius-sm);font:400 16px/24px var(--font-sans);background:var(--surface-raised);color:var(--ink)}
+label{display:block;margin-bottom:var(--space-1);font:600 13px/16px var(--font-sans)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);min-height:var(--tap-min);padding:0 var(--space-3);border-radius:var(--radius-md);border:0;background:transparent;width:100%;text-align:start;font:600 16px/24px var(--font-sans);color:var(--on-brand);cursor:pointer}
+.nav.on{background:var(--surface-raised);color:var(--ink)}
+.b:focus-visible,.p:focus-visible,.nav:focus-visible,.lk:focus-visible,.f:focus-visible,.mk:focus-visible,.x:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.grid{background-color:var(--surface);background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:64px 64px}
+.mk{position:absolute;transform:translate(-50%,-50%);border-radius:50%;border:2px solid var(--surface-raised);box-shadow:var(--shadow-card);cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;color:var(--surface-raised)}
+.box{background:var(--surface-raised);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-card)}
+.tg{display:inline-flex;align-items:center;gap:var(--space-2)}
+.nw{white-space:nowrap}
+.scrim{position:fixed;inset:0;z-index:19;border:0;padding:0;background:color-mix(in srgb,var(--ink) 40%,transparent);cursor:pointer}
+.drawer{position:fixed;top:0;inset-inline-end:0;z-index:20;height:100vh;width:min(460px,100vw);box-sizing:border-box;overflow-y:auto;border-radius:0}
+.x{width:var(--tap-min);height:var(--tap-min);border-radius:var(--radius-md);border:1px solid var(--border);background:var(--surface-raised);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:none}
+@media (min-width: 800px){.shell{height:100vh;flex-wrap:nowrap!important;overflow:hidden}.shell>nav{flex:0 0 248px!important;height:100vh;box-sizing:border-box;overflow-y:auto}.shell>main{height:100vh;box-sizing:border-box;overflow-y:auto}}
+</style>
+</helmet>
+<div data-theme="{{ scheme }}" dir="{{ dir }}" lang="{{ lang }}" class="text-body" style="min-height: 100vh; background: var(--surface); color: var(--ink); ">
+
+<sc-if value="{{ isApp }}" hint-placeholder-val="{{ true }}">
+<div class="shell" style="display: flex; flex-wrap: wrap; min-height: 100vh">
+<nav aria-label="{{ t.menu }}" style="flex: 1 1 232px; background: var(--brand); color: var(--on-brand); padding: var(--space-6) var(--space-4); display: flex; flex-direction: column; gap: var(--space-6)">
+<div style="display: flex; align-items: center; gap: var(--space-3); padding: 0 var(--space-1)">
+<svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="var(--on-brand)"></rect><path d="M15 7 8 21h6l-2 11 9-16h-6l3-9z" fill="var(--power)"></path><path d="M29 12c-4 5-5 8-5 10a5 5 0 0 0 10 0c0-2-1-5-5-10z" fill="var(--water)"></path></svg>
+<span class="text-heading"  dir="ltr">Coupures.mr</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: var(--space-1)">
+<span class="text-label" style="opacity: .7; padding: 0 var(--space-3) var(--space-1)">{{ t.grpOps }}</span>
+<sc-for list="{{ navOps }}" as="n" hint-placeholder-count="5">
+<button class="{{ n.cls }}" onClick="{{ n.go }}" aria-current="{{ n.cur }}"><span style="display: inline-flex; align-items: center; gap: var(--space-3)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ n.icon }}"></path></svg>{{ n.label }}</span><sc-if value="{{ n.badge }}" hint-placeholder-val="{{ false }}"><span class="c" style="background: var(--surface-raised); color: var(--ink); padding: var(--space-1) var(--space-2)">{{ n.badge }}</span></sc-if></button>
+</sc-for>
+</div>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; padding: var(--space-6) clamp(var(--space-4), 3vw, var(--space-8)) var(--space-8); display: flex; flex-direction: column; gap: var(--space-6)">
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); padding-bottom: var(--space-4); border-bottom: 1px solid var(--border)">
+<div class="text-small" style="color: var(--ink-muted)">{{ crumbGroup }} <span aria-hidden="true">/</span> <strong style="color: var(--ink)">{{ crumb }}</strong></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2)">
+<button class="b tg" onClick="{{ toggleTheme }}" aria-label="{{ t.themeAria }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ themeIcon }}"></path></svg>{{ themeLabel }}</button>
+<button class="b" onClick="{{ toggleLang }}" lang="{{ otherLang }}">{{ t.otherLangName }}</button>
+<div style="display: flex; align-items: center; gap: var(--space-2)"><span class="text-label" style="width: 40px; height: 40px; border-radius: 50%; background: var(--brand); color: var(--on-brand); display: inline-flex; align-items: center; justify-content: center">{{ me.ini }}</span><span class="text-small" ><strong >{{ me.name }}</strong><br><span style="color: var(--ink-muted)">{{ me.label }}</span></span></div>
+</div>
+</header>
+
+<sc-if value="{{ isInc }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: var(--space-4)">
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: end; justify-content: space-between">
+<div><h1 class="text-display">{{ t.incidents }}</h1><p style="margin: var(--space-1) 0 0; color: var(--ink-muted)">{{ t.incLead }}</p></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center">
+<sc-for list="{{ fTypes }}" as="x" hint-placeholder-count="3"><button class="{{ x.cls }}" onClick="{{ x.go }}">{{ x.label }}</button></sc-for>
+<span style="width: 1px; height: 24px; background: var(--border); margin: 0 var(--space-1)"></span>
+<sc-for list="{{ fStats }}" as="x" hint-placeholder-count="6"><button class="{{ x.cls }}" onClick="{{ x.go }}">{{ x.label }}</button></sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-6); align-items: flex-start">
+<div style="flex: 999 1 520px; min-width: 0; border: 1px solid var(--border); border-radius: var(--radius-md); overflow-x: auto">
+<table class="t" style="min-width: 760px">
+<thead><tr><th scope="col" style="width: 8%">{{ t.thNo }}</th><th scope="col" style="width: 15%">{{ t.thType }}</th><th scope="col" style="width: 16%">{{ t.thNb }}</th><th scope="col" style="width: 16%">{{ t.thStatus }}</th><th scope="col" style="width: 11%">{{ t.thSev }}</th><th scope="col" style="width: 10%">{{ t.thPeople }}</th><th scope="col" style="width: 9%">{{ t.thStart }}</th><th scope="col" style="width: 15%">{{ t.thAgent }}</th></tr></thead>
+<tbody>
+<sc-for list="{{ incRows }}" as="i" hint-placeholder-count="6">
+<tr style="background: {{ i.rowBg }}">
+<td><button class="lk" onClick="{{ i.pick }}" aria-label="{{ i.aria }}">#{{ i.id }}</button></td>
+<td><span class="c" style="background: {{ i.tBg }}; color: {{ i.tFg }}"><sc-if value="{{ i.isP }}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"></path></svg></sc-if><sc-if value="{{ i.isW }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-4 5-6 8-6 11a6 6 0 0 0 12 0c0-3-2-6-6-11z"></path></svg></sc-if>{{ i.tLabel }}</span></td>
+<td class="nw">{{ i.nbName }}</td>
+<td><span class="c" style="background: {{ i.sBg }}; color: {{ i.sFg }}">{{ i.sLabel }}</span></td>
+<td><span style="display: inline-flex; align-items: center; gap: var(--space-1)">{{ i.sevLabel }}</span></td>
+<td>{{ i.people }}</td>
+<td class="nw"><span dir="ltr">{{ i.startTxt }}</span></td>
+<td class="nw"><sc-if value="{{ i.agent }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: var(--space-2)"><span class="text-label" style="width: 28px; height: 28px; border-radius: 50%; background: var(--status-in-progress-bg); color: var(--status-in-progress); display: inline-flex; align-items: center; justify-content: center">{{ i.agentIni }}</span>{{ i.agent }}</span></sc-if><sc-if value="{{ i.noAgent }}" hint-placeholder-val="{{ true }}"><span style="color: var(--ink-muted)">{{ t.notAssigned }}</span></sc-if></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+<sc-if value="{{ noInc }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: var(--space-6); text-align: center; color: var(--ink-muted); background: var(--surface-raised)">{{ t.noInc }}</p></sc-if>
+<div class="text-small" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); padding: var(--space-2) var(--space-3); background: var(--surface-raised); color: var(--ink-muted)"><span>{{ incCountTxt }}</span><span style="display: flex; gap: var(--space-2)"><button class="lk" disabled="{{ true }}" style="opacity: .5">{{ t.prev }}</button><button class="lk" disabled="{{ true }}" style="opacity: .5">{{ t.next }}</button></span></div>
+</div>
+
+<sc-if value="{{ hasSel }}" hint-placeholder-val="{{ true }}">
+<button class="scrim" aria-label="{{ t.close }}" onClick="{{ closeSel }}"></button>
+<aside class="box drawer" role="dialog" aria-label="{{ t.incCard }}" style="padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-6)">
+<div style="display: flex; flex-direction: column; gap: var(--space-2)">
+<div style="display: flex; gap: var(--space-2); flex-wrap: wrap; align-items: center"><button class="x" onClick="{{ closeSel }}" aria-label="{{ t.close }}" style="order: 2; margin-inline-start: auto"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button><span class="c" style="background: {{ sel.tBg }}; color: {{ sel.tFg }}"><sc-if value="{{ sel.isP }}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"></path></svg></sc-if><sc-if value="{{ sel.isW }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-4 5-6 8-6 11a6 6 0 0 0 12 0c0-3-2-6-6-11z"></path></svg></sc-if>{{ sel.tLabel }}</span><span class="c" style="background: {{ sel.sBg }}; color: {{ sel.sFg }}">{{ sel.sLabel }}</span><span class="c" style="background: var(--surface); color: var(--ink-muted)">{{ t.sevWord }} {{ sel.sevLabel }}</span></div>
+<h2 class="text-title">{{ sel.headline }}</h2>
+<p class="text-small" style="margin: 0; color: var(--ink-muted)">{{ sel.metaLine }}</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3)">
+<div style="background: var(--surface); border-radius: var(--radius-md); padding: var(--space-3)"><div class="text-title" >{{ sel.rep }}</div><div class="text-small" style="color: var(--ink-muted)">{{ t.reports }}</div></div>
+<div style="background: var(--surface); border-radius: var(--radius-md); padding: var(--space-3)"><div class="text-title" >{{ sel.still }}</div><div class="text-small" style="color: var(--ink-muted)">{{ t.meToo }}</div></div>
+<div style="background: var(--surface); border-radius: var(--radius-md); padding: var(--space-3)"><div class="text-title" >{{ sel.rest }}</div><div class="text-small" style="color: var(--ink-muted)">{{ t.backOn }}</div></div>
+<div style="background: var(--status-in-progress-bg); border-radius: var(--radius-md); padding: var(--space-3)"><div class="text-title"  dir="ltr">{{ sel.estTxt }}</div><div class="text-small" style="color: var(--ink-muted)">{{ sel.confLine }}</div></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: var(--space-3)">
+<h3 class="text-heading">{{ t.actions }}</h3>
+<sc-if value="{{ act.any }}" hint-placeholder-val="{{ true }}">
+<div><label for="note">{{ t.noteLabel }}</label><textarea id="note" class="f" rows="2" maxlength="280" value="{{ note }}" onChange="{{ onNote }}" placeholder="{{ t.notePh }}"></textarea></div>
+</sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-2)">
+<sc-if value="{{ act.take }}" hint-placeholder-val="{{ true }}"><button class="b bk" onClick="{{ take }}">{{ t.take }}</button></sc-if>
+<sc-if value="{{ act.resolve }}" hint-placeholder-val="{{ false }}"><button class="b bk" onClick="{{ resolve }}">{{ t.resolve }}</button></sc-if>
+<sc-if value="{{ act.reject }}" hint-placeholder-val="{{ false }}"><button class="b rd" onClick="{{ rejectInc }}">{{ t.rejectInc }}</button></sc-if>
+</div>
+<sc-if value="{{ act.hint }}" hint-placeholder-val="{{ false }}"><p class="text-small" style="margin: 0; color: var(--ink-muted); padding: var(--space-3); border-radius: var(--radius-md); background: var(--surface)">{{ act.hint }}</p></sc-if>
+</div>
+<div style="display: flex; flex-direction: column; gap: var(--space-3)">
+<h3 class="text-heading">{{ t.history }}</h3>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--space-3)">
+<sc-for list="{{ sel.hist }}" as="e" hint-placeholder-count="3">
+<li class="text-small" style="display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: var(--space-3)"><span  dir="ltr">{{ e.t }}</span><span><strong>{{ e.change }}</strong><br><span style="color: var(--ink-muted)">{{ e.who }}{{ e.noteTxt }}</span></span></li>
+</sc-for>
+</ol>
+</div>
+</aside>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isMap }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: var(--space-4)">
+<div><h1 class="text-display">{{ t.mapTitle }}</h1><p style="margin: var(--space-1) 0 0; color: var(--ink-muted)">{{ mapLead }}</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-2)"><sc-for list="{{ fTypes }}" as="x" hint-placeholder-count="3"><button class="{{ x.cls }}" onClick="{{ x.go }}">{{ x.label }}</button></sc-for></div>
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-6); align-items: flex-start">
+<div class="grid" dir="ltr" style="flex: 999 1 520px; position: relative; height: 560px; border-radius: var(--radius-lg); border: 1px solid var(--border); overflow: hidden">
+<sc-for list="{{ nbLabels }}" as="q" hint-placeholder-count="9"><span class="text-label" style="position: absolute; left: {{ q.x }}%; top: {{ q.y }}%; transform: translate(-50%, 20px); color: var(--ink-muted); white-space: nowrap">{{ q.name }}</span></sc-for>
+<sc-for list="{{ markers }}" as="m" hint-placeholder-count="5"><button class="mk" style="left: {{ m.x }}%; top: {{ m.y }}%; width: {{ m.sz }}px; height: {{ m.sz }}px; background: {{ m.col }}; outline: {{ m.ring }}" onClick="{{ m.pick }}" aria-label="{{ m.aria }}"><sc-if value="{{ m.isP }}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"></path></svg></sc-if><sc-if value="{{ m.isW }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-4 5-6 8-6 11a6 6 0 0 0 12 0c0-3-2-6-6-11z"></path></svg></sc-if></button></sc-for>
+<span class="text-small" dir="{{ dir }}" style="position: absolute; left: var(--space-3); bottom: var(--space-3); color: var(--ink-muted); background: var(--surface-raised); padding: var(--space-1) var(--space-2); border-radius: var(--radius-sm)">{{ t.mapNote }}</span>
+</div>
+<aside class="box" style="flex: 1 1 300px; padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-3)">
+<sc-if value="{{ mapSel }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; gap: var(--space-2); flex-wrap: wrap"><span class="c" style="background: {{ mapSel.tBg }}; color: {{ mapSel.tFg }}"><sc-if value="{{ mapSel.isP }}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"></path></svg></sc-if><sc-if value="{{ mapSel.isW }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-4 5-6 8-6 11a6 6 0 0 0 12 0c0-3-2-6-6-11z"></path></svg></sc-if>{{ mapSel.tLabel }}</span><span class="c" style="background: {{ mapSel.sBg }}; color: {{ mapSel.sFg }}">{{ mapSel.sLabel }}</span></div>
+<h2 class="text-title">{{ mapSel.headline }}</h2>
+<p style="margin: 0; color: var(--ink-muted)">{{ mapSel.peopleLine }}</p>
+<button class="b bk" onClick="{{ openSel }}">{{ t.openCard }}</button>
+</sc-if>
+<sc-if value="{{ noMapSel }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: var(--ink-muted)">{{ t.pickPoint }}</p></sc-if>
+</aside>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isMod }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: var(--space-4)">
+<div><h1 class="text-display">{{ t.moderation }}</h1><p style="margin: var(--space-1) 0 0; color: var(--ink-muted)">{{ t.modLead }}</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-2)"><sc-for list="{{ modTabs }}" as="x" hint-placeholder-count="3"><button class="{{ x.cls }}" onClick="{{ x.go }}">{{ x.label }}</button></sc-for></div>
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-6); align-items: flex-start">
+<div style="flex: 999 1 520px; min-width: 0; border: 1px solid var(--border); border-radius: var(--radius-md); overflow-x: auto">
+<table class="t" style="min-width: 700px">
+<thead><tr><th scope="col" style="width: 10%">{{ t.thNo }}</th><th scope="col" style="width: 15%">{{ t.thType }}</th><th scope="col" style="width: 22%">{{ t.thAuthor }}</th><th scope="col" style="width: 10%">{{ t.thRel }}</th><th scope="col" style="width: 27%">{{ t.thComment }}</th><th scope="col" style="width: 16%">{{ t.thStatus }}</th></tr></thead>
+<tbody>
+<sc-for list="{{ modRows }}" as="r" hint-placeholder-count="5">
+<tr style="background: {{ r.rowBg }}">
+<td><button class="lk" onClick="{{ r.pick }}" aria-label="{{ r.aria }}">#{{ r.id }}</button></td>
+<td><span class="c" style="background: {{ r.tBg }}; color: {{ r.tFg }}"><sc-if value="{{ r.isP }}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"></path></svg></sc-if><sc-if value="{{ r.isW }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-4 5-6 8-6 11a6 6 0 0 0 12 0c0-3-2-6-6-11z"></path></svg></sc-if>{{ r.tLabel }}</span></td>
+<td>{{ r.author }}<br><span class="text-small" style="color: var(--ink-muted)">{{ r.nbName }} · <span dir="ltr">{{ r.atTxt }}</span></span></td>
+<td><strong style="color: {{ r.relCol }}">{{ r.relTxt }}</strong></td>
+<td style="color: var(--ink-muted)">{{ r.commentTxt }}</td>
+<td><span class="c" style="background: {{ r.sBg }}; color: {{ r.sFg }}">{{ r.sLabel }}</span></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<sc-if value="{{ modSel }}" hint-placeholder-val="{{ true }}">
+<button class="scrim" aria-label="{{ t.close }}" onClick="{{ closeMod }}"></button>
+<aside class="box drawer" role="dialog" aria-label="{{ t.report }}" style="padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-4)">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-3)"><h2 class="text-title">{{ t.report }} #{{ modSel.id }}</h2><button class="x" onClick="{{ closeMod }}" aria-label="{{ t.close }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div>
+<div class="text-label" style="height: 150px; border-radius: var(--radius-md); background: {{ modSel.photoBg }}; display: flex; align-items: center; justify-content: center; color: var(--ink-muted)">{{ modSel.photoTxt }}</div>
+<p style="margin: 0">« {{ modSel.commentTxt }} »</p>
+<p class="text-small" style="margin: 0; color: var(--ink-muted)">{{ modSel.authorLine }}<br>{{ modSel.incLine }}</p>
+<div><span class="text-label" style="display: block; margin-bottom: var(--space-1)">{{ t.rejectReason }}</span><div style="display: flex; gap: var(--space-2); flex-wrap: wrap"><sc-for list="{{ reasons }}" as="x" hint-placeholder-count="4"><button class="{{ x.cls }}" onClick="{{ x.go }}">{{ x.label }}</button></sc-for></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-2)">
+<button class="b rd" onClick="{{ rejectRep }}" disabled="{{ modSel.noReject }}">{{ t.rejectRep }}</button>
+<button class="b" onClick="{{ blockUser }}" disabled="{{ modSel.blocked }}">{{ t.blockAuthor }}</button>
+</div>
+<sc-if value="{{ modSel.reasonTxt }}" hint-placeholder-val="{{ false }}"><p class="text-small" style="margin: 0; color: var(--status-rejected)">{{ modSel.reasonTxt }}</p></sc-if>
+</aside>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isStats }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: var(--space-6)">
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: end; justify-content: space-between">
+<div><h1 class="text-display">{{ t.stats }}</h1><p style="margin: var(--space-1) 0 0; color: var(--ink-muted)">{{ t.statsPeriod }}</p></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-3)">
+<sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4">
+<div style="border-radius: var(--radius-md); padding: var(--space-4); background: {{ k.bg }}; color: var(--ink)"><div class="text-label" style="color: {{ k.fg }}; text-transform: uppercase; display: flex; align-items: center; gap: var(--space-1)"><sc-if value="{{ k.isP }}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"></path></svg></sc-if><sc-if value="{{ k.isW }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-4 5-6 8-6 11a6 6 0 0 0 12 0c0-3-2-6-6-11z"></path></svg></sc-if>{{ k.label }}</div><div class="text-display"  dir="ltr">{{ k.value }}</div><div class="text-small" style="color: var(--ink-muted)">{{ k.sub }}</div></div>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: var(--space-6); align-items: stretch">
+<section class="box" style="flex: 3 1 460px; padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-4)">
+<div><h3 class="text-heading">{{ t.byHour }}</h3><p class="text-small" style="margin: var(--space-1) 0 0; color: var(--ink-muted)">{{ t.byHourFinding }}</p></div>
+<div style="display: flex; align-items: flex-end; gap: var(--space-1); height: 200px" role="img" aria-label="{{ t.byHourAria }}">
+<sc-for list="{{ hours }}" as="b" hint-placeholder-count="24"><div style="flex: 1 1 0; height: {{ b.h }}%; min-height: 2px; background: {{ b.col }}; border-radius: var(--radius-sm) var(--radius-sm) 0 0"></div></sc-for>
+</div>
+<div class="text-small" style="display: flex; gap: var(--space-1); color: var(--ink-muted)"><sc-for list="{{ hours }}" as="b" hint-placeholder-count="24"><span style="flex: 1 1 0; text-align: center">{{ b.lab }}</span></sc-for></div>
+</section>
+<section class="box" style="flex: 2 1 340px; padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-3)">
+<h3 class="text-heading">{{ t.byNb }}</h3>
+<sc-for list="{{ ranking }}" as="q" hint-placeholder-count="8">
+<div class="text-small" style="display: grid; grid-template-columns: 110px minmax(0, 1fr) 64px; gap: var(--space-3); align-items: center"><span >{{ q.name }}</span><span style="height: 12px; border-radius: var(--radius-pill); background: var(--surface)"><span style="display: block; height: 12px; width: {{ q.w }}%; background: var(--brand); border-radius: var(--radius-pill)"></span></span><span style="text-align: end">{{ q.hTxt }}</span></div>
+</sc-for>
+</section>
+</div>
+</div>
+</sc-if>
+
+<p class="text-small" style="margin: auto 0 0; padding-top: var(--space-4); border-top: 1px solid var(--border); color: var(--ink-muted)">{{ t.footer }}</p>
+</main>
+</div>
+<sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div role="status" style="position: fixed; inset-inline-end: var(--space-6); bottom: var(--space-6); max-width: 420px; background: var(--brand); color: var(--on-brand); padding: var(--space-4); border-radius: var(--radius-md); box-shadow: var(--shadow-card)">{{ toast }}</div></sc-if>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+const T = {
+  fr: {
+    loginTitle: 'Le tableau de bord des agents, modérateurs et admins', loginLead: 'Suivez les coupures d’eau et d’électricité signalées à Nouakchott, prenez-les en charge et publiez les coupures programmées.',
+    signInTitle: 'Connexion', phone: 'Numéro de téléphone', pwd: 'Mot de passe', signIn: 'Se connecter', pwdRequired: 'Mot de passe obligatoire.',
+    loginNote: 'Accès réservé aux agents, modérateurs et administrateurs. Les citoyens utilisent l’application mobile.',
+    close: 'Fermer', menu: 'Menu principal', grpOps: 'Opérations', grpAdmin: 'Administration', protoRole: 'Prototype · rôle affiché', logout: 'Se déconnecter',
+    nav: { incidents: 'Incidents', map: 'Carte', planned: 'Coupures programmées', moderation: 'Modération', stats: 'Statistiques', users: 'Utilisateurs', nbs: 'Quartiers' },
+    roles: { agent_somelec: 'Agent SOMELEC', agent_snde: 'Agent SNDE', moderator: 'Modérateur', admin: 'Admin' },
+    roleNames: { citizen: 'Citoyen', agent: 'Agent', moderator: 'Modérateur', admin: 'Admin' },
+    live: 'En direct', searchPh: 'Rechercher un n° ou un quartier', notifAria: 'Notifications, 3 non lues', themeAria: 'Changer de thème', dark: 'Mode sombre', light: 'Mode clair', otherLangName: 'العربية',
+    power: 'Électricité', water: 'Eau', st: { reported: 'Signalé', confirmed: 'Confirmé', in_progress: 'Pris en charge', resolved: 'Résolu', rejected: 'Rejeté', pending: 'En attente', attached: 'Rattaché' },
+    sev: { low: 'Faible', medium: 'Moyenne', high: 'Forte' }, conf: { low: 'faible', medium: 'moyenne', high: 'forte' },
+    incidents: 'Incidents', incLead: 'Signalements regroupés automatiquement, confirmés dès 3 personnes distinctes.', export: 'Exporter en CSV',
+    kActive: 'Incidents actifs', kActiveSub: 'signalés, confirmés ou pris en charge', kWait: 'En attente d’un agent', kWaitSub: 'confirmés, sans agent assigné', kProg: 'Pris en charge', kProgSub: 'une équipe est sur place', kRes: 'Résolus aujourd’hui', kResSub: 'durée moyenne 2 h 35',
+    fAll: 'Tous', fActive: 'Actifs', fRep: 'Signalés', fConf: 'Confirmés', fProg: 'Pris en charge', fRes: 'Résolus', fRej: 'Rejetés',
+    thNo: 'N°', thType: 'Type', thNb: 'Quartier', thStatus: 'Statut', thSev: 'Gravité', thPeople: 'Personnes', thStart: 'Début', thAgent: 'Agent',
+    notAssigned: 'Non assigné', noInc: 'Aucun incident pour ces filtres.', prev: 'Précédent', next: 'Suivant', incCard: 'Fiche de l’incident', sevWord: 'Gravité',
+    reports: 'signalements', meToo: '« Moi aussi »', backOn: '« C’est revenu »', actions: 'Actions', noteLabel: 'Note pour l’historique', notePh: 'Ex. équipe envoyée au poste',
+    take: 'Prendre en charge', resolve: 'Marquer comme résolu', rejectInc: 'Rejeter (faux incident)', history: 'Historique', system: 'Système', created: 'Créé : ', arrow: ' → ',
+    hClosed: 'Incident clôturé : aucune action n’est plus possible.', hPower: 'Incident d’électricité : réservé aux agents SOMELEC.', hWater: 'Incident d’eau : réservé aux agents SNDE.', hNotConf: 'Pas encore confirmé : il faut 3 personnes distinctes avant la prise en charge.', hMod: 'Un modérateur peut seulement rejeter un faux incident.',
+    sysNotes: {},
+    mapTitle: 'Carte des incidents', mapNote: 'Fond OpenStreetMap via Leaflet dans l’application · positions d’exemple', openCard: 'Ouvrir la fiche', pickPoint: 'Choisissez un point sur la carte pour voir l’incident.',
+    planned: 'Coupures programmées', plannedLead: 'Les abonnés des quartiers choisis sont prévenus à la publication et à l’annulation.', cancelled: 'Annulée', upcoming: 'À venir', cancel: 'Annuler',
+    newOutage: 'Nouvelle coupure', opPower: 'Publiée au nom de SOMELEC (électricité).', opWater: 'Publiée au nom de la SNDE (eau).', opAdmin: 'En tant qu’admin, choisissez l’opérateur.',
+    title: 'Titre', titlePh: 'Ex. travaux sur le réseau', nbsWord: 'Quartiers', start: 'Début', end: 'Fin', publish: 'Publier et prévenir les abonnés',
+    eTitle: 'Le titre est obligatoire.', eNb: 'Choisissez au moins un quartier.', eEnd: 'La fin doit être après le début.',
+    moderation: 'Modération', modLead: 'Un auteur est suspect quand sa fiabilité passe sous 0,50. Chaque rejet la fait baisser.', tAll: 'À examiner', tSus: 'Auteurs suspects', tRej: 'Rejetés',
+    thAuthor: 'Auteur', thRel: 'Fiabilité', thComment: 'Commentaire', report: 'Signalement', photo: 'Photo jointe (5 Mo max.)', noPhoto: 'Pas de photo', noComment: 'Sans commentaire',
+    relWord: 'fiabilité', blocked: 'compte bloqué', active: 'compte actif', attachedTo: 'Rattaché à l’incident #',
+    rejectReason: 'Motif du rejet', reasons: ['Faux signalement', 'Hors du quartier', 'Doublon', 'Photo sans rapport'], rejectRep: 'Rejeter le signalement', blockAuthor: 'Bloquer l’auteur', rejectedColon: 'Rejeté : ',
+    users: 'Utilisateurs', usersLead: 'Attribuez les rôles. Un agent est toujours rattaché à SOMELEC ou à la SNDE.', userSearch: 'Nom ou téléphone',
+    uAll: 'Tous', uCit: 'Citoyens', uAg: 'Agents', uMod: 'Modérateurs', uAdm: 'Admins',
+    thName: 'Nom', thPhone: 'Téléphone', thRole: 'Rôle', thAccount: 'Compte', thAction: 'Action', bBlocked: 'Bloqué', bActive: 'Actif', edit: 'Modifier',
+    operator: 'Opérateur', accountBlocked: 'Compte bloqué', reasonColon: 'Motif : ', blockReasons: { spam: 'Faux signalements répétés', admin: 'Bloqué par l’admin' }, autoSave: 'Les changements sont enregistrés automatiquement.',
+    nbs: 'Quartiers', nbsLead: 'Chaque signalement est placé dans le quartier dont le contour contient son point GPS.', thNameFr: 'Nom (fr)', thNameAr: 'Nom (ar)', thMo: 'Moughataa', thArea: 'Contour',
+    drawn: 'Dessiné', toDraw: 'À dessiner', editNb: 'Modifier ', newNb: 'Nouveau quartier', nameFr: 'Nom en français', nameAr: 'Nom en arabe', areaYes: 'Contour dessiné (MultiPolygon)', areaNo: 'Aucun contour pour l’instant', draw: 'Dessiner sur la carte', save: 'Enregistrer',
+    stats: 'Statistiques', statsPeriod: 'Décembre 2026 · 51 incidents', pM: 'Ce mois', p3: '3 mois', p12: '12 mois',
+    kPow: 'Électricité', kPowSub: 'incidents · 112,5 h de coupure', kPowAvg: 'Durée moyenne, électricité', kAvgSub: 'du premier signalement au retour', kWat: 'Eau', kWatSub: 'incidents · 61 h de coupure', kWatAvg: 'Durée moyenne, eau',
+    byHour: 'Coupures par heure de début', byHourFinding: '4 coupures sur 10 commencent entre 18 h et 22 h.', byHourAria: 'Nombre de coupures par heure, pic à 20 heures avec 7 coupures', byNb: 'Heures de coupure par quartier', hUnit: ' h',
+    footer: 'Prototype · données fictives.',
+    msgTake: n => 'Incident #' + n + ' pris en charge.', msgRes: n => 'Incident #' + n + ' marqué comme résolu. Les abonnés sont prévenus.', msgRej: n => 'Incident #' + n + ' rejeté.',
+    msgSaved: 'Modification enregistrée.', msgCancel: 'Coupure annulée. Les abonnés sont prévenus.', msgPub: 'Coupure publiée. Les abonnés sont prévenus.',
+    msgRejRep: n => 'Signalement #' + n + ' rejeté. La fiabilité de l’auteur baisse.', msgBlock: n => 'Le compte de ' + n + ' est bloqué.',
+    msgNbReq: 'Les noms français et arabe sont obligatoires.', msgNbSaved: 'Quartier enregistré.', msgNbNew: 'Quartier créé.', msgCsv: 'Export CSV prêt : incidents du 1er au 31 décembre.',
+    msgNotif: '3 notifications non lues : incident #88 confirmé, incident #84 résolu, coupure du 28 déc. publiée.',
+    headPower: 'Coupure d’électricité à ', headWater: 'Coupure d’eau à ',
+    meta: (id, st, ag) => 'Incident #' + id + ' · commencé à ' + st + ' · ' + (ag ? 'pris en charge par ' + ag : 'aucun agent'),
+    confLine: c => 'fin estimée · confiance ' + c, people: (p, st, est) => p + ' personnes touchées · depuis ' + st + ' · fin estimée ' + est,
+    mapLead: n => n + ' coupures actives, mises à jour en direct. La taille du point suit la gravité.',
+    count: n => n ? '1 à ' + n + ' sur ' + n + (n > 1 ? ' incidents' : ' incident') : '0 incident',
+    tm: s => s, dec: n => String(n).replace('.', ',')
+  },
+  ar: {
+    loginTitle: 'لوحة التحكم للأعوان والمشرفين والمديرين', loginLead: 'تابعوا انقطاعات الماء والكهرباء المبلَّغ عنها في نواكشوط، وتكفّلوا بها، وانشروا الانقطاعات المبرمجة.',
+    signInTitle: 'تسجيل الدخول', phone: 'رقم الهاتف', pwd: 'كلمة المرور', signIn: 'دخول', pwdRequired: 'كلمة المرور إلزامية.',
+    loginNote: 'الدخول مخصص للأعوان والمشرفين والمديرين. يستخدم المواطنون تطبيق الهاتف.',
+    close: 'إغلاق', menu: 'القائمة الرئيسية', grpOps: 'العمليات', grpAdmin: 'الإدارة', protoRole: 'نموذج أولي · الدور المعروض', logout: 'تسجيل الخروج',
+    nav: { incidents: 'الحوادث', map: 'الخريطة', planned: 'الانقطاعات المبرمجة', moderation: 'الإشراف', stats: 'الإحصائيات', users: 'المستخدمون', nbs: 'الأحياء' },
+    roles: { agent_somelec: 'عون SOMELEC', agent_snde: 'عون SNDE', moderator: 'مشرف', admin: 'مدير' },
+    roleNames: { citizen: 'مواطن', agent: 'عون', moderator: 'مشرف', admin: 'مدير' },
+    live: 'مباشر', searchPh: 'ابحث برقم أو حي', notifAria: 'الإشعارات، 3 غير مقروءة', themeAria: 'تغيير المظهر', dark: 'الوضع الليلي', light: 'الوضع النهاري', otherLangName: 'Français',
+    power: 'الكهرباء', water: 'الماء', st: { reported: 'مُبلَّغ عنه', confirmed: 'مؤكَّد', in_progress: 'قيد المعالجة', resolved: 'محلول', rejected: 'مرفوض', pending: 'في الانتظار', attached: 'مُلحَق' },
+    sev: { low: 'ضعيفة', medium: 'متوسطة', high: 'قوية' }, conf: { low: 'ضعيفة', medium: 'متوسطة', high: 'قوية' },
+    incidents: 'الحوادث', incLead: 'تُجمَّع البلاغات تلقائيًا، وتُؤكَّد ابتداءً من 3 أشخاص مختلفين.', export: 'تصدير CSV',
+    kActive: 'الحوادث النشطة', kActiveSub: 'مُبلَّغ عنها أو مؤكَّدة أو قيد المعالجة', kWait: 'في انتظار عون', kWaitSub: 'مؤكَّدة دون عون مكلَّف', kProg: 'قيد المعالجة', kProgSub: 'فريق في الموقع', kRes: 'حُلَّت اليوم', kResSub: 'متوسط المدة 2:35',
+    fAll: 'الكل', fActive: 'النشطة', fRep: 'المُبلَّغ عنها', fConf: 'المؤكَّدة', fProg: 'قيد المعالجة', fRes: 'المحلولة', fRej: 'المرفوضة',
+    thNo: 'الرقم', thType: 'النوع', thNb: 'الحي', thStatus: 'الحالة', thSev: 'الخطورة', thPeople: 'الأشخاص', thStart: 'البداية', thAgent: 'العون',
+    notAssigned: 'غير مكلَّف', noInc: 'لا توجد حوادث لهذه المرشحات.', prev: 'السابق', next: 'التالي', incCard: 'بطاقة الحادث', sevWord: 'الخطورة',
+    reports: 'بلاغات', meToo: '«أنا أيضًا»', backOn: '«عادت الخدمة»', actions: 'الإجراءات', noteLabel: 'ملاحظة للسجل', notePh: 'مثال: أُرسل فريق إلى المحطة',
+    take: 'التكفّل بالحادث', resolve: 'تحديده كمحلول', rejectInc: 'رفض (حادث كاذب)', history: 'السجل', system: 'النظام', created: 'أُنشئ: ', arrow: ' ← ',
+    hClosed: 'الحادث مغلق: لم يعد أي إجراء ممكنًا.', hPower: 'حادث كهرباء: مخصص لأعوان SOMELEC.', hWater: 'حادث ماء: مخصص لأعوان SNDE.', hNotConf: 'لم يُؤكَّد بعد: يلزم 3 أشخاص مختلفين قبل التكفّل.', hMod: 'يمكن للمشرف فقط رفض حادث كاذب.',
+    sysNotes: { 'Premier signalement': 'أول بلاغ', '3 personnes distinctes': '3 أشخاص مختلفين', '3 « C’est revenu »': '3 «عادت الخدمة»' },
+    mapTitle: 'خريطة الحوادث', mapNote: 'خلفية OpenStreetMap عبر Leaflet في التطبيق · مواقع تجريبية', openCard: 'فتح البطاقة', pickPoint: 'اختر نقطة على الخريطة لعرض الحادث.',
+    planned: 'الانقطاعات المبرمجة', plannedLead: 'يُبلَّغ مشتركو الأحياء المختارة عند النشر وعند الإلغاء.', cancelled: 'ملغى', upcoming: 'قادم', cancel: 'إلغاء',
+    newOutage: 'انقطاع جديد', opPower: 'يُنشر باسم SOMELEC (الكهرباء).', opWater: 'يُنشر باسم SNDE (الماء).', opAdmin: 'بصفتك مديرًا، اختر المشغّل.',
+    title: 'العنوان', titlePh: 'مثال: أشغال على الشبكة', nbsWord: 'الأحياء', start: 'البداية', end: 'النهاية', publish: 'نشر وإبلاغ المشتركين',
+    eTitle: 'العنوان إلزامي.', eNb: 'اختر حيًّا واحدًا على الأقل.', eEnd: 'يجب أن تكون النهاية بعد البداية.',
+    moderation: 'الإشراف', modLead: 'يُعتبر المبلِّغ مشبوهًا عندما تقل موثوقيته عن 0.50. كل رفض يُخفّضها.', tAll: 'للمراجعة', tSus: 'مبلِّغون مشبوهون', tRej: 'المرفوضة',
+    thAuthor: 'المبلِّغ', thRel: 'الموثوقية', thComment: 'التعليق', report: 'البلاغ', photo: 'صورة مرفقة (5 ميغابايت كحد أقصى)', noPhoto: 'لا توجد صورة', noComment: 'بدون تعليق',
+    relWord: 'الموثوقية', blocked: 'حساب محظور', active: 'حساب نشط', attachedTo: 'مُلحَق بالحادث #',
+    rejectReason: 'سبب الرفض', reasons: ['بلاغ كاذب', 'خارج الحي', 'مكرَّر', 'صورة لا علاقة لها'], rejectRep: 'رفض البلاغ', blockAuthor: 'حظر المبلِّغ', rejectedColon: 'مرفوض: ',
+    users: 'المستخدمون', usersLead: 'وزّع الأدوار. يرتبط العون دائمًا بـ SOMELEC أو SNDE.', userSearch: 'الاسم أو الهاتف',
+    uAll: 'الكل', uCit: 'المواطنون', uAg: 'الأعوان', uMod: 'المشرفون', uAdm: 'المديرون',
+    thName: 'الاسم', thPhone: 'الهاتف', thRole: 'الدور', thAccount: 'الحساب', thAction: 'إجراء', bBlocked: 'محظور', bActive: 'نشط', edit: 'تعديل',
+    operator: 'المشغّل', accountBlocked: 'حساب محظور', reasonColon: 'السبب: ', blockReasons: { spam: 'بلاغات كاذبة متكررة', admin: 'محظور من طرف المدير' }, autoSave: 'تُحفظ التغييرات تلقائيًا.',
+    nbs: 'الأحياء', nbsLead: 'يوضع كل بلاغ في الحي الذي تحتوي حدوده على موقعه الجغرافي.', thNameFr: 'الاسم (بالفرنسية)', thNameAr: 'الاسم (بالعربية)', thMo: 'المقاطعة', thArea: 'الحدود',
+    drawn: 'مرسومة', toDraw: 'غير مرسومة', editNb: 'تعديل ', newNb: 'حي جديد', nameFr: 'الاسم بالفرنسية', nameAr: 'الاسم بالعربية', areaYes: 'الحدود مرسومة (MultiPolygon)', areaNo: 'لا توجد حدود حاليًا', draw: 'الرسم على الخريطة', save: 'حفظ',
+    stats: 'الإحصائيات', statsPeriod: 'ديسمبر 2026 · 51 حادثًا', pM: 'هذا الشهر', p3: '3 أشهر', p12: '12 شهرًا',
+    kPow: 'الكهرباء', kPowSub: 'حادثًا · 112.5 ساعة انقطاع', kPowAvg: 'متوسط المدة، الكهرباء', kAvgSub: 'من أول بلاغ إلى عودة الخدمة', kWat: 'الماء', kWatSub: 'حادثًا · 61 ساعة انقطاع', kWatAvg: 'متوسط المدة، الماء',
+    byHour: 'الانقطاعات حسب ساعة البداية', byHourFinding: '4 انقطاعات من كل 10 تبدأ بين الساعة 18 و22.', byHourAria: 'عدد الانقطاعات حسب الساعة، الذروة عند الساعة 20 بـ 7 انقطاعات', byNb: 'ساعات الانقطاع حسب الحي', hUnit: ' س',
+    footer: 'نموذج أولي · بيانات وهمية.',
+    msgTake: n => 'تم التكفّل بالحادث #' + n + '.', msgRes: n => 'تم تحديد الحادث #' + n + ' كمحلول. تم إبلاغ المشتركين.', msgRej: n => 'تم رفض الحادث #' + n + '.',
+    msgSaved: 'تم حفظ التعديل.', msgCancel: 'أُلغي الانقطاع. تم إبلاغ المشتركين.', msgPub: 'نُشر الانقطاع. تم إبلاغ المشتركين.',
+    msgRejRep: n => 'رُفض البلاغ #' + n + '. تنخفض موثوقية المبلِّغ.', msgBlock: n => 'تم حظر حساب ' + n + '.',
+    msgNbReq: 'الاسمان بالفرنسية والعربية إلزاميان.', msgNbSaved: 'تم حفظ الحي.', msgNbNew: 'تم إنشاء الحي.', msgCsv: 'ملف CSV جاهز: حوادث من 1 إلى 31 ديسمبر.',
+    msgNotif: '3 إشعارات غير مقروءة: تأكيد الحادث #88، حلّ الحادث #84، نشر انقطاع 28 ديسمبر.',
+    headPower: 'انقطاع الكهرباء في ', headWater: 'انقطاع الماء في ',
+    meta: (id, st, ag) => 'الحادث #' + id + ' · بدأ الساعة ' + st + ' · ' + (ag ? 'يتكفّل به ' + ag : 'لا يوجد عون'),
+    confLine: c => 'النهاية المتوقعة · ثقة ' + c, people: (p, st, est) => p + ' أشخاص متأثرون · منذ ' + st + ' · النهاية المتوقعة ' + est,
+    mapLead: n => n + ' انقطاعات نشطة، تُحدَّث مباشرة. حجم النقطة يتبع الخطورة.',
+    count: n => n ? '1 إلى ' + n + ' من ' + n : '0',
+    tm: s => s.replace(' h ', ':'), dec: n => String(n)
+  }
+};
+const h = (t, who, from, to, note) => ({ t, who, from, to, note });
+const NB = [
+  { id: 1, fr: 'Tevragh Zeina', ar: 'تفرغ زينة', mo: 'Tevragh Zeina', lat: 18.108, lng: -15.982, area: true },
+  { id: 2, fr: 'Ksar', ar: 'لكصر', mo: 'Ksar', lat: 18.100, lng: -15.952, area: true },
+  { id: 3, fr: 'Sebkha', ar: 'السبخة', mo: 'Sebkha', lat: 18.076, lng: -15.975, area: true },
+  { id: 4, fr: 'El Mina', ar: 'الميناء', mo: 'El Mina', lat: 18.052, lng: -15.966, area: true },
+  { id: 5, fr: 'Arafat', ar: 'عرفات', mo: 'Arafat', lat: 18.055, lng: -15.934, area: true },
+  { id: 6, fr: 'Dar Naim', ar: 'دار النعيم', mo: 'Dar Naim', lat: 18.116, lng: -15.924, area: true },
+  { id: 7, fr: 'Teyarett', ar: 'تيارت', mo: 'Teyarett', lat: 18.133, lng: -15.950, area: false },
+  { id: 8, fr: 'Toujounine', ar: 'توجنين', mo: 'Toujounine', lat: 18.078, lng: -15.906, area: true },
+  { id: 9, fr: 'Riyad', ar: 'الرياض', mo: 'Riyad', lat: 18.022, lng: -15.944, area: false }
+];
+const ROLES = {
+  agent_somelec: { name: 'Sidi Ould Brahim', role: 'agent', op: 'power' },
+  agent_snde: { name: 'Mariem Mint Sidi', role: 'agent', op: 'water' },
+  moderator: { name: 'Cheikh Ould Ahmed', role: 'moderator' },
+  admin: { name: 'Fatimetou Mint Salem', role: 'admin' }
+};
+const V = n => 'var(--' + n + ')';
+const STC = { reported: ['status-reported-bg', 'status-reported'], confirmed: ['status-confirmed-bg', 'status-confirmed'], in_progress: ['status-in-progress-bg', 'status-in-progress'], resolved: ['status-resolved-bg', 'status-resolved'], rejected: ['status-rejected-bg', 'status-rejected'], pending: ['status-reported-bg', 'status-reported'], attached: ['status-in-progress-bg', 'status-in-progress'] };
+const TYC = { power: ['power-tint', 'power-text', 'power'], water: ['water-tint', 'water-text', 'water'] };
+const SEVC = { low: 'status-reported', medium: 'status-confirmed', high: 'status-rejected' };
+const INC = [
+  { id: 91, type: 'water', status: 'reported', sev: 'low', nb: 3, rep: 2, still: 0, rest: 0, agent: '', start: '20 h 40', est: '—', conf: '', hist: [h('20 h 40', '', '', 'reported', 'Premier signalement')] },
+  { id: 90, type: 'power', status: 'reported', sev: 'low', nb: 7, rep: 1, still: 0, rest: 0, agent: '', start: '20 h 52', est: '—', conf: '', hist: [h('20 h 52', '', '', 'reported', 'Premier signalement')] },
+  { id: 88, type: 'power', status: 'confirmed', sev: 'medium', nb: 1, rep: 4, still: 3, rest: 0, agent: '', start: '20 h 01', est: '22 h 10', conf: 'medium', hist: [h('20 h 01', '', '', 'reported', 'Premier signalement'), h('20 h 09', '', 'reported', 'confirmed', '3 personnes distinctes')] },
+  { id: 89, type: 'power', status: 'confirmed', sev: 'high', nb: 8, rep: 6, still: 7, rest: 0, agent: '', start: '19 h 30', est: '23 h 40', conf: 'low', hist: [h('19 h 30', '', '', 'reported', 'Premier signalement'), h('19 h 34', '', 'reported', 'confirmed', '3 personnes distinctes')] },
+  { id: 87, type: 'power', status: 'in_progress', sev: 'high', nb: 5, rep: 9, still: 14, rest: 1, agent: 'Sidi Ould Brahim', start: '18 h 20', est: '21 h 30', conf: 'high', hist: [h('18 h 20', '', '', 'reported', 'Premier signalement'), h('18 h 26', '', 'reported', 'confirmed', '3 personnes distinctes'), h('18 h 47', 'Sidi Ould Brahim', 'confirmed', 'in_progress', 'Équipe envoyée au poste d’Arafat')] },
+  { id: 85, type: 'water', status: 'in_progress', sev: 'medium', nb: 6, rep: 3, still: 4, rest: 0, agent: 'Mariem Mint Sidi', start: '16 h 05', est: '23 h 00', conf: 'medium', hist: [h('16 h 05', '', '', 'reported', 'Premier signalement'), h('16 h 30', '', 'reported', 'confirmed', '3 personnes distinctes'), h('17 h 02', 'Mariem Mint Sidi', 'confirmed', 'in_progress', 'Fuite sur la conduite principale')] },
+  { id: 84, type: 'power', status: 'resolved', sev: 'low', nb: 2, rep: 3, still: 1, rest: 3, agent: '', start: '17 h 10', est: '—', conf: '', hist: [h('17 h 10', '', '', 'reported', 'Premier signalement'), h('17 h 15', '', 'reported', 'confirmed', '3 personnes distinctes'), h('19 h 45', '', 'confirmed', 'resolved', '3 « C’est revenu »')] },
+  { id: 82, type: 'water', status: 'rejected', sev: 'low', nb: 9, rep: 1, still: 0, rest: 0, agent: '', start: '15 h 30', est: '—', conf: '', hist: [h('15 h 30', '', '', 'reported', 'Premier signalement'), h('15 h 52', 'Cheikh Ould Ahmed', 'reported', 'rejected', 'Faux signalement')] }
+];
+const REP = [
+  { id: 312, type: 'power', nb: 7, uid: 21, author: 'Ahmed Salem', photo: true, comment: 'Tout le quartier est dans le noir', at: '20 h 52', status: 'attached', inc: 90, reason: -1 },
+  { id: 309, type: 'water', nb: 3, uid: 22, author: 'Khadijetou Mint Ely', photo: false, comment: 'انقطع الماء منذ المغرب', at: '20 h 40', status: 'attached', inc: 91, reason: -1 },
+  { id: 305, type: 'power', nb: 8, uid: 23, author: 'Moussa Ba', photo: false, comment: '', at: '19 h 31', status: 'attached', inc: 89, reason: -1 },
+  { id: 301, type: 'power', nb: 1, uid: 12, author: 'Aicha Mint Ahmed', photo: true, comment: 'Plus de courant depuis 20 h', at: '20 h 04', status: 'attached', inc: 88, reason: -1 },
+  { id: 298, type: 'water', nb: 9, uid: 24, author: 'Yahya Ould Cheikh', photo: false, comment: 'test', at: '15 h 30', status: 'rejected', inc: 82, reason: 0 }
+];
+const USR = [
+  { id: 1, name: 'Fatimetou Mint Salem', phone: '+222 555 01 01', role: 'admin', op: '', rel: 1, blocked: false, reason: '' },
+  { id: 3, name: 'Cheikh Ould Ahmed', phone: '+222 555 01 03', role: 'moderator', op: '', rel: 1, blocked: false, reason: '' },
+  { id: 7, name: 'Sidi Ould Brahim', phone: '+222 555 01 07', role: 'agent', op: 'somelec', rel: 1, blocked: false, reason: '' },
+  { id: 8, name: 'Mariem Mint Sidi', phone: '+222 555 01 08', role: 'agent', op: 'snde', rel: 1, blocked: false, reason: '' },
+  { id: 12, name: 'Aicha Mint Ahmed', phone: '+222 555 01 12', role: 'citizen', op: '', rel: 1, blocked: false, reason: '' },
+  { id: 21, name: 'Ahmed Salem', phone: '+222 555 01 21', role: 'citizen', op: '', rel: 0.92, blocked: false, reason: '' },
+  { id: 22, name: 'Khadijetou Mint Ely', phone: '+222 555 01 22', role: 'citizen', op: '', rel: 0.35, blocked: false, reason: '' },
+  { id: 23, name: 'Moussa Ba', phone: '+222 555 01 23', role: 'citizen', op: '', rel: 0.41, blocked: false, reason: '' },
+  { id: 24, name: 'Yahya Ould Cheikh', phone: '+222 555 01 24', role: 'citizen', op: '', rel: 0.18, blocked: true, reason: 'spam' }
+];
+const OUT = [
+  { id: 18, op: 'snde', type: 'water', title: { fr: 'Nettoyage du château d’eau', ar: 'تنظيف خزان الماء' }, nbs: [5, 9], when: { fr: 'ven. 26 déc., 06 h 00 – 14 h 00', ar: 'الجمعة 26 ديسمبر، 06:00 – 14:00' }, cancelled: false },
+  { id: 17, op: 'somelec', type: 'power', title: { fr: 'Remplacement d’un transformateur', ar: 'استبدال محوّل كهربائي' }, nbs: [1, 2], when: { fr: 'dim. 28 déc., 08 h 00 – 12 h 00', ar: 'الأحد 28 ديسمبر، 08:00 – 12:00' }, cancelled: false },
+  { id: 15, op: 'somelec', type: 'power', title: { fr: 'Maintenance de la ligne 33 kV', ar: 'صيانة خط 33 كيلوفولت' }, nbs: [7], when: { fr: 'mer. 24 déc., 09 h 00 – 11 h 00', ar: 'الأربعاء 24 ديسمبر، 09:00 – 11:00' }, cancelled: true }
+];
+const NAV = [
+  ['incidents', ['agent', 'moderator', 'admin'], 'ops', 'M4 6h16M4 12h16M4 18h10'],
+  ['map', ['agent', 'moderator', 'admin'], 'ops', 'M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14'],
+  ['moderation', ['moderator', 'admin'], 'ops', 'M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3z'],
+  ['stats', ['agent', 'moderator', 'admin'], 'ops', 'M4 20V10M10 20V4M16 20v-7M22 20H2']
+];
+const HOURS = [1, 0, 1, 0, 0, 1, 1, 1, 1, 1, 2, 2, 3, 3, 2, 2, 2, 3, 4, 6, 7, 4, 3, 1];
+const RANK = [[5, 27.5], [6, 21], [8, 18.5], [4, 14], [9, 12.5], [3, 9], [1, 6.5], [2, 4.5]];
+const SUN = 'M12 4V2M12 22v-2M4 12H2M22 12h-2M5.6 5.6 4.2 4.2M19.8 19.8l-1.4-1.4M5.6 18.4l-1.4 1.4M19.8 4.2l-1.4 1.4M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z';
+const MOON = 'M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z';
+const ini = n => n.split(' ').filter(w => w.length > 2).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+
+class Component extends DCLogic {
+  say(m) { this.setState({ toast: m }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: '' }), 3500); }
+  renderVals() {
+    const s = this.state || {};
+    const lang = s.lang || 'fr', t = T[lang], ar = lang === 'ar';
+    const theme = s.theme || 'light';
+    const role = s.role || 'admin', me = { ...ROLES[role], label: t.roles[role], ini: ini(ROLES[role].name) };
+    const q = (s.q || '').trim().toLowerCase();
+    const screen = s.screen || 'incidents';
+    const incs = s.incidents || INC, reps = s.reports || REP, users = s.users || USR, outs = s.outages || OUT;
+    const nbs = s.nbs || NB;
+    const nbOf = id => nbs.find(n => n.id === id) || {};
+    const nbName = id => (ar ? nbOf(id).ar : nbOf(id).fr) || '';
+    const go = p => () => this.setState(p);
+    const allowed = NAV.filter(n => n[1].includes(me.role));
+    const cur = allowed.some(n => n[0] === screen) ? screen : 'incidents';
+    const curNav = NAV.find(n => n[0] === cur);
+    const fType = s.fType || 'all', fStat = s.fStat || 'active';
+    const active = ['reported', 'confirmed', 'in_progress'];
+    const selBg = V('surface');
+    const ty = x => ({ tLabel: t[x], tBg: V(TYC[x][0]), tFg: V(TYC[x][1]), isP: x === 'power', isW: x === 'water' });
+    const stf = x => ({ sLabel: t.st[x], sBg: V(STC[x][0]), sFg: V(STC[x][1]) });
+    const deco = i => ({ ...i, ...ty(i.type), ...stf(i.status), sevLabel: t.sev[i.sev], sevCol: V(SEVC[i.sev]), nbName: nbName(i.nb), people: i.rep + i.still, startTxt: t.tm(i.start), estTxt: t.tm(i.est), headline: (i.type === 'power' ? t.headPower : t.headWater) + nbName(i.nb) });
+
+    const list = incs.filter(i => (fType === 'all' || i.type === fType) && (fStat === 'all' || (fStat === 'active' ? active.includes(i.status) : i.status === fStat)) && (!q || String(i.id).includes(q.replace('#', '')) || nbOf(i.nb).fr.toLowerCase().includes(q) || nbOf(i.nb).ar.includes(q)));
+    const cnt = st => incs.filter(i => i.status === st).length;
+    const selId = s.sel ?? null;
+    const incRows = list.map(i => ({ ...deco(i), agentIni: i.agent ? ini(i.agent) : '', noAgent: !i.agent, rowBg: i.id === selId ? selBg : 'transparent', aria: '#' + i.id, pick: go({ sel: i.id, note: '' }) }));
+    const raw = incs.find(i => i.id === selId);
+    let sel = null, act = {};
+    if (raw) {
+      const d = deco(raw);
+      sel = { ...d, metaLine: t.meta(raw.id, d.startTxt, raw.agent), confLine: t.confLine(raw.conf ? t.conf[raw.conf] : '—'),
+        hist: raw.hist.slice().reverse().map(e => ({ t: t.tm(e.t), who: e.who || t.system, change: e.from ? t.st[e.from] + t.arrow + t.st[e.to] : t.created + t.st[e.to], noteTxt: e.note ? ' · ' + (e.who ? e.note : (t.sysNotes[e.note] || e.note)) : '' })) };
+      const opOk = me.role === 'admin' || (me.role === 'agent' && me.op === raw.type);
+      const open = active.includes(raw.status);
+      act.take = opOk && raw.status === 'confirmed';
+      act.resolve = opOk && raw.status === 'in_progress';
+      act.reject = (me.role === 'moderator' || me.role === 'admin') && open;
+      act.any = act.take || act.resolve || act.reject;
+      act.hint = !open ? t.hClosed : me.role === 'agent' && !opOk ? (raw.type === 'power' ? t.hPower : t.hWater) : me.role === 'agent' && raw.status === 'reported' ? t.hNotConf : me.role === 'moderator' ? t.hMod : '';
+    }
+    const changeInc = (to, agent) => {
+      const note = (s.note || '').trim();
+      const next = incs.map(i => i.id !== selId ? i : { ...i, status: to, agent: agent ?? i.agent, hist: [...i.hist, h('21 h 05', me.name, i.status, to, note)] });
+      this.setState({ incidents: next, note: '' });
+      this.say({ in_progress: t.msgTake, resolved: t.msgRes, rejected: t.msgRej }[to](selId));
+    };
+
+    const bx = [-16.0, -15.89], by = [18.0, 18.15];
+    const px = (lat, lng) => ({ x: Math.round((lng - bx[0]) / (bx[1] - bx[0]) * 1000) / 10, y: Math.round((by[1] - lat) / (by[1] - by[0]) * 1000) / 10 });
+    const mapSelId = s.mapSel ?? 87;
+    const markers = incs.filter(i => active.includes(i.status) && (fType === 'all' || i.type === fType)).map(i => {
+      const n = nbOf(i.nb);
+      return { ...px(n.lat + 0.006, n.lng + 0.004), isP: i.type === 'power', isW: i.type === 'water', sz: { low: 28, medium: 34, high: 42 }[i.sev], col: V(TYC[i.type][2]), ring: i.id === mapSelId ? '3px solid var(--ink)' : 'none', aria: deco(i).headline + ', ' + t.st[i.status], pick: go({ mapSel: i.id }) };
+    });
+    const mRaw = incs.find(i => i.id === mapSelId && active.includes(i.status));
+    const mDeco = mRaw ? deco(mRaw) : null;
+
+    const op = me.role === 'agent' ? me.op : (s.soType || 'power');
+    const soSel = s.soNbs || [];
+    const canEditOut = o => me.role === 'admin' || (me.role === 'agent' && me.op === o.type);
+
+    const modTab = s.modTab || 'all';
+    const uOf = id => users.find(u => u.id === id) || {};
+    const relCol = r => r < 0.5 ? V('status-rejected') : V('status-resolved');
+    const modList = reps.filter(r => modTab === 'all' ? r.status !== 'rejected' : modTab === 'suspect' ? uOf(r.uid).rel < 0.5 && r.status !== 'rejected' : r.status === 'rejected');
+    const modSelId = s.modSel ?? null;
+    const decoRep = r => ({ ...r, ...ty(r.type), ...stf(r.status), nbName: nbName(r.nb), atTxt: t.tm(r.at), relTxt: t.dec(uOf(r.uid).rel.toFixed(2)), relCol: relCol(uOf(r.uid).rel), commentTxt: r.comment || t.noComment });
+    const mr = reps.find(r => r.id === modSelId);
+    const reason = s.reason ?? -1;
+    const modSel = mr ? { ...decoRep(mr), photoBg: mr.photo ? V('border') : V('surface'), photoTxt: mr.photo ? t.photo : t.noPhoto, blocked: uOf(mr.uid).blocked,
+      authorLine: mr.author + ' · ' + t.relWord + ' ' + t.dec(uOf(mr.uid).rel.toFixed(2)) + ' · ' + (uOf(mr.uid).blocked ? t.blocked : t.active),
+      incLine: t.attachedTo + mr.inc + ' · ' + nbName(mr.nb) + ' · ' + t.tm(mr.at),
+      noReject: reason < 0 || mr.status === 'rejected', reasonTxt: mr.reason >= 0 ? t.rejectedColon + t.reasons[mr.reason] : '' } : null;
+
+    const uq = (s.uq || '').toLowerCase(), uRole = s.uRole || 'all';
+    const uSelId = s.uSel ?? null;
+    const setUser = (id, patch) => { this.setState({ users: users.map(u => u.id === id ? { ...u, ...patch } : u) }); this.say(t.msgSaved); };
+    const us = users.find(u => u.id === uSelId);
+
+    const nbSel = s.nbSel ?? null;
+    const curNb = nbs.find(n => n.id === nbSel);
+    const nf = { fr: s.nfFr ?? (curNb ? curNb.fr : ''), ar: s.nfAr ?? (curNb ? curNb.ar : ''), mo: s.nfMo ?? (curNb ? curNb.mo : ''), area: s.nfArea ?? (curNb ? curNb.area : false) };
+    const pickNb = n => () => this.setState({ nbSel: n.id, nfFr: undefined, nfAr: undefined, nfMo: undefined, nfArea: undefined });
+    const pills = (arr, val, key) => arr.map(x => ({ label: x[1], cls: 'p' + (x[0] === val ? ' on' : ''), go: go({ [key]: x[0] }) }));
+
+    return {
+      t, lang, dir: ar ? 'rtl' : 'ltr', otherLang: ar ? 'fr' : 'ar', scheme: theme,
+      themeLabel: theme === 'dark' ? t.light : t.dark, themeIcon: theme === 'dark' ? SUN : MOON,
+      toggleTheme: go({ theme: theme === 'dark' ? 'light' : 'dark' }), toggleLang: go({ lang: ar ? 'fr' : 'ar' }),
+      isLogin: !!s.out, isApp: !s.out, me, nowTxt: t.tm('21 h 05'),
+      phone: s.phone ?? '+222 ', pwd: s.pwd || '', loginErr: s.loginErr ? t.pwdRequired : '',
+      onPhone: e => this.setState({ phone: e.target.value }), onPwd: e => this.setState({ pwd: e.target.value }),
+      login: e => { e.preventDefault(); if (!(s.pwd || '').length) { this.setState({ loginErr: true }); return; } this.setState({ out: false, loginErr: false, pwd: '', screen: 'incidents' }); },
+      logout: go({ out: true }),
+      navOps: allowed.filter(n => n[2] === 'ops').map(n => ({ label: t.nav[n[0]], icon: n[3], cur: n[0] === cur ? 'page' : undefined, cls: 'nav' + (n[0] === cur ? ' on' : ''), go: go({ screen: n[0] }), badge: n[0] === 'incidents' ? incs.filter(i => active.includes(i.status)).length : n[0] === 'moderation' ? reps.filter(r => r.status !== 'rejected' && uOf(r.uid).rel < 0.5).length : 0 })),
+      navAdmin: allowed.filter(n => n[2] === 'admin').map(n => ({ label: t.nav[n[0]], icon: n[3], cur: n[0] === cur ? 'page' : undefined, cls: 'nav' + (n[0] === cur ? ' on' : ''), go: go({ screen: n[0] }) })),
+      hasAdminNav: me.role === 'admin',
+      crumbGroup: curNav[2] === 'admin' ? t.grpAdmin : t.grpOps, crumb: t.nav[cur],
+      q: s.q || '', onQ: e => this.setState({ q: e.target.value, screen: 'incidents', fStat: 'all' }),
+      notif: () => this.say(t.msgNotif),
+      roles: Object.keys(ROLES).map(k => ({ label: t.roles[k], cls: k === role ? 'p' : 'p ro', go: go({ role: k, note: '' }) })),
+      isInc: cur === 'incidents', isMap: cur === 'map', isPlanned: cur === 'planned', isMod: cur === 'moderation', isUsers: cur === 'users', isNbs: cur === 'nbs', isStats: cur === 'stats', isAdmin: me.role === 'admin',
+      incKpis: [
+        { label: t.kActive, value: incs.filter(i => active.includes(i.status)).length, sub: t.kActiveSub, col: V('status-confirmed') },
+        { label: t.kWait, value: cnt('confirmed'), sub: t.kWaitSub, col: V('status-rejected') },
+        { label: t.kProg, value: cnt('in_progress'), sub: t.kProgSub, col: V('status-in-progress') },
+        { label: t.kRes, value: cnt('resolved'), sub: t.kResSub, col: V('status-resolved') }
+      ],
+      fTypes: pills([['all', t.fAll], ['power', t.power], ['water', t.water]], fType, 'fType'),
+      fStats: pills([['active', t.fActive], ['reported', t.fRep], ['confirmed', t.fConf], ['in_progress', t.fProg], ['resolved', t.fRes], ['rejected', t.fRej], ['all', t.fAll]], fStat, 'fStat'),
+      incRows, noInc: !list.length, incCountTxt: t.count(list.length), hasSel: !!sel, sel: sel || {}, act, note: s.note || '',
+      onNote: e => this.setState({ note: e.target.value }),
+      closeSel: go({ sel: null, note: '' }), closeMod: go({ modSel: null, reason: -1 }), closeUser: go({ uSel: null }),
+      take: () => changeInc('in_progress', me.name), resolve: () => changeInc('resolved'), rejectInc: () => changeInc('rejected'),
+      mapLead: t.mapLead(markers.length),
+      nbLabels: nbs.map(n => ({ ...px(n.lat, n.lng), name: ar ? n.ar : n.fr })), markers,
+      mapSel: mDeco ? { ...mDeco, peopleLine: t.people(mDeco.people, mDeco.startTxt, mDeco.estTxt) } : null, noMapSel: !mRaw,
+      openSel: go({ screen: 'incidents', sel: mapSelId, fStat: 'active', fType: 'all' }),
+      outs: outs.map(o => ({ ...o, ...ty(o.type), opName: o.op === 'somelec' ? 'SOMELEC' : 'SNDE', titleTxt: o.title[lang] || o.title.fr, whenTxt: o.when[lang] || o.when.fr, stLabel: o.cancelled ? t.cancelled : t.upcoming, stBg: o.cancelled ? V('status-rejected-bg') : V('status-resolved-bg'), stFg: o.cancelled ? V('status-rejected') : V('status-resolved'), opac: o.cancelled ? 0.6 : 1, nbsTxt: o.nbs.map(nbName).join(ar ? '، ' : ', '), canCancel: !o.cancelled && canEditOut(o), cancel: () => { this.setState({ outages: outs.map(x => x.id === o.id ? { ...x, cancelled: true } : x) }); this.say(t.msgCancel); } })),
+      soOpLine: me.role === 'agent' ? (me.op === 'power' ? t.opPower : t.opWater) : t.opAdmin,
+      soTypes: pills([['power', t.power + ' · SOMELEC'], ['water', t.water + ' · SNDE']], op, 'soType'),
+      soTitle: s.soTitle || '', soStart: s.soStart || '2026-12-30T08:00', soEnd: s.soEnd || '2026-12-30T12:00', soErr: s.soErr ? t[s.soErr] : '',
+      onSoTitle: e => this.setState({ soTitle: e.target.value }), onSoStart: e => this.setState({ soStart: e.target.value }), onSoEnd: e => this.setState({ soEnd: e.target.value }),
+      soNbs: nbs.map(n => { const on = soSel.includes(n.id); return { label: ar ? n.ar : n.fr, on, cls: 'p' + (on ? ' on' : ''), go: go({ soNbs: on ? soSel.filter(x => x !== n.id) : [...soSel, n.id] }) }; }),
+      publish: e => {
+        e.preventDefault();
+        const st = s.soStart || '2026-12-30T08:00', en = s.soEnd || '2026-12-30T12:00';
+        const err = !(s.soTitle || '').trim() ? 'eTitle' : !soSel.length ? 'eNb' : en <= st ? 'eEnd' : '';
+        if (err) { this.setState({ soErr: err }); return; }
+        const id = Math.max(...outs.map(o => o.id)) + 1, title = s.soTitle.trim(), when = st.replace('T', ' ') + ' – ' + en.replace('T', ' ');
+        this.setState({ outages: [{ id, op: op === 'power' ? 'somelec' : 'snde', type: op, title: { fr: title, ar: title }, nbs: soSel, when: { fr: when, ar: when }, cancelled: false }, ...outs], soTitle: '', soNbs: [], soErr: '' });
+        this.say(t.msgPub);
+      },
+      modTabs: pills([['all', t.tAll], ['suspect', t.tSus], ['rejected', t.tRej]], modTab, 'modTab'),
+      modRows: modList.map(r => ({ ...decoRep(r), rowBg: r.id === modSelId ? selBg : 'transparent', aria: t.report + ' #' + r.id, pick: go({ modSel: r.id, reason: -1 }) })),
+      modSel, reasons: t.reasons.map((x, k) => ({ label: x, cls: 'p' + (k === reason ? ' on' : ''), go: go({ reason: k }) })),
+      rejectRep: () => { if (!mr || reason < 0) return; this.setState({ reports: reps.map(r => r.id === mr.id ? { ...r, status: 'rejected', reason } : r), users: users.map(u => u.id === mr.uid ? { ...u, rel: Math.max(0, Math.round((u.rel - 0.1) * 100) / 100) } : u), reason: -1 }); this.say(t.msgRejRep(mr.id)); },
+      blockUser: () => { if (!mr) return; this.setState({ users: users.map(u => u.id === mr.uid ? { ...u, blocked: true, reason: 'spam' } : u) }); this.say(t.msgBlock(mr.author)); },
+      uq: s.uq || '', onUq: e => this.setState({ uq: e.target.value }),
+      uRoles: pills([['all', t.uAll], ['citizen', t.uCit], ['agent', t.uAg], ['moderator', t.uMod], ['admin', t.uAdm]], uRole, 'uRole'),
+      uRows: users.filter(u => (uRole === 'all' || u.role === uRole) && (!uq || (u.name + u.phone).toLowerCase().includes(uq))).map(u => ({ ...u, roleTxt: t.roleNames[u.role] + (u.op ? ' · ' + u.op.toUpperCase() : ''), relTxt: t.dec(u.rel.toFixed(2)), relCol: relCol(u.rel), bTxt: u.blocked ? t.bBlocked : t.bActive, bBg: u.blocked ? V('status-rejected-bg') : V('status-resolved-bg'), bFg: u.blocked ? V('status-rejected') : V('status-resolved'), rowBg: u.id === uSelId ? selBg : 'transparent', aria: t.edit + ' ' + u.name, pick: go({ uSel: u.id }) })),
+      uSel: us ? { ...us, isAgent: us.role === 'agent', reasonTxt: us.blocked && us.reason ? t.reasonColon + t.blockReasons[us.reason] : '',
+        roleOpts: ['citizen', 'agent', 'moderator', 'admin'].map(r => ({ label: t.roleNames[r], cls: 'p' + (r === us.role ? ' on' : ''), go: () => setUser(us.id, { role: r, op: r === 'agent' ? (us.op || 'somelec') : '' }) })),
+        opOpts: [['somelec', 'SOMELEC'], ['snde', 'SNDE']].map(x => ({ label: x[1], cls: 'p' + (x[0] === us.op ? ' on' : ''), go: () => setUser(us.id, { op: x[0] }) })) } : null,
+      toggleBlock: e => us && setUser(us.id, { blocked: e.target.checked, reason: e.target.checked ? 'admin' : '' }),
+      nbRows: nbs.map(n => ({ ...n, moTxt: ar && n.mo === n.fr ? n.ar : n.mo, aTxt: n.area ? t.drawn : t.toDraw, aBg: n.area ? V('status-resolved-bg') : V('status-confirmed-bg'), aFg: n.area ? V('status-resolved') : V('status-confirmed'), rowBg: n.id === nbSel ? selBg : 'transparent', aria: t.edit + ' ' + (ar ? n.ar : n.fr), pick: pickNb(n) })),
+      nfTitle: curNb ? t.editNb + (ar ? curNb.ar : curNb.fr) : t.newNb, nfFr: nf.fr, nfAr: nf.ar, nfMo: nf.mo,
+      nfAreaTxt: nf.area ? t.areaYes : t.areaNo,
+      onNfFr: e => this.setState({ nfFr: e.target.value }), onNfAr: e => this.setState({ nfAr: e.target.value }), onNfMo: e => this.setState({ nfMo: e.target.value }),
+      drawArea: go({ nfArea: true }), newNb: go({ nbSel: null, nfFr: '', nfAr: '', nfMo: '', nfArea: false }),
+      saveNb: e => {
+        e.preventDefault();
+        if (!nf.fr.trim() || !nf.ar.trim()) { this.say(t.msgNbReq); return; }
+        const row = { fr: nf.fr.trim(), ar: nf.ar.trim(), mo: nf.mo.trim(), area: nf.area };
+        if (curNb) { this.setState({ nbs: nbs.map(n => n.id === curNb.id ? { ...n, ...row } : n), nfFr: undefined, nfAr: undefined, nfMo: undefined, nfArea: undefined }); this.say(t.msgNbSaved); }
+        else { const id = Math.max(...nbs.map(n => n.id)) + 1; this.setState({ nbs: [...nbs, { id, lat: 18.09, lng: -15.94, ...row }], nbSel: id, nfFr: undefined, nfAr: undefined, nfMo: undefined, nfArea: undefined }); this.say(t.msgNbNew); }
+      },
+      periods: pills([['m', t.pM], ['3m', t.p3], ['y', t.p12]], s.period || 'm', 'period'),
+      kpis: [
+        { label: t.kPow, isP: true, isW: false, value: '37', sub: t.kPowSub, bg: V('power-tint'), fg: V('power-text') },
+        { label: t.kPowAvg, isP: true, isW: false, value: t.tm('3 h 02'), sub: t.kAvgSub, bg: V('surface-raised'), fg: V('power-text') },
+        { label: t.kWat, isP: false, isW: true, value: '14', sub: t.kWatSub, bg: V('water-tint'), fg: V('water-text') },
+        { label: t.kWatAvg, isP: false, isW: true, value: t.tm('4 h 21'), sub: t.kAvgSub, bg: V('surface-raised'), fg: V('water-text') }
+      ],
+      hours: HOURS.map((v, i) => ({ h: Math.round(v / 7 * 100), col: i >= 18 && i <= 21 ? V('brand') : V('border'), lab: i % 3 === 0 ? (ar ? String(i) : i + ' h') : '' })),
+      ranking: RANK.map(r => ({ name: nbName(r[0]), w: Math.round(r[1] / 27.5 * 100), hTxt: t.dec(r[1]) + t.hUnit })),
+      exportCsv: () => this.say(t.msgCsv),
+      toast: s.toast || ''
+    };
+  }
+}
+</script>
+</body>
+</html>
