@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coupures.mr — Maquettes mobiles</title>
+<link rel="stylesheet" href="../../../design/tokens.css">
+<style>
+* { box-sizing: border-box }
+body { margin: 0; padding: var(--space-4); background: var(--surface); color: var(--ink); font: 16px/24px var(--font-sans) }
+button, select, input, textarea { font: inherit; color: inherit; min-height: var(--tap-min); border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface-raised); padding: var(--space-2) var(--space-3) }
+button { cursor: pointer }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px }
+.primary { background: var(--brand); color: var(--on-brand); border-color: var(--brand) }
+.screens, .toolbar, .row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center }
+.screens { align-items: flex-start; margin-top: var(--space-6); gap: var(--space-6) }
+article { width: min(100%, 360px); background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-card) }
+header, section, nav { padding: var(--space-4) }
+header, nav { border-block-end: 1px solid var(--border) }
+nav { border-block-start: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: var(--space-2) }
+section { display: grid; gap: var(--space-3) }
+h1, h2, p { margin: 0 }
+.muted { color: var(--ink-muted) }
+.chip { border-radius: var(--radius-pill); padding: var(--space-1) var(--space-2); display: inline-block }
+.power { background: var(--power-tint); color: var(--power-text) }
+.water { background: var(--water-tint); color: var(--water-text) }
+.status { background: var(--status-confirmed-bg); color: var(--status-confirmed) }
+.map { min-height: 220px; position: relative; display: grid; place-items: center; border: 1px solid var(--border); border-radius: var(--radius-md); background: repeating-linear-gradient(35deg, var(--surface) 0 24px, var(--border) 25px 28px, var(--surface) 29px 48px) }
+label { display: grid; gap: var(--space-1) }
+svg { width: 20px; height: 20px; vertical-align: middle; fill: none; stroke: currentColor; stroke-width: 2 }
+</style>
+<h1 class="text-display">Coupures.mr</h1>
+<p>Maquettes mobiles · carte, signalement et détail</p>
+<div class="toolbar">
+<button id="theme">Clair / sombre</button>
+<button id="language">Français / العربية</button>
+</div>
+<div class="screens">
+<article id="map"><header><h2 class="text-title" data-fr="Carte des coupures" data-ar="خريطة الانقطاعات">Carte des coupures</h2></header>
+<section>
+<div class="row" id="filters"><button data-filter="all" data-fr="Tous" data-ar="الكل">Tous</button><button data-filter="power" data-fr="Électricité" data-ar="الكهرباء">Électricité</button><button data-filter="water" data-fr="Eau" data-ar="الماء">Eau</button></div>
+<div class="map"><button class="power" data-go="detail"><svg viewBox="0 0 24 24"><path d="M13 2 5 14h7l-1 8 8-12h-7z"/></svg> <span data-fr="Électricité" data-ar="الكهرباء">Électricité</span></button></div>
+<button data-go="detail" data-fr="Tevragh Zeina · 4 signalements" data-ar="تفرغ زينة · 4 بلاغات">Tevragh Zeina · 4 signalements</button>
+<button class="primary" data-go="report" data-fr="Signaler une coupure" data-ar="الإبلاغ عن انقطاع">Signaler une coupure</button>
+</section><nav><button data-go="map" data-fr="Carte" data-ar="الخريطة">Carte</button><button data-go="report" data-fr="Signalement" data-ar="بلاغ">Signalement</button></nav></article>
+<article id="report"><header><h2 class="text-title" data-fr="Signaler une coupure" data-ar="الإبلاغ عن انقطاع">Signaler une coupure</h2></header>
+<section><p data-fr="Type de coupure" data-ar="نوع الانقطاع">Type de coupure</p>
+<div class="row" id="types"><button class="power" data-fr="ϟ Électricité" data-ar="ϟ الكهرباء">ϟ Électricité</button><button class="water" data-fr="♢ Eau" data-ar="♢ الماء">♢ Eau</button></div>
+<button data-fr="Utiliser ma position GPS" data-ar="استخدام موقعي">Utiliser ma position GPS</button>
+<label><span data-fr="Ou choisir un quartier" data-ar="أو اختر الحي">Ou choisir un quartier</span><select><option>Tevragh Zeina</option><option>Ksar</option></select></label>
+<label><span data-fr="Commentaire facultatif" data-ar="تعليق اختياري">Commentaire facultatif</span><textarea></textarea></label>
+<button data-fr="Ajouter une photo (facultatif)" data-ar="إضافة صورة (اختياري)">Ajouter une photo (facultatif)</button>
+<button class="primary" data-go="map" data-fr="Envoyer le signalement" data-ar="إرسال البلاغ">Envoyer le signalement</button>
+</section></article>
+<article id="detail"><header><h2 class="text-title" data-fr="Détail de l’incident" data-ar="تفاصيل الحادث">Détail de l’incident</h2></header>
+<section><div class="row"><span class="chip power">ϟ <span data-fr="Électricité" data-ar="الكهرباء">Électricité</span></span><span class="chip status" data-fr="Confirmé" data-ar="مؤكد">Confirmé</span></div>
+<h3 class="text-heading">Tevragh Zeina</h3><p class="muted" data-fr="4 signalements · il y a 12 min" data-ar="4 بلاغات · منذ 12 دقيقة">4 signalements · il y a 12 min</p>
+<p data-fr="Historique de l’incident" data-ar="سجل الحادث">Historique de l’incident</p>
+<button class="primary" data-fr="Moi aussi" data-ar="أنا أيضاً">Moi aussi</button>
+<button data-fr="C’est revenu" data-ar="عاد التيار">C’est revenu</button>
+<button data-go="map" data-fr="Retour à la carte" data-ar="العودة للخريطة">Retour à la carte</button>
+</section></article>
+</div>
+<script>
+document.getElementById('theme').onclick = () => document.documentElement.dataset.theme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+document.getElementById('language').onclick = () => {
+  const root = document.documentElement;
+  const lang = root.lang === 'fr' ? 'ar' : 'fr';
+  root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-fr]').forEach(el => el.textContent = el.dataset[lang]);
+};
+document.querySelectorAll('[data-go]').forEach(el => el.onclick = () => document.getElementById(el.dataset.go).scrollIntoView({block:'start'}));
+document.querySelectorAll('[data-filter]').forEach(el => el.onclick = () => {
+  document.querySelectorAll('[data-filter]').forEach(button => button.setAttribute('aria-pressed', String(button === el)));
+  document.querySelector('.map').hidden = el.dataset.filter === 'water';
+});
+document.querySelectorAll('#types button').forEach(el => el.onclick = () => {
+  document.querySelectorAll('#types button').forEach(button => button.setAttribute('aria-pressed', String(button === el)));
+});
+</script>
+</html>
