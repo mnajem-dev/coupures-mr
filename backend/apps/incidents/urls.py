@@ -1,14 +1,19 @@
-"""Routes de incidents — responsable : Khyarhom.
+"""Routes des incidents — responsable : Khyarhom."""
 
-Routes du contrat d'API à écrire ici (numéros du document de contrat) :
-"""
+from django.urls import path
 
-from django.urls import path  # noqa: F401
+from .views import MyReportsView, ReportCreateView, ReportDetailView
+
+urlpatterns = [
+    # 20 - Créer un signalement
+    path("reports/", ReportCreateView.as_view(), name="report-create"),
+    # 21 - Mes signalements
+    path("reports/mine/", MyReportsView.as_view(), name="my-reports"),
+    # 22 - Détail d'un signalement
+    path("reports/<int:id>/", ReportDetailView.as_view(), name="report-detail"),
+]
 
 # À faire :
-#   20 POST   /reports
-#   21 GET    /reports/mine
-#   22 GET    /reports/{id}
 #   23 GET    /incidents
 #   24 GET    /incidents/{id}
 #   25 GET    /incidents/{id}/events
@@ -22,5 +27,3 @@ from django.urls import path  # noqa: F401
 #   33 GET    /moderation/reports
 #   34 POST   /moderation/reports/{id}/reject
 #   35 POST   /moderation/users/{id}/block
-
-urlpatterns = []
