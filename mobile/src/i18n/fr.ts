@@ -1,0 +1,65 @@
+export const fr = {
+  "common.loading": "Chargement…",
+  "common.retry": "Réessayer",
+  "common.cancel": "Annuler",
+  "common.save": "Enregistrer",
+  "common.language": "Langue",
+  "common.demo": "Mode démo : données fictives, aucun serveur n’est contacté.",
+  "common.account": "Mon compte",
+
+  "field.phone": "Numéro de téléphone",
+  "field.phoneHint": "Ex. 36 00 00 00",
+  "field.password": "Mot de passe",
+  "field.fullName": "Nom complet",
+
+  "login.title": "Connexion",
+  "login.intro": "Connectez-vous pour signaler une coupure et suivre vos quartiers.",
+  "login.submit": "Se connecter",
+  "login.toRegister": "Créer un compte",
+  "login.invalid": "Numéro ou mot de passe incorrect.",
+
+  "register.title": "Inscription",
+  "register.intro": "Nom complet, numéro de téléphone et mot de passe sont obligatoires.",
+  "register.submit": "Créer mon compte",
+  "register.toLogin": "J’ai déjà un compte",
+  "register.phoneTaken": "Ce numéro a déjà un compte.",
+
+  "profile.title": "Profil",
+  "profile.saved": "Profil enregistré.",
+  "profile.subscriptions": "Mes abonnements",
+  "profile.logout": "Se déconnecter",
+
+  "subscriptions.title": "Abonnements",
+  "subscriptions.intro": "Soyez prévenu des coupures dans les quartiers que vous suivez.",
+  "subscriptions.empty": "Vous ne suivez encore aucun quartier.",
+  "subscriptions.add": "Ajouter un quartier",
+  "subscriptions.choose": "Choisissez un quartier",
+  "subscriptions.allFollowed": "Vous suivez déjà tous les quartiers.",
+  "subscriptions.types": "Type de coupure",
+  "subscriptions.notifyEnd": "Au retour du service",
+  "subscriptions.notifyEndOn": "Me prévenir au retour du service.",
+  "subscriptions.notifyEndOff": "Ne pas me prévenir au retour du service.",
+  "subscriptions.subscribe": "S’abonner",
+  "subscriptions.edit": "Modifier",
+  "subscriptions.remove": "Se désabonner",
+  "subscriptions.confirmRemove": "Ne plus suivre {{name}} ?",
+
+  "type.power": "Électricité",
+  "type.water": "Eau",
+  "type.both": "Les deux",
+
+  "validation.required": "Ce champ est obligatoire.",
+  "validation.phone": "Numéro invalide.",
+
+  "errors.network": "Pas de connexion. Vérifiez le réseau puis réessayez.",
+  "errors.unknown": "Une erreur est survenue. Réessayez.",
+  "errors.validation_error": "Certaines informations sont invalides.",
+  "errors.not_authenticated": "Connectez-vous pour continuer.",
+  "errors.token_expired": "Votre session a expiré. Reconnectez-vous.",
+  "errors.forbidden": "Vous n’avez pas le droit de faire cette action.",
+  "errors.account_blocked": "Votre compte est bloqué.",
+  "errors.not_found": "Élément introuvable.",
+  "errors.duplicate": "Vous suivez déjà ce quartier.",
+};
+
+export type TranslationKey = keyof typeof fr;
