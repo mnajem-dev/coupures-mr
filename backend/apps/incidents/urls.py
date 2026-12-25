@@ -2,22 +2,62 @@
 
 from django.urls import path
 
+from .incident_views import (
+    IncidentConfirmationView,
+    IncidentDetailView,
+    IncidentEventListView,
+    IncidentListView,
+)
 from .views import MyReportsView, ReportCreateView, ReportDetailView
 
 urlpatterns = [
+    # ISSUE 11 - SIGNALEMENTS
     # 20 - Créer un signalement
-    path("reports/", ReportCreateView.as_view(), name="report-create"),
+    path(
+        "reports/",
+        ReportCreateView.as_view(),
+        name="report-create",
+    ),
     # 21 - Mes signalements
-    path("reports/mine/", MyReportsView.as_view(), name="my-reports"),
+    path(
+        "reports/mine/",
+        MyReportsView.as_view(),
+        name="my-reports",
+    ),
     # 22 - Détail d'un signalement
-    path("reports/<int:id>/", ReportDetailView.as_view(), name="report-detail"),
+    path(
+        "reports/<int:id>/",
+        ReportDetailView.as_view(),
+        name="report-detail",
+    ),
+    # ISSUE 12 - INCIDENTS
+    # 23 - Liste des incidents
+    path(
+        "incidents/",
+        IncidentListView.as_view(),
+        name="incident-list",
+    ),
+    # 24 - Détail d'un incident
+    path(
+        "incidents/<int:id>/",
+        IncidentDetailView.as_view(),
+        name="incident-detail",
+    ),
+    # 25 - Historique d'un incident
+    path(
+        "incidents/<int:id>/events/",
+        IncidentEventListView.as_view(),
+        name="incident-events",
+    ),
+    # 26 - Confirmation citoyenne
+    path(
+        "incidents/<int:id>/confirmations/",
+        IncidentConfirmationView.as_view(),
+        name="incident-confirmation",
+    ),
 ]
 
 # À faire :
-#   23 GET    /incidents
-#   24 GET    /incidents/{id}
-#   25 GET    /incidents/{id}/events
-#   26 POST   /incidents/{id}/confirmations
 #   27 PATCH  /incidents/{id}/status
 #   28 GET    /scheduled-outages
 #   29 GET    /scheduled-outages/{id}
