@@ -25,7 +25,22 @@ Fixez ensemble, **avant d'écrire les écrans**, la structure des dossiers (`app
 
 ## Travailler sans le backend
 
-Le client API (`src/api/`) lit d'abord les fichiers de `../docs/mocks/`. Quand le backend est prêt, on remplace par de vrais appels à `http://<ip-du-pc>:8000/api/v1/` sans changer les écrans.
+Avec `EXPO_PUBLIC_USE_MOCKS=true`, le client API (`src/api/`) répond avec les fausses données de `src/api/mocks/`, copiées de `../docs/mocks/`. Avec `false`, il appelle le backend, sans changer les écrans.
+
+## Choisir l'adresse de l'API
+
+```bash
+cp .env.example .env    # puis modifier .env, qui n'est jamais commité
+npx expo start --clear  # relancer après chaque changement de .env
+```
+
+| App lancée sur | `EXPO_PUBLIC_API_BASE_URL` |
+| --- | --- |
+| vrai téléphone | `http://<ip-du-pc>:8000/api/v1` |
+| émulateur Android | `http://10.0.2.2:8000/api/v1` |
+| simulateur iOS | `http://localhost:8000/api/v1` (valeur par défaut) |
+
+Pour un vrai téléphone ou l'émulateur Android, ajoutez aussi l'IP (ou `10.0.2.2`) à `DJANGO_ALLOWED_HOSTS` : voir [Tester sur un vrai téléphone](../README.md#tester-sur-un-vrai-téléphone).
 
 ## Points à ne pas rater
 

@@ -76,6 +76,19 @@ Le premier `docker compose up --build` télécharge les images et installe GDAL 
 
 Tant que les routes du contrat ne sont pas codées, http://localhost:8000/api/v1/ répond **404** : c'est normal.
 
+### Tester sur un vrai téléphone
+
+Pour un téléphone, `localhost` est le téléphone lui-même : il faut passer par l'IP du PC. Le PC et le téléphone doivent être sur le même Wi-Fi.
+
+1. Trouvez l'IP du PC : `ipconfig` sous Windows (ligne *Adresse IPv4*), `hostname -I` sous Linux, `ipconfig getifaddr en0` sous macOS. Exemple : `192.168.1.20`.
+2. Dans `.env`, ajoutez-la à `DJANGO_ALLOWED_HOSTS`, sinon Django répond **400** (`DisallowedHost`) :
+   `DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1,api,192.168.1.20`
+3. Relancez `docker compose up -d` : il recrée l'API avec le nouveau `.env` (`restart` ne le relit pas).
+4. Dans le navigateur du téléphone, ouvrez `http://192.168.1.20:8000/api/docs/`. Si la page ne répond pas, autorisez le port 8000 dans le pare-feu du PC.
+5. Donnez la même IP à l'app : voir [`mobile/README.md`](mobile/README.md#choisir-ladresse-de-lapi).
+
+L'IP peut changer quand le PC se reconnecte au Wi-Fi : refaites alors les étapes 1 à 3 et 5.
+
 ### Problèmes connus sous Windows
 
 Vérifié le 23 décembre sous Windows 11 avec Docker Desktop (moteur WSL 2), depuis PowerShell et Git Bash.
