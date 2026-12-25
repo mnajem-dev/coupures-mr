@@ -96,6 +96,7 @@ class Report(models.Model):
     photo = models.ImageField(upload_to="reports/%Y/%m/", null=True, blank=True)
     comment = models.CharField(max_length=280, blank=True)
     status = models.CharField(max_length=8, choices=Status.choices, default=Status.PENDING)
+    rejection_reason = models.CharField(max_length=280, null=True, blank=True)
     reported_at = models.DateTimeField()
     created_at = models.DateTimeField(auto_now_add=True)
 

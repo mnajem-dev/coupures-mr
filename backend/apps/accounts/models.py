@@ -42,6 +42,7 @@ class User(AbstractBaseUser, PermissionsMixin):
     language = models.CharField(max_length=2, choices=Language.choices, default=Language.FR)
     reliability = models.DecimalField(max_digits=3, decimal_places=2, default=1.00)
     is_blocked = models.BooleanField(default=False)
+    blocked_reason = models.CharField(max_length=280, null=True, blank=True)
     is_active = models.BooleanField(default=True)
     is_staff = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
