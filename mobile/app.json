@@ -1,0 +1,27 @@
+{
+  "expo": {
+    "name": "Coupures.mr",
+    "slug": "coupures-mr",
+    "scheme": "coupuresmr",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "ios": {
+      "bundleIdentifier": "mr.coupures.app",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Votre position sert à placer la coupure sur la carte.",
+        "NSCameraUsageDescription": "L'appareil photo sert à joindre une photo au signalement.",
+        "NSPhotoLibraryUsageDescription": "Vos photos servent à joindre une image au signalement."
+      }
+    },
+    "android": {
+      "package": "mr.coupures.app",
+      "permissions": [
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.CAMERA",
+        "android.permission.POST_NOTIFICATIONS"
+      ]
+    },
+    "plugins": ["expo-router"]
+  }
+}
