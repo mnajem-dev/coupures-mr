@@ -2,11 +2,21 @@
 
 Interface des agents, modérateurs et admins, en React.
 
-## Initialiser (une seule fois, dans une PR)
+## Démarrer
+
+Il faut Node.js 22.12 ou plus récent.
 
 ```bash
 cd web
-npm create vite@latest . -- --template react-ts
+npm ci
+npm run dev      # http://localhost:5173
+npm run build    # vérifie les types puis construit dist/
+npm run lint
+```
+
+Le squelette ne contient que Vite, React et TypeScript. Ajoutez une bibliothèque quand un écran en a besoin, et commitez `package-lock.json` avec :
+
+```bash
 npm install react-router-dom leaflet react-leaflet recharts
 ```
 

@@ -40,7 +40,7 @@ coupures-mr/
 │       ├── realtime/       WebSocket
 │       └── bot/            TelegramLink
 ├── mobile/             app Expo (à initialiser, voir mobile/README.md)
-├── web/                dashboard React (à initialiser, voir web/README.md)
+├── web/                dashboard React (Vite), voir web/README.md
 ├── docs/               modèle de données, contrat d'API, fausses données (mocks)
 └── docker-compose.yml  PostGIS, Redis, API, Celery
 ```
