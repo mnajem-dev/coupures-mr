@@ -5,6 +5,7 @@ import { reportApi } from "@/src/api/client";
 import type { ReportType } from "@/src/api/types";
 import { useTypography, type Typography } from "@/src/components/typography";
 import { FocusPressable as Pressable, FocusTextInput as TextInput } from "@/src/components/ui";
+import { sessionStore } from "@/src/session";
 import { lightColors as colors, radius, spacing } from "../../design/tokens";
 
 export default function ReportScreen() {
@@ -22,7 +23,7 @@ export default function ReportScreen() {
       // The UUID is created only when the user presses submit, including offline.
       const parsedNeighborhoodId = Number.parseInt(neighborhoodId, 10);
       if (!Number.isInteger(parsedNeighborhoodId) || parsedNeighborhoodId < 1) throw new Error("Neighborhood is required");
-      const accessToken = await reportApi.getStoredAccessToken();
+      const accessToken = sessionStore.get()?.access;
       const result = await reportApi.create({ client_id: uuid.v4(), type, neighborhood_id: parsedNeighborhoodId, comment: comment.trim() || undefined, reported_at: new Date().toISOString() }, { language, accessToken: accessToken ?? "" });
       setState("sent");
       setComment("");

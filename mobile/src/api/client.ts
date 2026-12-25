@@ -5,7 +5,6 @@ import mockResponse from "./mocks/report_create.json";
 
 const API_BASE_URL = process.env.EXPO_PUBLIC_API_BASE_URL ?? "http://localhost:8000/api/v1";
 const QUEUE_KEY = "@coupures/report-queue";
-const ACCESS_TOKEN_KEY = "@coupures/access-token";
 
 type QueuedReport = { input: CreateReportInput; language: AppLanguage; accessToken: string };
 type ReportResult = CreateReportResponse | QueuedReportResponse;
@@ -68,6 +67,4 @@ export const reportApi = {
       return { queued: true, report: null, incident: null };
     }
   },
-
-  async getStoredAccessToken() { return AsyncStorage.getItem(ACCESS_TOKEN_KEY); },
 };
