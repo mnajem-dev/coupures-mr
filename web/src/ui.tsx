@@ -1,9 +1,8 @@
 import type { ApiError, OutageType, Status } from './api'
-import { useT, type Dict } from './i18n'
+import { t } from './i18n'
 
 // design/README.md : électricité et eau = toujours l'icône ET le mot.
 export function TypeLabel({ type }: { type: OutageType }) {
-  const { t } = useT()
   return (
     <span className={`type type-${type}`}>
       <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
@@ -19,22 +18,20 @@ export function TypeLabel({ type }: { type: OutageType }) {
 }
 
 export function StatusBadge({ status }: { status: Status }) {
-  const { t } = useT()
   return <span className={`badge text-label status-${status}`}>{t[`status_${status}`]}</span>
 }
 
 // Un seul composant pour toutes les erreurs du contrat : le serveur envoie déjà le message traduit.
-const errorText = (error: unknown, t: Dict) => {
+const errorText = (error: unknown) => {
   const e = error as ApiError
   if (e?.code === 'network') return t.networkError
   return e?.message || t.unknownError
 }
 
 export function ErrorMessage({ error }: { error: unknown }) {
-  const { t } = useT()
   return (
     <p role="alert" className="error text-body">
-      {errorText(error, t)}
+      {errorText(error)}
     </p>
   )
 }

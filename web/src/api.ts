@@ -1,7 +1,6 @@
 // Client du contrat d'API v1.0 (routes 2, 3, 4, 14, 23, 24).
 // Sans VITE_API_URL, on lit les fausses données de docs/mocks/ (web/README.md).
 
-export type Lang = 'fr' | 'ar'
 export type Status = 'reported' | 'confirmed' | 'in_progress' | 'resolved' | 'rejected'
 export type OutageType = 'power' | 'water'
 
@@ -60,11 +59,6 @@ const BASE = import.meta.env.VITE_API_URL as string | undefined
 const ACCESS = 'access'
 const REFRESH = 'refresh'
 
-let lang: Lang = 'fr'
-export const setApiLang = (value: Lang) => {
-  lang = value
-}
-
 export const hasSession = () => localStorage.getItem(REFRESH) !== null
 export const clearSession = () => {
   localStorage.removeItem(ACCESS)
@@ -73,7 +67,7 @@ export const clearSession = () => {
 
 async function call<T>(path: string, init: RequestInit = {}, retry = true): Promise<T> {
   const headers = new Headers(init.headers)
-  headers.set('Accept-Language', lang)
+  headers.set('Accept-Language', 'fr')
   if (init.body) headers.set('Content-Type', 'application/json')
   const access = localStorage.getItem(ACCESS)
   if (access) headers.set('Authorization', `Bearer ${access}`)

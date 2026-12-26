@@ -1,16 +1,15 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router-dom'
 import { getIncident, type Incident } from '../api'
-import { formatTime, useT } from '../i18n'
+import { formatTime, t } from '../i18n'
 import { ErrorMessage, StatusBadge, TypeLabel } from '../ui'
 
 // Route 24 : fiche d'un incident, en panneau latéral au-dessus de la liste.
 export default function IncidentDetail() {
-  const { lang, t } = useT()
   const { id } = useParams()
   const { search } = useLocation()
-  // Résultat rangé avec sa clé : un autre id ou une autre langue repasse en « Chargement… ».
-  const key = `${id}-${lang}`
+  // Résultat rangé avec sa clé : un autre id repasse en « Chargement… ».
+  const key = id ?? ''
   const [loaded, setLoaded] = useState<{ key: string; incident?: Incident; error?: unknown } | null>(null)
   const incident = loaded?.key === key ? (loaded.incident ?? null) : null
   const error = loaded?.key === key && 'error' in loaded ? loaded.error : null
@@ -35,9 +34,9 @@ export default function IncidentDetail() {
         [t.stillOut, incident.still_out_count],
         [t.restored, incident.restored_count],
         [t.agent, incident.assigned_agent_id ? `#${incident.assigned_agent_id}` : t.unassigned],
-        [t.startedAt, formatTime(incident.started_at, lang) ?? t.none],
-        [t.estimatedEnd, formatTime(incident.estimated_end_at, lang) ?? t.none],
-        [t.resolvedAt, formatTime(incident.resolved_at, lang) ?? t.none],
+        [t.startedAt, formatTime(incident.started_at) ?? t.none],
+        [t.estimatedEnd, formatTime(incident.estimated_end_at) ?? t.none],
+        [t.resolvedAt, formatTime(incident.resolved_at) ?? t.none],
       ]
     : []
 

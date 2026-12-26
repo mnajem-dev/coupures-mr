@@ -1,14 +1,11 @@
-import { createContext, useContext } from 'react'
-import type { Lang } from './api'
-
-const fr = {
+// Textes du dashboard, en français.
+export const t = {
   appName: 'Coupures.mr',
   login: 'Connexion',
   loginHint: 'Espace des agents, modérateurs et administrateurs',
   phone: 'Téléphone',
   password: 'Mot de passe',
   signIn: 'Se connecter',
-  signOut: 'Se déconnecter',
   incidents: 'Incidents',
   allStatuses: 'Tous les statuts',
   allTypes: 'Tous les types',
@@ -32,9 +29,6 @@ const fr = {
   next: 'Suivant',
   close: 'Fermer',
   total: (n: number) => `${n} incident${n > 1 ? 's' : ''}`,
-  dark: 'Mode sombre',
-  light: 'Mode clair',
-  otherLang: 'العربية',
   networkError: 'Serveur injoignable. Vérifiez votre connexion.',
   unknownError: 'Une erreur est survenue.',
   type_power: 'Électricité',
@@ -49,67 +43,8 @@ const fr = {
   severity_high: 'Élevée',
 }
 
-export type Dict = typeof fr
-
-const ar: Dict = {
-  appName: 'Coupures.mr',
-  login: 'تسجيل الدخول',
-  loginHint: 'فضاء الأعوان والمشرفين والمسؤولين',
-  phone: 'الهاتف',
-  password: 'كلمة المرور',
-  signIn: 'دخول',
-  signOut: 'تسجيل الخروج',
-  incidents: 'الانقطاعات',
-  allStatuses: 'كل الحالات',
-  allTypes: 'كل الأنواع',
-  allNeighborhoods: 'كل الأحياء',
-  status: 'الحالة',
-  type: 'النوع',
-  neighborhood: 'الحي',
-  severity: 'الخطورة',
-  reports: 'البلاغات',
-  stillOut: 'ما زال منقطعا',
-  restored: 'عاد',
-  startedAt: 'البداية',
-  estimatedEnd: 'النهاية المتوقعة',
-  resolvedAt: 'حُلّ في',
-  agent: 'العون',
-  unassigned: 'غير مسند',
-  none: '—',
-  empty: 'لا توجد انقطاعات لهذه المرشحات.',
-  loading: 'جار التحميل…',
-  previous: 'السابق',
-  next: 'التالي',
-  close: 'إغلاق',
-  total: (n: number) => `${n} انقطاع`,
-  dark: 'الوضع الداكن',
-  light: 'الوضع الفاتح',
-  otherLang: 'Français',
-  networkError: 'تعذر الاتصال بالخادم. تحقق من اتصالك.',
-  unknownError: 'حدث خطأ.',
-  type_power: 'الكهرباء',
-  type_water: 'الماء',
-  status_reported: 'مُبلَّغ عنه',
-  status_confirmed: 'مؤكَّد',
-  status_in_progress: 'قيد المعالجة',
-  status_resolved: 'تم الحل',
-  status_rejected: 'مرفوض',
-  severity_low: 'منخفضة',
-  severity_medium: 'متوسطة',
-  severity_high: 'مرتفعة',
-}
-
-export const dicts: Record<Lang, Dict> = { fr, ar }
-
-export const LangContext = createContext<{ lang: Lang; t: Dict }>({ lang: 'fr', t: fr })
-export const useT = () => useContext(LangContext)
-
 // Heure de Nouakchott = UTC (backend/config/settings.py).
-export const formatTime = (iso: string | null, lang: Lang) =>
+export const formatTime = (iso: string | null) =>
   iso
-    ? new Intl.DateTimeFormat(lang === 'ar' ? 'ar-MR-u-nu-latn' : 'fr-FR', {
-        dateStyle: 'short',
-        timeStyle: 'short',
-        timeZone: 'UTC',
-      }).format(new Date(iso))
+    ? new Intl.DateTimeFormat('fr-FR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'UTC' }).format(new Date(iso))
     : null

@@ -1,10 +1,9 @@
-import { useState, type FormEvent, type ReactNode } from 'react'
+import { useState, type FormEvent } from 'react'
 import { login, type User } from '../api'
-import { useT } from '../i18n'
+import { t } from '../i18n'
 import { ErrorMessage } from '../ui'
 
-export default function Login({ onLogin, toggles }: { onLogin: (user: User) => void; toggles: ReactNode }) {
-  const { t } = useT()
+export default function Login({ onLogin }: { onLogin: (user: User) => void }) {
   const [phone, setPhone] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState<unknown>(null)
@@ -56,7 +55,6 @@ export default function Login({ onLogin, toggles }: { onLogin: (user: User) => v
         <button type="submit" className="btn btn-primary text-body-strong" disabled={busy}>
           {busy ? t.loading : t.signIn}
         </button>
-        {toggles}
       </form>
     </div>
   )

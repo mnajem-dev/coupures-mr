@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, Outlet, useSearchParams } from 'react-router-dom'
 import { listIncidents, listNeighborhoods, type Incident, type Neighborhood, type Page } from '../api'
-import { formatTime, useT } from '../i18n'
+import { formatTime, t } from '../i18n'
 import { ErrorMessage, StatusBadge, TypeLabel } from '../ui'
 
 const STATUSES = ['reported', 'confirmed', 'in_progress', 'resolved', 'rejected'] as const
@@ -9,7 +9,6 @@ const TYPES = ['power', 'water'] as const
 
 // Route 23 : les filtres vivent dans l'URL, donc un lien filtré se partage.
 export default function Incidents() {
-  const { lang, t } = useT()
   const [params, setParams] = useSearchParams()
   const [neighborhoods, setNeighborhoods] = useState<Neighborhood[]>([])
   const [neighborhoodsError, setNeighborhoodsError] = useState<unknown>(null)
@@ -21,10 +20,10 @@ export default function Incidents() {
 
   useEffect(() => {
     listNeighborhoods().then(setNeighborhoods, setNeighborhoodsError)
-  }, [lang])
+  }, [])
 
   // Résultat rangé avec sa clé : de nouveaux filtres repassent en « Chargement… ».
-  const key = `${params}-${lang}`
+  const key = params.toString()
   const [loaded, setLoaded] = useState<{ key: string; data?: Page<Incident>; error?: unknown } | null>(null)
   const data = loaded?.key === key ? (loaded.data ?? null) : null
   const error = loaded?.key === key && 'error' in loaded ? loaded.error : neighborhoodsError
@@ -125,7 +124,7 @@ export default function Incidents() {
                   </td>
                   <td>{t[`severity_${incident.severity}`]}</td>
                   <td>{incident.reports_count}</td>
-                  <td className="nowrap">{formatTime(incident.started_at, lang)}</td>
+                  <td className="nowrap">{formatTime(incident.started_at)}</td>
                 </tr>
               ))}
             </tbody>

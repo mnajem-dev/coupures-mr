@@ -89,12 +89,6 @@ select {
   font-family: inherit;
 }
 
-.toggles {
-  display: flex;
-  gap: var(--space-2);
-  flex-wrap: wrap;
-}
-
 /* Connexion */
 .login {
   width: 100%;
@@ -125,11 +119,6 @@ select {
   padding: var(--space-3) var(--space-8);
   background: var(--brand);
   color: var(--on-brand);
-}
-
-.topbar .btn-ghost {
-  color: var(--on-brand);
-  border-color: var(--on-brand);
 }
 
 .topbar-user {
