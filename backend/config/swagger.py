@@ -236,6 +236,38 @@ ROUTES = {
         "response": NEIGHBORHOOD,
         "errors": ["validation_error", "not_found"],
     },
+    # 39 à 41 - Statistiques (la route 42, en CSV, est décrite dans sa vue)
+    ("get", "/stats/overview/"): {
+        "summary": "Chiffres par type",
+        "who": "Public",
+        "description": (
+            "Coupures `confirmed`, `in_progress` et `resolved` commencées dans la période. "
+            "Une coupure en cours compte jusqu'à maintenant dans `outage_hours`."
+        ),
+        "response": {
+            "from": "2026-12-01",
+            "to": "2026-12-31",
+            "power": {"incidents": 37, "outage_hours": 112.5, "average_duration_minutes": 182},
+            "water": {"incidents": 14, "outage_hours": 61.0, "average_duration_minutes": 261},
+        },
+        "errors": ["validation_error"],
+    },
+    ("get", "/stats/neighborhoods/"): {
+        "summary": "Quartiers classés par heures de coupure",
+        "who": "Public",
+        "description": "Seulement les quartiers touchés pendant la période.",
+        "response": [
+            {"neighborhood": {"id": 4, "name": "Tevragh Zeina"}, "incidents": 9, "outage_hours": 27.5},
+        ],
+        "errors": ["validation_error"],
+    },
+    ("get", "/stats/hours/"): {
+        "summary": "Coupures par heure de la journée",
+        "who": "Public",
+        "description": "Toujours 24 lignes, de 0 à 23, à l'heure de Nouakchott.",
+        "response": [{"hour": 0, "incidents": 3}, {"hour": 1, "incidents": 1}],
+        "errors": ["validation_error"],
+    },
     # 20 à 22 - Signalements
     ("post", "/reports/"): {
         "summary": "Créer un signalement",
