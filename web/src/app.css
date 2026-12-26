@@ -1,0 +1,265 @@
+/* Uniquement des variables de design/tokens.css : aucune couleur ni taille en dur (design/README.md). */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+h1,
+h2,
+p,
+dl,
+dd {
+  margin: 0;
+}
+
+a {
+  color: var(--brand);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.muted {
+  color: var(--ink-muted);
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.page-center {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+}
+
+.card {
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.btn {
+  min-height: var(--tap-min);
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-family: inherit;
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.btn-primary {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--border);
+}
+
+input,
+select {
+  min-height: var(--tap-min);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+  color: var(--ink);
+  font-family: inherit;
+}
+
+/* Connexion */
+.login {
+  width: 100%;
+  max-width: 420px;
+  padding: var(--space-8);
+  display: grid;
+  gap: var(--space-4);
+}
+
+.field {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.error {
+  color: var(--status-rejected);
+  background: var(--status-rejected-bg);
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+}
+
+/* Cadre */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  padding: var(--space-3) var(--space-8);
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+.topbar-user {
+  margin-inline-start: auto;
+}
+
+.content {
+  padding: var(--space-8);
+  display: grid;
+  gap: var(--space-6);
+}
+
+/* Liste */
+.filters {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: var(--space-3) var(--space-4);
+  text-align: start;
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  color: var(--ink-muted);
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+}
+
+.pager span {
+  margin-inline-end: auto;
+  color: var(--ink-muted);
+}
+
+.type {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  white-space: nowrap;
+}
+
+.type-power {
+  color: var(--power-text);
+}
+
+.type-water {
+  color: var(--water-text);
+}
+
+.badge {
+  display: inline-block;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.status-reported {
+  color: var(--status-reported);
+  background: var(--status-reported-bg);
+}
+
+.status-confirmed {
+  color: var(--status-confirmed);
+  background: var(--status-confirmed-bg);
+}
+
+.status-in_progress {
+  color: var(--status-in-progress);
+  background: var(--status-in-progress-bg);
+}
+
+.status-resolved {
+  color: var(--status-resolved);
+  background: var(--status-resolved-bg);
+}
+
+.status-rejected {
+  color: var(--status-rejected);
+  background: var(--status-rejected-bg);
+}
+
+/* Fiche en panneau latéral */
+.scrim {
+  position: fixed;
+  inset: 0;
+  background: var(--ink);
+  opacity: 0.4;
+}
+
+.drawer {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: min(440px, 100%);
+  overflow-y: auto;
+  padding: var(--space-6);
+  display: grid;
+  align-content: start;
+  gap: var(--space-6);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-card);
+}
+
+.drawer-head,
+.drawer-tags {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.drawer-tags {
+  justify-content: flex-start;
+}
+
+.facts {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (max-width: 640px) {
+  .topbar,
+  .content {
+    padding-inline: var(--space-4);
+  }
+}

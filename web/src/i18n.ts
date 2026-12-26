@@ -1,0 +1,50 @@
+// Textes du dashboard, en français.
+export const t = {
+  appName: 'Coupures.mr',
+  login: 'Connexion',
+  loginHint: 'Espace des agents, modérateurs et administrateurs',
+  phone: 'Téléphone',
+  password: 'Mot de passe',
+  signIn: 'Se connecter',
+  incidents: 'Incidents',
+  allStatuses: 'Tous les statuts',
+  allTypes: 'Tous les types',
+  allNeighborhoods: 'Tous les quartiers',
+  status: 'Statut',
+  type: 'Type',
+  neighborhood: 'Quartier',
+  severity: 'Gravité',
+  reports: 'Signalements',
+  stillOut: 'Toujours coupé',
+  restored: 'Rétabli',
+  startedAt: 'Début',
+  estimatedEnd: 'Fin estimée',
+  resolvedAt: 'Résolu le',
+  agent: 'Agent',
+  unassigned: 'Non assigné',
+  none: '—',
+  empty: 'Aucun incident pour ces filtres.',
+  loading: 'Chargement…',
+  previous: 'Précédent',
+  next: 'Suivant',
+  close: 'Fermer',
+  total: (n: number) => `${n} incident${n > 1 ? 's' : ''}`,
+  networkError: 'Serveur injoignable. Vérifiez votre connexion.',
+  unknownError: 'Une erreur est survenue.',
+  type_power: 'Électricité',
+  type_water: 'Eau',
+  status_reported: 'Signalé',
+  status_confirmed: 'Confirmé',
+  status_in_progress: 'Pris en charge',
+  status_resolved: 'Résolu',
+  status_rejected: 'Rejeté',
+  severity_low: 'Faible',
+  severity_medium: 'Moyenne',
+  severity_high: 'Élevée',
+}
+
+// Heure de Nouakchott = UTC (backend/config/settings.py).
+export const formatTime = (iso: string | null) =>
+  iso
+    ? new Intl.DateTimeFormat('fr-FR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'UTC' }).format(new Date(iso))
+    : null
