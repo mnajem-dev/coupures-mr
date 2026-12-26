@@ -1,16 +1,19 @@
-"""Routes de quartiers — responsable : Oussama.
+"""Routes de quartiers — responsable : Oussama."""
 
-Routes du contrat d'API à écrire ici (numéros du document de contrat) :
-"""
+from django.urls import path
 
-from django.urls import path  # noqa: F401
+from .views import NeighborhoodDetailView, NeighborhoodListView, NeighborhoodLocateView
+
+urlpatterns = [
+    # 14 - Liste des quartiers
+    path("neighborhoods/", NeighborhoodListView.as_view(), name="neighborhood-list"),
+    # 15 - Détail d'un quartier
+    path("neighborhoods/<int:id>/", NeighborhoodDetailView.as_view(), name="neighborhood-detail"),
+    # 16 - Quartier qui contient un point
+    path("neighborhoods/locate/", NeighborhoodLocateView.as_view(), name="neighborhood-locate"),
+]
 
 # À faire :
-#   14 GET    /neighborhoods
-#   15 GET    /neighborhoods/{id}
-#   16 GET    /neighborhoods/locate
 #   17 POST   /admin/neighborhoods
 #   18 PATCH  /admin/neighborhoods/{id}
 #   19 GET    /incidents/map  (GeoJSON)
-
-urlpatterns = []
