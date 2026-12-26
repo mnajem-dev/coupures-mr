@@ -49,7 +49,7 @@ class PublicAuthView(GenericAPIView):
 class RegisterView(PublicAuthView):
     serializer_class = RegisterSerializer
 
-    @extend_schema(summary="Créer un compte citoyen", responses={201: SessionSerializer})
+    @extend_schema(responses={201: SessionSerializer})
     def post(self, request):
         data = self.validated(request)
         try:
@@ -64,7 +64,7 @@ class RegisterView(PublicAuthView):
 class LoginView(PublicAuthView):
     serializer_class = LoginSerializer
 
-    @extend_schema(summary="Se connecter", responses={200: SessionSerializer})
+    @extend_schema(responses={200: SessionSerializer})
     def post(self, request):
         user = authenticate(request, **self.validated(request))
         if user is None:
@@ -78,7 +78,7 @@ class LoginView(PublicAuthView):
 class RefreshView(PublicAuthView):
     serializer_class = RefreshSerializer
 
-    @extend_schema(summary="Rafraîchir le jeton d'accès", responses={200: AccessSerializer})
+    @extend_schema(responses={200: AccessSerializer})
     def post(self, request):
         try:
             refresh = RefreshToken(self.validated(request)["refresh"])
@@ -98,11 +98,11 @@ class MeView(GenericAPIView):
     serializer_class = ProfileSerializer
     permission_classes = [IsConnected]
 
-    @extend_schema(summary="Mon profil", responses=UserSerializer)
+    @extend_schema(responses=UserSerializer)
     def get(self, request):
         return Response(UserSerializer(request.user).data)
 
-    @extend_schema(summary="Modifier mon nom ou ma langue", responses=UserSerializer)
+    @extend_schema(responses=UserSerializer)
     def patch(self, request):
         serializer = self.get_serializer(request.user, data=request.data, partial=True)
         serializer.is_valid(raise_exception=True)
