@@ -11,7 +11,7 @@ export type CreateReportInput = {
   reported_at: string;
 };
 
-export type CreateReportOptions = { language: AppLanguage; accessToken: string };
+export type CreateReportOptions = { language: AppLanguage };
 
 export type QueuedReportResponse = { queued: true; report: null; incident: null };
 

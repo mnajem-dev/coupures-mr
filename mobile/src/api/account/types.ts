@@ -1,6 +1,6 @@
 import type { AppLanguage, ReportType } from "@/src/api/types";
 
-// Formes de docs/api-contract.md v1.0, routes 1, 2, 5, 8 à 11 et 14.
+// Formes de docs/api-contract.md v1.0, routes 1, 2, 4, 5, 8 à 11 et 14.
 
 export type User = {
   id: number;
@@ -38,6 +38,7 @@ export type Subscription = SubscriptionSettings & {
 export type AccountApi = {
   register(input: RegisterInput): Promise<Session>;
   login(input: LoginInput): Promise<Session>;
+  getProfile(): Promise<User>;
   updateProfile(input: ProfileInput): Promise<User>;
   listNeighborhoods(): Promise<Neighborhood[]>;
   listSubscriptions(): Promise<Subscription[]>;
