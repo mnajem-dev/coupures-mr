@@ -3,12 +3,14 @@
 from django.contrib.auth.models import AbstractBaseUser, BaseUserManager, PermissionsMixin
 from django.db import models
 
+from .phones import normalize_phone
+
 
 class UserManager(BaseUserManager):
     def create_user(self, phone, password=None, **extra):
         if not phone:
             raise ValueError("Le numéro de téléphone est obligatoire.")
-        user = self.model(phone=phone, **extra)
+        user = self.model(phone=normalize_phone(phone) or phone, **extra)
         user.set_password(password)
         user.save(using=self._db)
         return user
@@ -18,6 +20,13 @@ class UserManager(BaseUserManager):
         extra.setdefault("is_staff", True)
         extra.setdefault("is_superuser", True)
         return self.create_user(phone, password, **extra)
+
+    def get_by_natural_key(self, phone):
+        """Utilisé à la connexion (API et admin) : accepte 36000000 comme +22236000000."""
+        normalized = normalize_phone(phone)
+        user = self.filter(phone=normalized).first() if normalized else None
+        # Comptes enregistrés avant la normalisation : numéro tel quel, ou sans +222.
+        return user or self.get(phone__in=[phone, (normalized or phone).removeprefix("+222")])
 
 
 class User(AbstractBaseUser, PermissionsMixin):
