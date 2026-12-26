@@ -159,7 +159,11 @@ class ReportCreateView(GenericAPIView):
             report.reported_at = report.created_at
             report.save(update_fields=["reported_at"])
 
-        # Regroupement à intégrer avec le travail d'Oussama
+        # Import ici : grouping utilise incident_views, qui importe ce fichier
+        from .grouping import attach_report
+
+        attach_report(report)
+
         return report_response(report, status.HTTP_201_CREATED)
 
 
