@@ -2,6 +2,7 @@ from datetime import timedelta
 
 from django.db import transaction
 from django.utils import timezone
+from drf_spectacular.utils import extend_schema
 from rest_framework import serializers, status
 from rest_framework.generics import GenericAPIView, ListAPIView
 from rest_framework.pagination import PageNumberPagination
@@ -11,7 +12,7 @@ from rest_framework.response import Response
 from apps.accounts.models import User
 
 from .models import Report
-from .serializers import ReportCreateSerializer, ReportSerializer
+from .serializers import ReportCreatedSerializer, ReportCreateSerializer, ReportSerializer
 
 
 def error_response(code, message, http_status, fields=None):
@@ -65,6 +66,7 @@ class ReportCreateView(GenericAPIView):
     serializer_class = ReportCreateSerializer
     permission_classes = [IsAuthenticated]
 
+    @extend_schema(responses={201: ReportCreatedSerializer, 200: ReportCreatedSerializer})
     @transaction.atomic
     def post(self, request):
         user = User.objects.select_for_update().get(pk=request.user.pk)
@@ -169,6 +171,7 @@ class ReportPagination(PageNumberPagination):
 
 # Route 21 : consulter mes signalements
 class MyReportsView(ListAPIView):
+    queryset = Report.objects.none()  # pour Swagger
     serializer_class = ReportSerializer
     permission_classes = [IsAuthenticated]
     pagination_class = ReportPagination

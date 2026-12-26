@@ -7,7 +7,7 @@ from rest_framework import serializers
 
 from apps.geo.models import Neighborhood
 
-from .models import OutageType, Report
+from .models import Incident, OutageType, Report
 
 
 class ReportCreateSerializer(serializers.Serializer):
@@ -67,6 +67,26 @@ class ReportCreateSerializer(serializers.Serializer):
         attrs["neighborhood"] = neighborhood
 
         return attrs
+
+
+# Réponse de la route 20, pour Swagger
+class CreatedReportSerializer(serializers.ModelSerializer):
+    incident_id = serializers.IntegerField(allow_null=True)
+
+    class Meta:
+        model = Report
+        fields = ["id", "client_id", "status", "incident_id"]
+
+
+class CreatedReportIncidentSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Incident
+        fields = ["id", "status", "reports_count"]
+
+
+class ReportCreatedSerializer(serializers.Serializer):
+    report = CreatedReportSerializer()
+    incident = CreatedReportIncidentSerializer(allow_null=True)
 
 
 class ReportSerializer(serializers.ModelSerializer):

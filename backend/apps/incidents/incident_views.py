@@ -3,6 +3,7 @@ from django.db import transaction
 from django.db.models import Max
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
+from drf_spectacular.utils import extend_schema
 from rest_framework import serializers, status
 from rest_framework.generics import GenericAPIView, ListAPIView, RetrieveAPIView
 from rest_framework.permissions import AllowAny, IsAuthenticated
@@ -51,6 +52,7 @@ class IncidentFilterSerializer(serializers.Serializer):
 
 
 # Route 23 : liste des incidents
+@extend_schema(parameters=[IncidentFilterSerializer])
 class IncidentListView(ListAPIView):
     serializer_class = IncidentSerializer
     permission_classes = [AllowAny]
@@ -99,6 +101,7 @@ class IncidentDetailView(RetrieveAPIView):
 
 # Route 25 : historique d'un incident
 class IncidentEventListView(ListAPIView):
+    queryset = IncidentEvent.objects.none()  # pour Swagger
     serializer_class = IncidentEventSerializer
     permission_classes = [AllowAny]
     pagination_class = None
@@ -230,6 +233,7 @@ class IncidentConfirmationView(GenericAPIView):
     serializer_class = ConfirmationSerializer
     permission_classes = [IsAuthenticated]
 
+    @extend_schema(responses={201: IncidentSerializer})
     @transaction.atomic
     def post(self, request, id):
         user = request.user
