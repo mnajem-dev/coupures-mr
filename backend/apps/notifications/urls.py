@@ -1,13 +1,14 @@
-"""Routes de notifications — responsable : Oussama.
+"""Routes de notifications — responsable : Oussama."""
 
-Routes du contrat d'API à écrire ici (numéros du document de contrat) :
-"""
+from django.urls import path
 
-from django.urls import path  # noqa: F401
+from .views import NotificationListView, NotificationReadAllView, NotificationReadView
 
-# À faire :
-#   36 GET    /notifications
-#   37 POST   /notifications/{id}/read
-#   38 POST   /notifications/read-all
-
-urlpatterns = []
+urlpatterns = [
+    # 36 - Mes notifications
+    path("notifications/", NotificationListView.as_view(), name="notification-list"),
+    # 37 - Marquer comme lue
+    path("notifications/<int:id>/read/", NotificationReadView.as_view(), name="notification-read"),
+    # 38 - Tout marquer comme lu
+    path("notifications/read-all/", NotificationReadAllView.as_view(), name="notification-read-all"),
+]

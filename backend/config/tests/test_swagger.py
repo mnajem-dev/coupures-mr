@@ -50,6 +50,9 @@ def test_response_example_has_the_documented_shape(schema, route):
         status: response for status, response in operation(schema, route)["responses"].items() if status.startswith("2")
     }
     assert success
+    if "response" not in ROUTES[route]:
+        assert list(success) == ["204"] and "content" not in success["204"]
+        return
     for response in success.values():
         media = response["content"]["application/json"]
         assert_same_shape(schema, media["schema"], media["example"])
