@@ -8,6 +8,7 @@ from .incident_views import (
     IncidentEventListView,
     IncidentListView,
 )
+from .status_views import IncidentStatusView
 from .views import MyReportsView, ReportCreateView, ReportDetailView
 
 urlpatterns = [
@@ -55,10 +56,16 @@ urlpatterns = [
         IncidentConfirmationView.as_view(),
         name="incident-confirmation",
     ),
+    # ISSUE 13 - CYCLE DE VIE
+    # 27 - Changer le statut d'un incident
+    path(
+        "incidents/<int:id>/status/",
+        IncidentStatusView.as_view(),
+        name="incident-status",
+    ),
 ]
 
 # À faire :
-#   27 PATCH  /incidents/{id}/status
 #   28 GET    /scheduled-outages
 #   29 GET    /scheduled-outages/{id}
 #   30 POST   /scheduled-outages
