@@ -8,7 +8,7 @@ export default defineConfig({
     // Port autorisé dans CORS_ALLOWED_ORIGINS : on échoue plutôt que d'en prendre un autre.
     port: 5173,
     strictPort: true,
-    // Vite ne sert que web/ par défaut : on lui ouvre aussi design/ pour importer design/tokens.css.
-    fs: { allow: ['.', '../design'] },
+    // Vite ne sert que web/ par défaut : on ouvre design/ (tokens.css) et docs/mocks/ (fausses données).
+    fs: { allow: ['.', '../design', '../docs/mocks'] },
   },
 })
