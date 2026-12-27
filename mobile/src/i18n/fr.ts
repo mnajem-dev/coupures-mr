@@ -71,6 +71,18 @@ export const fr = {
   "incident.resolved": "Résolu",
   "incident.rejected": "Rejeté",
 
+  "report.title": "Signaler une coupure",
+  "report.type": "Type de coupure",
+  "report.comment": "Commentaire (facultatif)",
+  "report.commentHint": "Décrivez la coupure",
+  "report.neighborhood": "Identifiant du quartier",
+  "report.neighborhoodHint": "Ex. 12",
+  "report.language": "Langue des messages",
+  "report.submit": "Envoyer le signalement",
+  "report.sending": "Envoi…",
+  "report.sent": "Signalement envoyé.",
+  "report.error": "Impossible d’envoyer le signalement.",
+
   "validation.required": "Ce champ est obligatoire.",
   "validation.phone": "Numéro invalide.",
 

@@ -74,6 +74,18 @@ export const ar: Record<TranslationKey, string> = {
   "incident.resolved": "تم الحل",
   "incident.rejected": "مرفوض",
 
+  "report.title": "الإبلاغ عن انقطاع",
+  "report.type": "نوع الانقطاع",
+  "report.comment": "تعليق (اختياري)",
+  "report.commentHint": "صف الانقطاع",
+  "report.neighborhood": "معرّف الحي",
+  "report.neighborhoodHint": "مثال: 12",
+  "report.language": "لغة الرسائل",
+  "report.submit": "إرسال البلاغ",
+  "report.sending": "جارٍ الإرسال…",
+  "report.sent": "تم إرسال البلاغ.",
+  "report.error": "تعذر إرسال البلاغ.",
+
   "validation.required": "هذا الحقل إلزامي.",
   "validation.phone": "رقم غير صالح.",
 
