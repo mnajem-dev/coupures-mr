@@ -65,3 +65,9 @@ class NeighborhoodTotalsSerializer(serializers.Serializer):
 class HourTotalsSerializer(serializers.Serializer):
     hour = serializers.IntegerField(min_value=0, max_value=23)
     incidents = serializers.IntegerField()
+
+
+class EstimateSerializer(serializers.Serializer):
+    incident_id = serializers.IntegerField()
+    estimated_end_at = serializers.DateTimeField(allow_null=True)
+    confidence = serializers.ChoiceField(choices=["low", "medium", "high"])

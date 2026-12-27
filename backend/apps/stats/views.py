@@ -1,6 +1,7 @@
 import csv
 
 from django.http import HttpResponse
+from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import OpenApiResponse, extend_schema
@@ -12,9 +13,12 @@ from rest_framework.views import APIView
 from apps.accounts.permissions import IsAgentModeratorOrAdmin
 from apps.geo.serializers import NeighborhoodSerializer
 from apps.geo.views import validated_query
+from apps.incidents.models import Incident
 
 from . import queries
+from .estimation import estimate
 from .serializers import (
+    EstimateSerializer,
     HourTotalsSerializer,
     NeighborhoodTotalsSerializer,
     OverviewSerializer,
@@ -119,6 +123,18 @@ class ExportView(APIView):
                 ]
             )
         return response
+
+
+# Route 43 : fin estimée d'une coupure
+class EstimateView(APIView):
+    permission_classes = [AllowAny]
+
+    @extend_schema(responses=EstimateSerializer)
+    def get(self, request, id):
+        incident = get_object_or_404(Incident.objects.select_related("scheduled_outage"), pk=id)
+        end, confidence = estimate(incident)
+        data = {"incident_id": incident.pk, "estimated_end_at": end, "confidence": confidence}
+        return Response(EstimateSerializer(data).data)
 
 
 def local(moment):
