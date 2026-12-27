@@ -1,10 +1,12 @@
 import { beforeEach, expect, jest, test } from "@jest/globals";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { act } from "react";
 import { createRoot, type Root, type TestInstance } from "test-renderer";
 import RootLayout from "@/app/_layout";
 import type { Session } from "@/src/api/account/types";
 import { fr } from "@/src/i18n/fr";
 import { languageStore } from "@/src/i18n";
+import { languageStatusStore } from "@/src/language";
 import { sessionExpiredStore, sessionReadyStore, sessionStore } from "@/src/session";
 import { deferred, fakeServer, refusal, reply, sessionA, settle, user } from "./helpers";
 
@@ -48,7 +50,8 @@ jest.mock("expo-router", () => {
     useEffect(() => go(href), [href]);
     return null;
   };
-  return { Stack, Redirect, useRouter: () => ({ push: go, replace: go }) };
+  const LocaleProvider = ({ children }: { children: React.ReactNode }) => children;
+  return { Stack, Redirect, LocaleProvider, useRouter: () => ({ push: go, replace: go }) };
 });
 
 const KEY = "coupures.session";
@@ -84,6 +87,9 @@ beforeEach(async () => {
   sessionReadyStore.set(false);
   sessionExpiredStore.set(false);
   languageStore.set("fr");
+  // Langue déjà choisie : le premier lancement est testé dans language.test.tsx.
+  languageStatusStore.set("unknown");
+  await AsyncStorage.setItem("@coupures/language", "fr");
   fakeServer(() => reply(200, session.user));
 });
 

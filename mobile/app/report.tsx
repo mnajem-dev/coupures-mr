@@ -5,15 +5,17 @@ import { reportApi } from "@/src/api/client";
 import type { ReportType } from "@/src/api/types";
 import { useTypography, type Typography } from "@/src/components/typography";
 import { FocusPressable as Pressable, FocusTextInput as TextInput } from "@/src/components/ui";
+import { useI18n } from "@/src/i18n";
 import { lightColors as colors, radius, spacing } from "../../design/tokens";
 
 export default function ReportScreen() {
+  const { language: appLanguage, direction, t } = useI18n();
   const typography = useTypography();
   const styles = useMemo(() => createStyles(typography), [typography]);
   const [type, setType] = useState<ReportType>("power");
   const [comment, setComment] = useState("");
   const [neighborhoodId, setNeighborhoodId] = useState("");
-  const [language, setLanguage] = useState<"fr" | "ar">("fr");
+  const [language, setLanguage] = useState<"fr" | "ar">(appLanguage);
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
   async function submit() {
@@ -31,23 +33,23 @@ export default function ReportScreen() {
   }
 
   return <View style={styles.container}>
-    <Text style={styles.title}>Signaler une coupure</Text>
-    <Text style={styles.label}>Type de coupure</Text>
+    <Text style={styles.title}>{t("report.title")}</Text>
+    <Text style={styles.label}>{t("report.type")}</Text>
     <View style={styles.row}>
       {(["power", "water"] as const).map((option) => <Pressable key={option} onPress={() => setType(option)} style={[styles.choice, type === option && styles.choiceSelected]}>
-        <Text style={type === option ? styles.choiceTextSelected : [styles.choiceText, option === "power" ? styles.powerText : styles.waterText]}>{option === "power" ? "⚡ Électricité" : "💧 Eau"}</Text>
+        <Text style={type === option ? styles.choiceTextSelected : [styles.choiceText, option === "power" ? styles.powerText : styles.waterText]}>{option === "power" ? `⚡ ${t("type.power")}` : `💧 ${t("type.water")}`}</Text>
       </Pressable>)}
     </View>
-    <Text style={styles.label}>Commentaire (facultatif)</Text>
-    <TextInput multiline maxLength={280} value={comment} onChangeText={setComment} placeholder="Décrivez la coupure" placeholderTextColor={colors.inkMuted} style={[styles.input, styles.comment]} />
+    <Text style={styles.label}>{t("report.comment")}</Text>
+    <TextInput multiline maxLength={280} value={comment} onChangeText={setComment} placeholder={t("report.commentHint")} placeholderTextColor={colors.inkMuted} style={[styles.input, styles.comment, { direction, writingDirection: direction }]} />
     <Text style={styles.counter}>{comment.length}/280</Text>
-    <Text style={styles.label}>Identifiant du quartier</Text>
-    <TextInput keyboardType="number-pad" value={neighborhoodId} onChangeText={setNeighborhoodId} placeholder="Ex. 12" placeholderTextColor={colors.inkMuted} style={styles.input} />
-    <Text style={styles.label}>Langue des messages</Text>
+    <Text style={styles.label}>{t("report.neighborhood")}</Text>
+    <TextInput keyboardType="number-pad" value={neighborhoodId} onChangeText={setNeighborhoodId} placeholder={t("report.neighborhoodHint")} placeholderTextColor={colors.inkMuted} style={[styles.input, { direction, writingDirection: direction }]} />
+    <Text style={styles.label}>{t("report.language")}</Text>
     <View style={styles.row}>{(["fr", "ar"] as const).map((option) => <Pressable key={option} onPress={() => setLanguage(option)} style={[styles.choice, language === option && styles.choiceSelected]}><Text style={language === option ? styles.choiceTextSelected : styles.choiceText}>{option.toUpperCase()}</Text></Pressable>)}</View>
-    <Pressable disabled={state === "sending"} onPress={submit} style={styles.submit}><Text style={styles.submitText}>{state === "sending" ? "Envoi…" : "Envoyer le signalement"}</Text></Pressable>
-    {state === "sent" && <Text style={styles.success}>Signalement envoyé.</Text>}
-    {state === "error" && <Text style={styles.error}>Impossible d’envoyer le signalement.</Text>}
+    <Pressable disabled={state === "sending"} onPress={submit} style={styles.submit}><Text style={styles.submitText}>{state === "sending" ? t("report.sending") : t("report.submit")}</Text></Pressable>
+    {state === "sent" && <Text style={styles.success}>{t("report.sent")}</Text>}
+    {state === "error" && <Text style={styles.error}>{t("report.error")}</Text>}
   </View>;
 }
 
