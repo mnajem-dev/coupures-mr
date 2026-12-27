@@ -59,6 +59,12 @@ export const mockAccountApi: AccountApi = {
     return { user, ...tokens };
   },
 
+  async getProfile() {
+    await wait();
+    const id = currentUserId();
+    return users.find((user) => user.id === id)!;
+  },
+
   async updateProfile(input) {
     await wait();
     const id = currentUserId();

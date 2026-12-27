@@ -1,40 +1,66 @@
 import type { CreateReportInput, CreateReportResponse } from "./types";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import type { AppLanguage, CreateReportOptions, QueuedReportResponse } from "./types";
+import { sessionStore } from "@/src/session";
+import { ApiError } from "./account/types";
+import { authFetch } from "./authFetch";
 import mockResponse from "./mocks/report_create.json";
 
-const API_BASE_URL = process.env.EXPO_PUBLIC_API_BASE_URL ?? "http://localhost:8000/api/v1";
 const QUEUE_KEY = "@coupures/report-queue";
 
-type QueuedReport = { input: CreateReportInput; language: AppLanguage; accessToken: string };
+/** `user_id` : auteur du signalement ; null si l'ancien format ne permet pas de le retrouver. */
+type QueuedReport = { input: CreateReportInput; language: AppLanguage; user_id: number | null };
+/** Ancien format, qui gardait le jeton d'accès. */
+type StoredReport = QueuedReport | (Omit<QueuedReport, "user_id"> & { accessToken: string });
 type ReportResult = CreateReportResponse | QueuedReportResponse;
 class NetworkError extends Error {}
+/** Session absente, refusée ou d'un autre compte : le signalement n'a pas été traité. */
+class SessionError extends Error {}
+
+/** Lit l'auteur dans le contenu du jeton, sans le vérifier : le serveur reste seul juge à l'envoi. */
+function userIdOf(accessToken: string): number | null {
+  try {
+    const payload = accessToken.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+    return Number(JSON.parse(atob(payload)).user_id) || null;
+  } catch {
+    return null;
+  }
+}
 
 async function readQueue(): Promise<QueuedReport[]> {
   const raw = await AsyncStorage.getItem(QUEUE_KEY);
-  return raw ? (JSON.parse(raw) as QueuedReport[]) : [];
+  const stored: StoredReport[] = raw ? JSON.parse(raw) : [];
+  return stored.map((item) =>
+    "accessToken" in item
+      ? { input: item.input, language: item.language, user_id: userIdOf(item.accessToken) }
+      : item,
+  );
 }
 
 async function writeQueue(queue: QueuedReport[]) {
   await AsyncStorage.setItem(QUEUE_KEY, JSON.stringify(queue));
 }
 
-async function post(input: CreateReportInput, options: CreateReportOptions): Promise<CreateReportResponse> {
+async function post({ input, language, user_id }: QueuedReport): Promise<CreateReportResponse> {
+  // Jamais le signalement d'un utilisateur avec le compte d'un autre.
+  if (sessionStore.get()?.user.id !== user_id) throw new SessionError("Report belongs to another session");
   let response: Response;
   try {
-    response = await fetch(`${API_BASE_URL}/reports/`, {
+    response = await authFetch("/reports/", {
       method: "POST",
       headers: {
         Accept: "application/json",
         "Content-Type": "application/json",
-        "Accept-Language": options.language,
-        Authorization: `Bearer ${options.accessToken}`,
+        "Accept-Language": language,
       },
       body: JSON.stringify(input),
     });
   } catch (error) {
+    // Le jeton n'a pas pu être rafraîchi, sans que le réseau soit en cause.
+    if (error instanceof ApiError && error.code !== "network") throw new SessionError(error.code);
     throw new NetworkError(error instanceof Error ? error.message : "Network unavailable");
   }
+  if (response.status === 401) throw new SessionError("Report request failed: 401");
   if (!response.ok) throw new Error(`Report request failed: ${response.status}`);
   return response.json() as Promise<CreateReportResponse>;
 }
@@ -44,8 +70,8 @@ async function flushQueue() {
   if (!queue.length) return;
   const remaining: QueuedReport[] = [];
   for (const queued of queue) {
-    try { await post(queued.input, queued); } catch (error) {
-      if (error instanceof NetworkError) remaining.push(queued);
+    try { await post(queued); } catch (error) {
+      if (error instanceof NetworkError || error instanceof SessionError) remaining.push(queued);
     }
   }
   await writeQueue(remaining);
@@ -56,15 +82,23 @@ export const reportApi = {
     if (process.env.EXPO_PUBLIC_USE_MOCKS === "true") {
       return { ...mockResponse, report: { ...mockResponse.report, client_id: input.client_id } };
     }
-    if (!options.accessToken) throw new Error("Authentication is required to submit a report");
+    const user = sessionStore.get()?.user;
+    if (!user) throw new Error("Authentication is required to submit a report");
+    const report: QueuedReport = { input, language: options.language, user_id: user.id };
     await flushQueue();
     try {
-      return await post(input, options);
+      return await post(report);
     } catch (error) {
       if (!(error instanceof NetworkError)) throw error;
       const queue = await readQueue();
-      await writeQueue([...queue, { input, ...options }]);
+      await writeQueue([...queue, report]);
       return { queued: true, report: null, incident: null };
     }
+  },
+
+  /** Réécrit une file de l'ancien format sans ses jetons. Aucun signalement n'est supprimé. */
+  async removeStoredTokens() {
+    const raw = await AsyncStorage.getItem(QUEUE_KEY);
+    if (raw?.includes('"accessToken"')) await writeQueue(await readQueue());
   },
 };
