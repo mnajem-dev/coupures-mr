@@ -1,13 +1,15 @@
 import { Link, router, Stack } from "expo-router";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, StyleSheet, Text, View, useColorScheme } from "react-native";
 import MapView, { Marker, type Region } from "react-native-maps";
 
 import { incidentApi } from "@/src/api/client";
 import type { IncidentMap, IncidentSeverity, ReportType } from "@/src/api/types";
 import { useTypography } from "@/src/components/typography";
 import { FocusPressable as Pressable, Notice } from "@/src/components/ui";
-import { lightColors as colors, radius, spacing } from "../../design/tokens";
+import { lightColors, darkColors, radius, spacing, type ColorName } from "../../design/tokens";
+
+type ThemeColors = Record<ColorName, string>;
 
 type Filter = "all" | ReportType;
 
@@ -24,11 +26,13 @@ const FILTERS: Array<{ value: Filter; label: string }> = [
   { value: "power", label: "⚡ Électricité" },
 ];
 
-export function severityColor(severity: IncidentSeverity): string {
+export function severityColor(severity: IncidentSeverity, colors: ThemeColors = lightColors): string {
   return { low: colors.statusResolved, medium: colors.statusConfirmed, high: colors.statusRejected }[severity];
 }
 
 export default function MapScreen() {
+  const colors = useColorScheme() === "dark" ? darkColors : lightColors;
+  const styles = useMemo(() => createStyles(colors), [colors]);
   const typography = useTypography();
   const [filter, setFilter] = useState<Filter>("all");
   const [data, setData] = useState<IncidentMap | null>(null);
@@ -82,7 +86,7 @@ export default function MapScreen() {
               description={`${properties.reports_count} signalement(s)`}
               onPress={() => router.push(`/incidents/${properties.id}`)}
             >
-              <View style={[styles.marker, { backgroundColor: severityColor(properties.severity) }]}>
+              <View style={[styles.marker, { backgroundColor: properties.type === "water" ? colors.water : colors.power, borderColor: severityColor(properties.severity, colors) }]}>
                 <Text style={styles.markerText}>{properties.type === "water" ? "💧" : "⚡"}</Text>
               </View>
             </Marker>;
@@ -95,13 +99,13 @@ export default function MapScreen() {
 
       <View style={styles.legend}>
         <Text style={[typography.small, styles.legendTitle]}>Gravité</Text>
-        {(["low", "medium", "high"] as const).map((severity) => <View key={severity} style={styles.legendItem}><View style={[styles.legendDot, { backgroundColor: severityColor(severity) }]} /><Text style={[typography.small, styles.muted]}>{severity === "low" ? "Faible" : severity === "medium" ? "Moyenne" : "Élevée"}</Text></View>)}
+        {(["low", "medium", "high"] as const).map((severity) => <View key={severity} style={styles.legendItem}><View style={[styles.legendDot, { backgroundColor: severityColor(severity, colors) }]} /><Text style={[typography.small, styles.muted]}>{severity === "low" ? "Faible" : severity === "medium" ? "Moyenne" : "Élevée"}</Text></View>)}
       </View>
     </View>
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: ThemeColors) => StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.surface },
   header: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", padding: spacing.space4, paddingBottom: spacing.space2 },
   headerCopy: { gap: spacing.space1 },

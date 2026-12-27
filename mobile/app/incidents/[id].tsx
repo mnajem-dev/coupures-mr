@@ -1,14 +1,16 @@
 import { useLocalSearchParams, Stack } from "expo-router";
-import { useEffect, useState } from "react";
-import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
+import { useEffect, useMemo, useState } from "react";
+import { ActivityIndicator, StyleSheet, Text, View, useColorScheme } from "react-native";
 
 import { incidentApi } from "@/src/api/client";
 import type { Incident } from "@/src/api/types";
 import { useTypography } from "@/src/components/typography";
 import { Body, Card, Notice } from "@/src/components/ui";
-import { lightColors as colors, spacing } from "../../../design/tokens";
+import { lightColors, darkColors, spacing, type ColorName } from "../../../design/tokens";
 
 export default function IncidentDetailsScreen() {
+  const colors = useColorScheme() === "dark" ? darkColors : lightColors;
+  const styles = useMemo(() => createStyles(colors), [colors]);
   const typography = useTypography();
   const { id } = useLocalSearchParams<{ id: string }>();
   const [incident, setIncident] = useState<Incident | null>(null);
@@ -36,7 +38,7 @@ export default function IncidentDetailsScreen() {
   </View>;
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: Record<ColorName, string>) => StyleSheet.create({
   container: { flex: 1, gap: spacing.space3, padding: spacing.space4, backgroundColor: colors.surface },
   loading: { alignItems: "center", gap: spacing.space3, paddingVertical: spacing.space8 },
   ink: { color: colors.ink },
