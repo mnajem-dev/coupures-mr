@@ -1,0 +1,15 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [-15.979, 18.1015] },
+      "properties": { "id": 88, "type": "power", "status": "confirmed", "severity": "medium", "reports_count": 4, "started_at": "2026-12-24T20:01:00Z" }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [-15.9561, 18.0503] },
+      "properties": { "id": 91, "type": "water", "status": "in_progress", "severity": "high", "reports_count": 11, "started_at": "2026-12-24T07:30:00Z" }
+    }
+  ]
+}

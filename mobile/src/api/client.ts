@@ -1,10 +1,13 @@
-import type { CreateReportInput, CreateReportResponse } from "./types";
+import type { CreateReportInput, CreateReportResponse, Incident, IncidentMap, ReportType } from "./types";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import type { AppLanguage, CreateReportOptions, QueuedReportResponse } from "./types";
 import { sessionStore } from "@/src/session";
 import { ApiError } from "./account/types";
 import { authFetch } from "./authFetch";
+import { languageStore } from "@/src/i18n";
 import mockResponse from "./mocks/report_create.json";
+import mockIncidentMap from "./mocks/incidents_map.json";
+import mockIncidents from "./mocks/incidents.json";
 
 const QUEUE_KEY = "@coupures/report-queue";
 
@@ -100,5 +103,29 @@ export const reportApi = {
   async removeStoredTokens() {
     const raw = await AsyncStorage.getItem(QUEUE_KEY);
     if (raw?.includes('"accessToken"')) await writeQueue(await readQueue());
+  },
+};
+
+export const incidentApi = {
+  async getMap(type?: ReportType): Promise<IncidentMap> {
+    if (process.env.EXPO_PUBLIC_USE_MOCKS === "true") {
+      const map = mockIncidentMap as IncidentMap;
+      return type ? { ...map, features: map.features.filter(({ properties }) => properties.type === type) } : map;
+    }
+    const query = type ? `?type=${encodeURIComponent(type)}` : "";
+    const response = await authFetch(`/incidents/map/${query}`, { method: "GET", headers: { Accept: "application/json", "Accept-Language": languageStore.get() } });
+    if (!response.ok) throw new Error(`Incident map request failed: ${response.status}`);
+    return response.json() as Promise<IncidentMap>;
+  },
+
+  async get(id: number): Promise<Incident> {
+    if (process.env.EXPO_PUBLIC_USE_MOCKS === "true") {
+      const incident = (mockIncidents as { results: Incident[] }).results.find((item) => item.id === id);
+      if (!incident) throw new Error("Incident not found");
+      return incident;
+    }
+    const response = await authFetch(`/incidents/${id}/`, { method: "GET", headers: { Accept: "application/json", "Accept-Language": languageStore.get() } });
+    if (!response.ok) throw new Error(`Incident request failed: ${response.status}`);
+    return response.json() as Promise<Incident>;
   },
 };
