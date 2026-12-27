@@ -170,7 +170,7 @@ describe("lancements suivants", () => {
   test("une session déjà enregistrée donne la langue du compte, et reste intacte", async () => {
     const session: Session = { ...sessionA, user: { ...user, language: "ar" } };
     mockSecure.set(SESSION, JSON.stringify(session));
-    fakeServer(() => reply(200, session.user));
+    fakeServer((call) => reply(200, call.path === "/neighborhoods/" ? [] : session.user));
     await openApp();
     expect(mockReload).toHaveBeenCalledTimes(1);
     const app = await openApp();

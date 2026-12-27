@@ -7,12 +7,12 @@ import { ApiError, type AccountApi, type Session, type Subscription, type User }
 // Faux serveur en mémoire : tout revient à zéro au redémarrage de l'app.
 // Comptes : +22236000000 (docs/mocks/auth_login.json) et ceux créés à l'inscription. Tout mot de passe est accepté.
 
-const arabicNames: Record<number, string> = { 1: "تفرغ زينة", 2: "القصر", 3: "السبخة", 4: "تيارت", 5: "عرفات" };
+const arabicNames: Record<number, string> = { 1: "عرفات", 4: "القصر", 6: "السبخة", 7: "تفرغ زينة", 8: "تيارت" };
 
 const { user: sampleUser, ...tokens } = loginResponse as Session;
 let users: User[] = [sampleUser];
 const subscriptionsByUser = new Map<number, Subscription[]>([
-  [sampleUser.id, [{ id: 9, neighborhood: { id: 1, name: "" }, types: "both", notify_end: true }]],
+  [sampleUser.id, [{ id: 9, neighborhood: { id: 7, name: "" }, types: "both", notify_end: true }]],
 ]);
 let nextId = 100;
 
