@@ -6,8 +6,13 @@ from rest_framework.generics import GenericAPIView, ListAPIView
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 
+from apps.incidents.incident_views import ACTIVE_STATUSES
+from apps.incidents.models import Incident
+
 from .models import Neighborhood
 from .serializers import (
+    IncidentMapQuerySerializer,
+    IncidentMapSerializer,
     LocateQuerySerializer,
     NeighborhoodDetailQuerySerializer,
     NeighborhoodFilterSerializer,
@@ -74,3 +79,20 @@ class NeighborhoodLocateView(GenericAPIView):
         if neighborhood is None:
             raise NotFound("Aucun quartier ne correspond à cette position.")
         return Response(self.get_serializer(neighborhood).data)
+
+
+# Route 19 : carte des incidents actifs, en GeoJSON
+@extend_schema(parameters=[IncidentMapQuerySerializer])
+class IncidentMapView(ListAPIView):
+    queryset = Incident.objects.filter(status__in=ACTIVE_STATUSES)
+    serializer_class = IncidentMapSerializer
+    permission_classes = [AllowAny]
+    pagination_class = None
+
+    def filter_queryset(self, queryset):
+        query = validated_query(IncidentMapQuerySerializer, self.request)
+        if "type" in query:
+            queryset = queryset.filter(type=query["type"])
+        if "bbox" in query:
+            queryset = queryset.filter(center__coveredby=query["bbox"])
+        return queryset
