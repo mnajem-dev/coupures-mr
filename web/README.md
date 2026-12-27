@@ -9,6 +9,7 @@ Il faut Node.js 22.12 ou plus récent.
 ```bash
 cd web
 npm ci
+cp .env.example .env    # adresse de l'API ; sans ce fichier, les données affichées sont fausses
 npm run dev      # http://localhost:5173
 npm run build    # vérifie les types puis construit dist/
 npm run lint
@@ -33,6 +34,14 @@ npm install react-router-dom leaflet react-leaflet recharts
 | Utilisateurs et quartiers | admin | 12, 13, 17, 18 |
 | Statistiques et export | tous | 39 à 42 |
 
+## Choisir l'adresse de l'API
+
+`VITE_API_URL`, dans `web/.env`, donne l'adresse de l'API. La valeur de `.env.example`, `http://localhost:8000/api/v1`, convient au backend lancé avec Docker sur le même PC.
+
+- Vite lit `.env` au démarrage : relancez `npm run dev` (ou `npm run build`) après chaque changement.
+- Le serveur Vite tourne sur `http://localhost:5173`, déjà autorisé dans `CORS_ALLOWED_ORIGINS`.
+- Pour vérifier : après `seed_demo`, connectez-vous avec un compte de démo. La liste doit montrer beaucoup plus que les deux incidents des fausses données (n° 88 et 91).
+
 ## Travailler sans le backend
 
-Utilisez les fichiers de `../docs/mocks/` tant que le backend n'est pas prêt. Le serveur Vite tourne sur `http://localhost:5173`, déjà autorisé dans `CORS_ALLOWED_ORIGINS`.
+Sans `VITE_API_URL` (ligne commentée ou pas de fichier `.env`), le dashboard répond avec les fausses données de `../docs/mocks/`, et tout mot de passe est accepté.
