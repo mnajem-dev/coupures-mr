@@ -74,7 +74,7 @@ test("le signalement d'un autre compte attend son auteur", async () => {
 test("sans session, rien n'est envoyé", async () => {
   sessionStore.set(null);
   const server = fakeServer(() => reply(201, created));
-  await expect(reportApi.create(input("a"), { language: "fr" })).rejects.toThrow("Authentication is required");
+  await expect(reportApi.create(input("a"), { language: "fr" })).rejects.toMatchObject({ code: "not_authenticated" });
   expect(server.calls).toHaveLength(0);
 });
 

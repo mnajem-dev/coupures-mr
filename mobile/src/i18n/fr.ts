@@ -81,6 +81,8 @@ export const fr = {
   "report.submit": "Envoyer le signalement",
   "report.sending": "Envoi…",
   "report.sent": "Signalement envoyé.",
+  "report.queued": "Pas de connexion : signalement en attente. Il sera envoyé avec votre prochain signalement.",
+  "report.neighborhoodRequired": "Indiquez le quartier.",
   "report.error": "Impossible d’envoyer le signalement.",
 
   "validation.required": "Ce champ est obligatoire.",
@@ -95,6 +97,7 @@ export const fr = {
   "errors.account_blocked": "Votre compte est bloqué.",
   "errors.not_found": "Élément introuvable.",
   "errors.duplicate": "Vous suivez déjà ce quartier.",
+  "errors.rate_limited": "Vous avez déjà envoyé 5 signalements en une heure. Réessayez plus tard.",
 };
 
 export type TranslationKey = keyof typeof fr;

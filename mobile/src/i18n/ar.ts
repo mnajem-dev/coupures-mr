@@ -84,6 +84,8 @@ export const ar: Record<TranslationKey, string> = {
   "report.submit": "إرسال البلاغ",
   "report.sending": "جارٍ الإرسال…",
   "report.sent": "تم إرسال البلاغ.",
+  "report.queued": "لا يوجد اتصال: البلاغ في الانتظار. سيُرسل مع بلاغك القادم.",
+  "report.neighborhoodRequired": "حدّد الحي.",
   "report.error": "تعذر إرسال البلاغ.",
 
   "validation.required": "هذا الحقل إلزامي.",
@@ -98,4 +100,5 @@ export const ar: Record<TranslationKey, string> = {
   "errors.account_blocked": "حسابك محظور.",
   "errors.not_found": "العنصر غير موجود.",
   "errors.duplicate": "أنت تتابع هذا الحي بالفعل.",
+  "errors.rate_limited": "لقد أرسلت 5 بلاغات خلال ساعة. أعد المحاولة لاحقًا.",
 };
