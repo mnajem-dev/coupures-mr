@@ -37,6 +37,7 @@ jest.mock("expo-router", () => {
   };
   const screens: Record<string, () => React.ComponentType> = {
     "/": () => require("@/app/index").default,
+    "/map": () => () => null,
     "/report": () => require("@/app/report").default,
     "/login": () => require("@/app/login").default,
     "/profile": () => require("@/app/profile").default,
@@ -97,7 +98,7 @@ test.each(["/", "/profile"])("ouverture sur %s : aucune navigation avant la fin 
   await act(async () => reading.resolve(JSON.stringify(session)));
   await flush();
   expect(shown()).not.toContain(fr["common.loading"]);
-  expect(mockRouter.visited).toEqual(path === "/" ? ["/report"] : []);
+  expect(mockRouter.visited).toEqual(path === "/" ? ["/map"] : []);
 });
 
 test("session valide : le profil s'affiche, puis se met à jour depuis le serveur", async () => {
@@ -126,11 +127,10 @@ test("session valide mais téléphone hors ligne : l'utilisateur reste connecté
   expect(stored()).toEqual(session);
 });
 
-test("aucune session : le signalement s'ouvre, le profil mène à la connexion", async () => {
+test("aucune session : la carte s'ouvre, le profil mène à la connexion", async () => {
   const server = fakeServer(() => reply(500));
   await openApp("/");
-  expect(mockRouter.visited).toEqual(["/report"]);
-  expect(shown()).toContain("Signaler une coupure");
+  expect(mockRouter.visited).toEqual(["/map"]);
   await act(async () => root.unmount());
 
   mockRouter.visited = [];

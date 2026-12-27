@@ -14,5 +14,5 @@ export default function RootLayout() {
   }, []);
   // Aucune route, donc aucune redirection, avant la fin de la restauration de la session.
   if (!ready) return <Loading />;
-  return <Stack><Stack.Screen name="index" options={{ title: "Coupures.mr" }} /><Stack.Screen name="report" options={{ title: "Signaler une coupure", headerRight: () => <AccountLink /> }} /></Stack>;
+  return <Stack><Stack.Screen name="index" options={{ title: "Coupures.mr" }} /><Stack.Screen name="map" options={{ title: "Carte des coupures", headerRight: () => <AccountLink /> }} /><Stack.Screen name="incidents/[id]" options={{ title: "Détail de l’incident" }} /><Stack.Screen name="report" options={{ title: "Signaler une coupure", headerRight: () => <AccountLink /> }} /></Stack>;
 }
