@@ -1,14 +1,21 @@
 import { useMemo, useState } from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { uuid } from "expo";
 import { reportApi } from "@/src/api/client";
 import type { ReportType } from "@/src/api/types";
+import { NeighborhoodPicker } from "@/src/components/NeighborhoodPicker";
 import { useTypography, type Typography } from "@/src/components/typography";
 import { FocusPressable as Pressable, FocusTextInput as TextInput } from "@/src/components/ui";
 import { useI18n } from "@/src/i18n";
 import { lightColors as colors, radius, spacing } from "../../design/tokens";
 
 export default function ReportScreen() {
+  return <ScrollView style={{ backgroundColor: colors.surface }} contentContainerStyle={{ flexGrow: 1 }} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>
+    <ReportForm />
+  </ScrollView>;
+}
+
+function ReportForm() {
   const { language: appLanguage, direction, t } = useI18n();
   const typography = useTypography();
   const styles = useMemo(() => createStyles(typography), [typography]);
@@ -43,8 +50,7 @@ export default function ReportScreen() {
     <Text style={styles.label}>{t("report.comment")}</Text>
     <TextInput multiline maxLength={280} value={comment} onChangeText={setComment} placeholder={t("report.commentHint")} placeholderTextColor={colors.inkMuted} style={[styles.input, styles.comment, { direction, writingDirection: direction }]} />
     <Text style={styles.counter}>{comment.length}/280</Text>
-    <Text style={styles.label}>{t("report.neighborhood")}</Text>
-    <TextInput keyboardType="number-pad" value={neighborhoodId} onChangeText={setNeighborhoodId} placeholder={t("report.neighborhoodHint")} placeholderTextColor={colors.inkMuted} style={[styles.input, { direction, writingDirection: direction }]} />
+    <NeighborhoodPicker value={neighborhoodId} onChange={setNeighborhoodId} />
     <Text style={styles.label}>{t("report.language")}</Text>
     <View style={styles.row}>{(["fr", "ar"] as const).map((option) => <Pressable key={option} onPress={() => setLanguage(option)} style={[styles.choice, language === option && styles.choiceSelected]}><Text style={language === option ? styles.choiceTextSelected : styles.choiceText}>{option.toUpperCase()}</Text></Pressable>)}</View>
     <Pressable disabled={state === "sending"} onPress={submit} style={styles.submit}><Text style={styles.submitText}>{state === "sending" ? t("report.sending") : t("report.submit")}</Text></Pressable>
@@ -54,7 +60,7 @@ export default function ReportScreen() {
 }
 
 const createStyles = (typography: Typography) => StyleSheet.create({
-  container: { flex: 1, gap: spacing.space3, padding: spacing.space4, backgroundColor: colors.surface },
+  container: { flexGrow: 1, gap: spacing.space3, padding: spacing.space4, backgroundColor: colors.surface },
   title: { ...typography.title, color: colors.ink, marginBottom: spacing.space3 },
   label: { ...typography.bodyStrong, color: colors.ink },
   row: { flexDirection: "row", gap: spacing.space3 },
