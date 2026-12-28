@@ -2,15 +2,37 @@
 
 App des citoyens, en React Native avec Expo.
 
-## Initialiser (une seule fois, par Eminou, dans une PR)
+## Installer et lancer
+
+Il faut Node.js **22.13 ou plus récent** (Node 24 : 24.3 ou plus récent) et le backend lancé (voir [Lancer la démo](../README.md#lancer-la-démo)), sauf avec les [fausses données](#travailler-sans-le-backend).
 
 ```bash
 cd mobile
-npx create-expo-app@latest . --template blank-typescript
-npx expo install expo-router react-native-maps expo-location expo-image-picker expo-notifications \
-  @react-native-async-storage/async-storage @react-native-community/netinfo
-npm install i18next react-i18next uuid
+cp .env.example .env    # dans cmd (Windows) : copy .env.example .env
+npm ci
+npx expo start
 ```
+
+1. **Avant `npx expo start`**, mettez l'IP du PC dans `.env` : voir [Choisir l'adresse de l'API](#choisir-ladresse-de-lapi).
+2. Installez **Expo Go** sur le téléphone, dans la version du SDK du projet : **SDK 58** (`expo` dans `package.json`). https://expo.dev/go donne la bonne version pour Android et pour iPhone.
+3. Mettez le téléphone sur le **même Wi-Fi** que le PC.
+4. Scannez le QR code du terminal : avec Expo Go sur Android, avec l'appareil photo sur iPhone.
+5. Pour signaler, connectez-vous avec un compte citoyen ([comptes de démo](../README.md#comptes-de-démo)) ou créez un compte.
+
+| Problème | Solution |
+| --- | --- |
+| « Project is incompatible with this version of Expo Go » | Expo Go n'est pas en SDK 58 : installez la version de https://expo.dev/go |
+| Le QR code ne charge rien | même Wi-Fi ? Autorisez Node.js (port 8081) dans le pare-feu du PC |
+| L'app s'ouvre, mais la carte ne charge pas | ouvrez `http://<ip-du-pc>:8000/api/docs/` sur le téléphone, puis vérifiez l'IP dans `mobile/.env` et `DJANGO_ALLOWED_HOSTS` |
+
+Autres commandes : `npm test` (tests) et `npx tsc --noEmit` (types).
+
+### Pas encore disponible
+
+- Sur l'écran de signalement : GPS et photo. On choisit le quartier dans une liste.
+- Sur le détail d'un incident : « Moi aussi » et « C'est revenu ».
+- Abonnements : l'écran existe, mais le backend n'a pas encore les routes `/subscriptions/`. Il ne marche qu'avec les fausses données.
+- Notifications push.
 
 ## Répartition
 
