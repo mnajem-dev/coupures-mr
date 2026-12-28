@@ -1,5 +1,5 @@
-import { Link, router, Stack } from "expo-router";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { Link, router, Stack, useFocusEffect } from "expo-router";
+import { useCallback, useMemo, useState } from "react";
 import { ActivityIndicator, StyleSheet, Text, View, useColorScheme } from "react-native";
 import MapView, { Marker, type Region } from "react-native-maps";
 
@@ -49,7 +49,8 @@ export default function MapScreen() {
     }
   }, []);
 
-  useEffect(() => { void load(filter); }, [filter, load]);
+  // La carte reste montée sous les autres écrans : on recharge à chaque retour, par exemple après un signalement.
+  useFocusEffect(useCallback(() => { void load(filter); }, [filter, load]));
 
   const features = useMemo(() => data?.features ?? [], [data]);
 
