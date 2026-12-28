@@ -56,6 +56,7 @@ export const apiErrorCodes = [
   "account_blocked",
   "not_found",
   "duplicate",
+  "rate_limited",
   "network",
   "unknown",
 ] as const;

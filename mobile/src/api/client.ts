@@ -3,7 +3,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import type { AppLanguage, CreateReportOptions, QueuedReportResponse } from "./types";
 import { sessionStore } from "@/src/session";
 import { ApiError } from "./account/types";
-import { authFetch } from "./authFetch";
+import { authFetch, toApiError } from "./authFetch";
 import { languageStore } from "@/src/i18n";
 import mockResponse from "./mocks/report_create.json";
 import mockIncidentMap from "./mocks/incidents_map.json";
@@ -18,7 +18,7 @@ type StoredReport = QueuedReport | (Omit<QueuedReport, "user_id"> & { accessToke
 type ReportResult = CreateReportResponse | QueuedReportResponse;
 class NetworkError extends Error {}
 /** Session absente, refusée ou d'un autre compte : le signalement n'a pas été traité. */
-class SessionError extends Error {}
+class SessionError extends ApiError {}
 
 /** Lit l'auteur dans le contenu du jeton, sans le vérifier : le serveur reste seul juge à l'envoi. */
 function userIdOf(accessToken: string): number | null {
@@ -46,7 +46,7 @@ async function writeQueue(queue: QueuedReport[]) {
 
 async function post({ input, language, user_id }: QueuedReport): Promise<CreateReportResponse> {
   // Jamais le signalement d'un utilisateur avec le compte d'un autre.
-  if (sessionStore.get()?.user.id !== user_id) throw new SessionError("Report belongs to another session");
+  if (sessionStore.get()?.user.id !== user_id) throw new SessionError("not_authenticated");
   let response: Response;
   try {
     response = await authFetch("/reports/", {
@@ -63,8 +63,10 @@ async function post({ input, language, user_id }: QueuedReport): Promise<CreateR
     if (error instanceof ApiError && error.code !== "network") throw new SessionError(error.code);
     throw new NetworkError(error instanceof Error ? error.message : "Network unavailable");
   }
-  if (response.status === 401) throw new SessionError("Report request failed: 401");
-  if (!response.ok) throw new Error(`Report request failed: ${response.status}`);
+  if (!response.ok) {
+    const error = await toApiError(response);
+    throw response.status === 401 ? new SessionError(error.code) : error;
+  }
   return response.json() as Promise<CreateReportResponse>;
 }
 
@@ -86,7 +88,7 @@ export const reportApi = {
       return { ...mockResponse, report: { ...mockResponse.report, client_id: input.client_id } };
     }
     const user = sessionStore.get()?.user;
-    if (!user) throw new Error("Authentication is required to submit a report");
+    if (!user) throw new ApiError("not_authenticated");
     const report: QueuedReport = { input, language: options.language, user_id: user.id };
     await flushQueue();
     try {
