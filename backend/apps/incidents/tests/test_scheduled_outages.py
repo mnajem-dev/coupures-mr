@@ -137,8 +137,11 @@ def test_public_list(outage):
     response = APIClient().get(URL)
 
     assert response.status_code == 200
-    assert len(response.data) == 1
-    assert response.data[0]["id"] == outage.pk
+    assert set(response.data) == {"count", "next", "previous", "results"}
+    assert response.data["count"] == 1
+    assert response.data["next"] is None
+    assert response.data["previous"] is None
+    assert response.data["results"][0]["id"] == outage.pk
 
 
 # Test 2 - Liste vide
@@ -146,7 +149,7 @@ def test_empty_list():
     response = APIClient().get(URL)
 
     assert response.status_code == 200
-    assert response.data == []
+    assert response.data == {"count": 0, "next": None, "previous": None, "results": []}
 
 
 # Test 3 - Filtre par type
@@ -154,7 +157,8 @@ def test_filter_by_type(outage):
     response = APIClient().get(URL, {"type": "power"})
 
     assert response.status_code == 200
-    assert len(response.data) == 1
+    assert response.data["count"] == 1
+    assert len(response.data["results"]) == 1
 
 
 # Test 4 - Filtre sans résultat
@@ -162,7 +166,7 @@ def test_filter_wrong_type(outage):
     response = APIClient().get(URL, {"type": "water"})
 
     assert response.status_code == 200
-    assert response.data == []
+    assert response.data == {"count": 0, "next": None, "previous": None, "results": []}
 
 
 # Test 5 - Filtre par quartier
@@ -173,7 +177,8 @@ def test_filter_by_neighborhood(outage, neighborhood):
     )
 
     assert response.status_code == 200
-    assert len(response.data) == 1
+    assert response.data["count"] == 1
+    assert len(response.data["results"]) == 1
 
 
 # Test 6 - Filtre par période
@@ -187,7 +192,8 @@ def test_filter_by_date(outage):
     )
 
     assert response.status_code == 200
-    assert len(response.data) == 1
+    assert response.data["count"] == 1
+    assert len(response.data["results"]) == 1
 
 
 # Test 7 - Période incorrecte
@@ -208,6 +214,46 @@ def test_invalid_filter_type():
     response = APIClient().get(URL, {"type": "internet"})
 
     assert response.status_code == 400
+
+
+# Pagination : page_size, liens et filtres conservés
+def test_list_pages(outage, neighborhood, agent):
+    for days in (2, 3):
+        start = outage.start_at + timedelta(days=days)
+        other = ScheduledOutage.objects.create(
+            operator="somelec",
+            type="power",
+            title=f"Travaux {days}",
+            start_at=start,
+            end_at=start + timedelta(hours=1),
+            created_by=agent,
+        )
+        other.neighborhoods.add(neighborhood)
+
+    first = APIClient().get(URL, {"type": "power", "page_size": 2})
+
+    assert first.status_code == 200
+    assert first.data["count"] == 3
+    assert len(first.data["results"]) == 2
+    assert first.data["previous"] is None
+    assert "type=power" in first.data["next"]
+
+    second = APIClient().get(first.data["next"])
+
+    assert second.status_code == 200
+    assert second.data["next"] is None
+    assert second.data["previous"] is not None
+
+    ids = [item["id"] for item in first.data["results"] + second.data["results"]]
+    assert ids == list(ScheduledOutage.objects.order_by("start_at").values_list("id", flat=True))
+
+
+# Pagination : page inexistante
+def test_list_unknown_page(outage):
+    response = APIClient().get(URL, {"page": 2})
+
+    assert response.status_code == 404
+    assert response.data["error"]["code"] == "not_found"
 
 
 # ROUTE 29 - DÉTAIL
@@ -506,6 +552,53 @@ def test_update_invalid_date(agent, outage):
     )
 
     assert response.status_code == 400
+
+
+# Coupure annulée : plus aucune modification, même par un administrateur
+@pytest.mark.parametrize("role", ["agent", "admin"])
+def test_cancelled_outage_cannot_be_updated(role, request, outage, notification_mock):
+    client = authenticated_client(request.getfixturevalue(role))
+    assert client.post(cancel_url(outage), {}, format="json").status_code == 200
+
+    response = client.patch(
+        detail_url(outage),
+        {
+            "title": "Nouveau titre",
+            "start_at": (outage.start_at + timedelta(days=1)).isoformat(),
+            "end_at": (outage.end_at + timedelta(days=1)).isoformat(),
+        },
+        format="json",
+    )
+
+    assert response.status_code == 409
+    assert response.data == {
+        "error": {
+            "code": "invalid_transition",
+            "message": "Une coupure annulée ne peut plus être modifiée.",
+            "fields": {},
+        }
+    }
+
+    start_at = outage.start_at
+    outage.refresh_from_db()
+
+    assert outage.title == "Travaux électriques"
+    assert outage.start_at == start_at
+    assert outage.is_cancelled is True
+
+
+# Coupure annulée : un autre agent reçoit toujours 403
+def test_other_agent_cannot_update_cancelled(other_agent, outage):
+    outage.is_cancelled = True
+    outage.save()
+
+    response = authenticated_client(other_agent).patch(
+        detail_url(outage),
+        {"title": "Modification interdite"},
+        format="json",
+    )
+
+    assert response.status_code == 403
 
 
 # ROUTE 32 - ANNULATION
