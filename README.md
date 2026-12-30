@@ -11,7 +11,7 @@ Projet de module — Supnum, Licence 3 DSI — groupe de 7 membres — **rendu l
 
 > Le modèle de données et le contrat d'API de référence sont dans [`docs/api-contract.md`](docs/api-contract.md),
 > copie complète du document « Coupures.mr — Modèle de données et contrat d'API ».
-> Depuis le **22 décembre**, le contrat est figé (version actuelle : v1.1) : tout changement passe par une issue avec l'étiquette `contrat-api`.
+> Depuis le **22 décembre**, le contrat est figé (version actuelle : v1.1.1) : tout changement passe par une issue avec l'étiquette `contrat-api`.
 
 ## Équipe
 

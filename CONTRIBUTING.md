@@ -53,7 +53,7 @@ Relecteurs conseillés :
 | web (Abdellahi) | Mouhamed |
 | docker, CI, bot, temps réel (Mouhamed) | Nane |
 
-## 5. Le contrat d'API est figé depuis le 22 décembre (version actuelle : v1.1)
+## 5. Le contrat d'API est figé depuis le 22 décembre (version actuelle : v1.1.1)
 
 - Le backend respecte exactement les routes et les formats de `docs/api-contract.md`.
 - Le mobile et le web codent avec les fausses données de `docs/mocks/` en attendant le backend.

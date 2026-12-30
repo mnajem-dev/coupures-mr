@@ -79,15 +79,10 @@
     "request": { "reason": "Faux signalements répétés" },
     "response": {
       "id": 27,
-      "phone": "+22236000027",
       "full_name": "Sidi Ould Mohamed",
-      "role": "citizen",
-      "operator": null,
-      "language": "fr",
       "reliability": 0.3,
       "is_blocked": true,
-      "blocked_reason": "Faux signalements répétés",
-      "created_at": "2026-12-23T16:42:00Z"
+      "blocked_reason": "Faux signalements répétés"
     }
   }
 }
