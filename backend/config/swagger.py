@@ -167,6 +167,18 @@ REPORT_CREATED = {
     },
     "incident": {"id": 88, "status": "reported", "reports_count": 2},
 }
+SCHEDULED_OUTAGE = {
+    "id": 17,
+    "operator": "somelec",
+    "type": "power",
+    "title": "Travaux sur le réseau",
+    "description": "Remplacement d’un transformateur.",
+    "neighborhoods": [{"id": 4, "name": "Tevragh Zeina"}, {"id": 6, "name": "Ksar"}],
+    "start_at": "2026-12-28T08:00:00Z",
+    "end_at": "2026-12-28T12:00:00Z",
+    "created_by_id": 7,
+    "is_cancelled": False,
+}
 NOTIFICATION = {
     "id": 1204,
     "kind": "incident_confirmed",
@@ -311,6 +323,22 @@ ROUTES = {
         "who": "Agent (son opérateur seulement), Admin ; Modérateur pour `rejected` seulement",
         "request": {"status": "in_progress", "note": "Équipe envoyée"},
         "response": {**INCIDENT, "status": "in_progress", "assigned_agent_id": 7, "my_confirmation": None},
+        "errors": ["validation_error", "forbidden", "not_found", "invalid_transition"],
+    },
+    # 28 et 31 - Coupures programmées
+    ("get", "/scheduled-outages/"): {
+        "summary": "Liste des coupures programmées",
+        "who": "Public",
+        "description": "`from` et `to` gardent les coupures qui chevauchent la période.",
+        "response": page(SCHEDULED_OUTAGE),
+        "errors": ["validation_error", "not_found"],
+    },
+    ("patch", "/scheduled-outages/{id}/"): {
+        "summary": "Modifier une coupure programmée",
+        "who": "Agent (auteur), Admin",
+        "description": "Une coupure annulée répond 409 `invalid_transition`.",
+        "request": {"start_at": "2026-12-28T08:00:00Z", "end_at": "2026-12-28T12:00:00Z"},
+        "response": SCHEDULED_OUTAGE,
         "errors": ["validation_error", "forbidden", "not_found", "invalid_transition"],
     },
     # 36 à 38 - Notifications

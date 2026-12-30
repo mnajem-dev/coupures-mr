@@ -9,6 +9,8 @@ from rest_framework.response import Response
 
 from apps.accounts.models import User
 from apps.accounts.permissions import IsAgentOrAdmin
+from config.exceptions import InvalidTransition
+from config.pagination import StandardPagination
 
 from .models import ScheduledOutage
 from .scheduled_serializers import (
@@ -60,6 +62,7 @@ def serialize_outage(outage, request):
 # Routes 28 et 30 - Liste et création
 class ScheduledOutageListCreateView(GenericAPIView):
     serializer_class = ScheduledOutageSerializer
+    pagination_class = StandardPagination
 
     def get_permissions(self):
         if self.request.method in ["GET", "HEAD", "OPTIONS"]:
@@ -96,15 +99,10 @@ class ScheduledOutageListCreateView(GenericAPIView):
         if "to" in data:
             queryset = queryset.filter(start_at__date__lte=data["to"])
 
-        serializer = self.get_serializer(
-            queryset.distinct(),
-            many=True,
-        )
+        page = self.paginate_queryset(queryset.distinct())
+        serializer = self.get_serializer(page, many=True)
 
-        return Response(
-            serializer.data,
-            status=status.HTTP_200_OK,
-        )
+        return self.get_paginated_response(serializer.data)
 
     @extend_schema(
         summary="Créer une coupure programmée",
@@ -172,6 +170,10 @@ class ScheduledOutageDetailView(GenericAPIView):
         )
 
         check_outage_permission(request.user, outage)
+
+        # Les abonnés ont déjà reçu l'annulation
+        if outage.is_cancelled:
+            raise InvalidTransition("Une coupure annulée ne peut plus être modifiée.")
 
         serializer = ScheduledOutageWriteSerializer(
             outage,
