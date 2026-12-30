@@ -16,6 +16,6 @@
 | `Notification` | alerte envoyée | `backend/apps/notifications/models.py` | Oussama |
 | `TelegramLink` | lien avec le bot | `backend/apps/bot/models.py` | Mouhamed |
 
-Le détail des champs et le cycle de vie sont dans [`api-contract.md`](api-contract.md) (v1.0).
+Le détail des champs et le cycle de vie sont dans [`api-contract.md`](api-contract.md) (v1.1).
 
 Un changement de modèle = une migration (`python manage.py makemigrations`) dans la même PR. La CI échoue si une migration manque.

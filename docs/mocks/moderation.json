@@ -1,0 +1,93 @@
+{
+  "reports": {
+    "response": {
+      "count": 3,
+      "next": null,
+      "previous": null,
+      "results": [
+        {
+          "id": 318,
+          "client_id": "c2d9f1b4-7a36-4e0f-8c55-1b9e64a7d203",
+          "type": "water",
+          "lat": 18.0503,
+          "lng": -15.9561,
+          "neighborhood": { "id": 1, "name": "Arafat" },
+          "incident_id": null,
+          "photo": null,
+          "comment": "Pas d'eau",
+          "status": "pending",
+          "rejection_reason": null,
+          "reported_at": "2026-12-24T21:15:00Z",
+          "created_at": "2026-12-24T21:15:04Z",
+          "author": { "id": 27, "full_name": "Sidi Ould Mohamed", "reliability": 0.4, "is_blocked": false }
+        },
+        {
+          "id": 309,
+          "client_id": "5e8a0c67-2f41-4d8b-b1c3-90d7e2f6a418",
+          "type": "power",
+          "lat": 18.0503,
+          "lng": -15.9561,
+          "neighborhood": { "id": 1, "name": "Arafat" },
+          "incident_id": null,
+          "photo": null,
+          "comment": "",
+          "status": "rejected",
+          "rejection_reason": "Aucune coupure à cet endroit",
+          "reported_at": "2026-12-24T20:40:00Z",
+          "created_at": "2026-12-24T20:40:09Z",
+          "author": { "id": 33, "full_name": "Mariem Mint Salem", "reliability": 0.2, "is_blocked": true }
+        },
+        {
+          "id": 301,
+          "client_id": "7f1c2a9e-4b1d-4c55-9a0e-2f6d1b3c8e10",
+          "type": "power",
+          "lat": 18.1012,
+          "lng": -15.9785,
+          "neighborhood": { "id": 7, "name": "Tevragh Zeina" },
+          "incident_id": 88,
+          "photo": "https://coupures.mr/media/reports/301.jpg",
+          "comment": "Plus de courant depuis 20 h",
+          "status": "attached",
+          "rejection_reason": null,
+          "reported_at": "2026-12-24T20:04:00Z",
+          "created_at": "2026-12-24T20:04:12Z",
+          "author": { "id": 12, "full_name": "Aicha Mint Ahmed", "reliability": 1.0, "is_blocked": false }
+        }
+      ]
+    }
+  },
+  "reject": {
+    "request": { "reason": "Faux signalement" },
+    "response": {
+      "id": 318,
+      "client_id": "c2d9f1b4-7a36-4e0f-8c55-1b9e64a7d203",
+      "type": "water",
+      "lat": 18.0503,
+      "lng": -15.9561,
+      "neighborhood": { "id": 1, "name": "Arafat" },
+      "incident_id": null,
+      "photo": null,
+      "comment": "Pas d'eau",
+      "status": "rejected",
+      "rejection_reason": "Faux signalement",
+      "reported_at": "2026-12-24T21:15:00Z",
+      "created_at": "2026-12-24T21:15:04Z",
+      "author": { "id": 27, "full_name": "Sidi Ould Mohamed", "reliability": 0.3, "is_blocked": false }
+    }
+  },
+  "block": {
+    "request": { "reason": "Faux signalements répétés" },
+    "response": {
+      "id": 27,
+      "phone": "+22236000027",
+      "full_name": "Sidi Ould Mohamed",
+      "role": "citizen",
+      "operator": null,
+      "language": "fr",
+      "reliability": 0.3,
+      "is_blocked": true,
+      "blocked_reason": "Faux signalements répétés",
+      "created_at": "2026-12-23T16:42:00Z"
+    }
+  }
+}

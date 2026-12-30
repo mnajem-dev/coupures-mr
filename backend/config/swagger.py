@@ -8,7 +8,7 @@ Le type de la réponse se déclare dans la vue, avec @extend_schema(responses=..
 
 DESCRIPTION = """
 Signaler et suivre les coupures d'eau et d'électricité en Mauritanie.
-La référence est le contrat d'API v1.0 (`docs/api-contract.md`).
+La référence est le contrat d'API v1.1 (`docs/api-contract.md`).
 
 ### Se connecter dans cette page
 1. Appelez `POST /api/v1/auth/register/` ou `POST /api/v1/auth/login/` et copiez `access` dans la réponse.

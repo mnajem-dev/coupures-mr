@@ -1,10 +1,17 @@
 # Contrat d'API et modèle de données — Coupures.mr
 
-**Version 1.0, figée le 22 décembre 2026.** Ce fichier reprend en entier le document « Coupures.mr — Modèle de données et contrat d'API » et sert de référence au groupe. Un changement passe par une issue avec le modèle « Changement du contrat d'API » (étiquette `contrat-api`) : Mouhamed décide, puis ce fichier et `docs/mocks/` sont mis à jour dans la même PR.
+**Version 1.1 du 30 décembre 2026** (v1.0 figée le 22 décembre 2026, voir « Historique des versions »). Ce fichier reprend en entier le document « Coupures.mr — Modèle de données et contrat d'API » et sert de référence au groupe. Un changement passe par une issue avec le modèle « Changement du contrat d'API » (étiquette `contrat-api`) : Mouhamed décide, puis ce fichier et `docs/mocks/` sont mis à jour dans la même PR.
+
+## Historique des versions
+
+| Version | Date | Changement |
+| --- | --- | --- |
+| 1.1 | 30 décembre 2026 | Issue #72. Routes 33 et 34 : `author` ajouté au `Report`, sans numéro de téléphone. Routes 12, 13 et 35 : `blocked_reason` ajouté au `User`. Les autres routes ne changent pas |
+| 1.0 | 22 décembre 2026 | Contrat figé |
 
 ## Résumé
 
-Ce document fixe les 11 tables de la base et les 45 routes de l’API de Coupures.mr. Il est figé depuis le 22 décembre (v1.0) : désormais, le mobile (Eminou, Hassen) et le web (Abdellahi) codent avec de fausses données qui ont exactement cette forme, sans attendre le backend.
+Ce document fixe les 11 tables de la base et les 45 routes de l’API de Coupures.mr. Il est figé depuis le 22 décembre (version actuelle : v1.1) : désormais, le mobile (Eminou, Hassen) et le web (Abdellahi) codent avec de fausses données qui ont exactement cette forme, sans attendre le backend.
 
 Règles de travail :
 
@@ -189,11 +196,11 @@ Toutes les routes commencent par `/api/v1/`, parlent JSON et suivent les mêmes 
 Règles de forme, fixées au gel :
 
 - **Slash final :** toutes les routes finissent par `/` (`/api/v1/reports/`), comme Django REST Framework l’attend. Les tableaux de routes les écrivent sans, pour rester lisibles.
-- **Clés étrangères :** une clé étrangère s’écrit `xxx_id` avec l’id seul (`incident_id`, `assigned_agent_id`, `scheduled_outage_id`). Seule exception : `neighborhood`, renvoyé comme objet `{ "id", "name" }` parce que tous les écrans l’affichent.
+- **Clés étrangères :** une clé étrangère s’écrit `xxx_id` avec l’id seul (`incident_id`, `assigned_agent_id`, `scheduled_outage_id`). Deux exceptions : `neighborhood`, renvoyé comme objet `{ "id", "name" }` parce que tous les écrans l’affichent, et `author`, renvoyé comme objet par les routes de modération 33 et 34 seulement.
 - **Listes paginées :** routes 12, 21, 23, 28, 33 et 36, au format de la ligne Pagination. Les routes 8, 14, 25, 40 et 41 renvoient un tableau simple.
 - **Noms de quartier :** les réponses publiques donnent `name` dans la langue d’Accept-Language ; les routes admin 17 et 18 reçoivent et renvoient `name_fr` et `name_ar`.
 - **Compte bloqué :** la connexion (route 2) et toute route connectée répondent 403 avec le code `account_blocked`.
-- **Hors périmètre de la v1.0 :** code SMS, changement et oubli du mot de passe, déliaison de Telegram. Personne ne les code avant une issue `contrat-api` acceptée.
+- **Hors périmètre (v1.0 et v1.1) :** code SMS, changement et oubli du mot de passe, déliaison de Telegram. Personne ne les code avant une issue `contrat-api` acceptée.
 
 Toutes les erreurs ont la même forme, pour que le mobile et le web les affichent avec un seul composant :
 
@@ -249,8 +256,8 @@ L’API compte 45 routes REST et un canal temps réel, réparties entre 4 membre
 | 9 | `POST /subscriptions` | Connecté | `neighborhood_id`, `types`, `notify_end` | 201 ; 409 si déjà abonné |
 | 10 | `PATCH /subscriptions/{id}` | Connecté | `types`, `notify_end` | `Subscription` |
 | 11 | `DELETE /subscriptions/{id}` | Connecté | — | 204 |
-| 12 | `GET /admin/users` | Admin | `?role=&search=` | liste paginée de `User` |
-| 13 | `PATCH /admin/users/{id}` | Admin | `role`, `operator`, `is_blocked` | `User` |
+| 12 | `GET /admin/users` | Admin | `?role=&search=` | liste paginée de `User` avec `blocked_reason` |
+| 13 | `PATCH /admin/users/{id}` | Admin | `role`, `operator`, `is_blocked` | `User` avec `blocked_reason` |
 
 ### Quartiers et carte — Oussama
 
@@ -285,9 +292,9 @@ L’API compte 45 routes REST et un canal temps réel, réparties entre 4 membre
 | 30 | `POST /scheduled-outages` | Agent, Admin | `type`, `title`, `description`, `neighborhood_ids`, `start_at`, `end_at`, operator (admin seulement) | 201 ; l’opérateur vient du compte de l’agent ; un admin envoie aussi operator |
 | 31 | `PATCH /scheduled-outages/{id}` | Agent (auteur), Admin | mêmes champs | coupure programmée |
 | 32 | `POST /scheduled-outages/{id}/cancel` | Agent (auteur), Admin | — | `is_cancelled: true`, abonnés prévenus |
-| 33 | `GET /moderation/reports` | Modérateur, Admin | `?status=pending&suspect=true` | liste paginée de `Report` ; suspect = fiabilité de l’auteur sous 0,50 |
-| 34 | `POST /moderation/reports/{id}/reject` | Modérateur, Admin | `reason` | `Report` ; fiabilité de l’auteur baissée |
-| 35 | `POST /moderation/users/{id}/block` | Modérateur, Admin | `reason` | `User` avec `is_blocked: true` |
+| 33 | `GET /moderation/reports` | Modérateur, Admin | `?status=pending&suspect=true` | liste paginée de `Report` avec `author` ; suspect = fiabilité de l’auteur sous 0,50 |
+| 34 | `POST /moderation/reports/{id}/reject` | Modérateur, Admin | `reason` | `Report` avec `author` ; fiabilité de l’auteur baissée |
+| 35 | `POST /moderation/users/{id}/block` | Modérateur, Admin | `reason` | `User` avec `is_blocked: true` et `blocked_reason` |
 
 ### Notifications, statistiques et estimation — Oussama
 
@@ -326,6 +333,23 @@ Ces exemples sont la forme exacte des réponses : les fausses données du mobile
   "language": "ar",
   "reliability": 1.0,
   "is_blocked": false,
+  "created_at": "2026-12-24T09:12:00Z"
+}
+```
+
+Les routes 12 et 13 (admins) et 35 (modérateurs et admins) ajoutent `blocked_reason` : le motif donné à la route 35, ou `null`. Les routes 1, 2, 4 et 5 ne le renvoient jamais.
+
+```json
+{
+  "id": 12,
+  "phone": "+22236000000",
+  "full_name": "Aicha Mint Ahmed",
+  "role": "citizen",
+  "operator": null,
+  "language": "ar",
+  "reliability": 1.0,
+  "is_blocked": true,
+  "blocked_reason": "Faux signalements répétés",
   "created_at": "2026-12-24T09:12:00Z"
 }
 ```
@@ -378,7 +402,7 @@ Réponse 201 :
 
 `my_confirmation` vaut `null`, `still_out` ou `restored` selon ce que l’utilisateur connecté a déjà fait : le mobile l’utilise pour griser le bouton.
 
-### Report : routes 21, 22 et 33
+### Report : routes 21, 22, 33 et 34
 
 ```json
 {
@@ -399,6 +423,14 @@ Réponse 201 :
 ```
 
 `photo` vaut null sans photo. `status` vaut `pending` seulement si le regroupement n’a pas encore tourné : le mobile l’affiche « en cours ».
+
+Les routes de modération 33 et 34 renvoient le même objet avec `author` en plus :
+
+```json
+"author": { "id": 12, "full_name": "Aicha Mint Ahmed", "reliability": 1.0, "is_blocked": false }
+```
+
+`author.id` est l’id à envoyer à la route 35. `author` ne contient pas le numéro de téléphone. Dans la réponse de la route 34, `author.reliability` est la valeur déjà baissée. Les routes 21 et 22 ne renvoient pas `author`, même à un modérateur.
 
 ### Liste paginée : exemple de GET /incidents
 
