@@ -167,6 +167,16 @@ REPORT_CREATED = {
     },
     "incident": {"id": 88, "status": "reported", "reports_count": 2},
 }
+NOTIFICATION = {
+    "id": 1204,
+    "kind": "incident_confirmed",
+    "incident_id": 88,
+    "scheduled_outage_id": None,
+    "title": "Coupure d’électricité à Tevragh Zeina",
+    "body": "6 personnes signalent une coupure depuis 20 h 01.",
+    "sent_at": "2026-12-24T20:10:00Z",
+    "read_at": None,
+}
 
 
 def page(item):
@@ -303,6 +313,19 @@ ROUTES = {
         "response": {**INCIDENT, "status": "in_progress", "assigned_agent_id": 7, "my_confirmation": None},
         "errors": ["validation_error", "forbidden", "not_found", "invalid_transition"],
     },
+    # 36 à 38 - Notifications
+    ("get", "/notifications/"): {
+        "summary": "Mes notifications",
+        "who": "Connecté",
+        "response": page(NOTIFICATION),
+        "errors": ["validation_error", "not_found"],
+    },
+    ("post", "/notifications/{id}/read/"): {
+        "summary": "Marquer une notification comme lue",
+        "who": "Connecté",
+        "errors": ["not_found"],
+    },
+    ("post", "/notifications/read-all/"): {"summary": "Tout marquer comme lu", "who": "Connecté"},
 }
 
 
