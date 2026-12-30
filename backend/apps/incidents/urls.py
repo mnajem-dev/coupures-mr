@@ -8,6 +8,11 @@ from .incident_views import (
     IncidentEventListView,
     IncidentListView,
 )
+from .scheduled_views import (
+    ScheduledOutageCancelView,
+    ScheduledOutageDetailView,
+    ScheduledOutageListCreateView,
+)
 from .status_views import IncidentStatusView
 from .views import MyReportsView, ReportCreateView, ReportDetailView
 
@@ -63,14 +68,28 @@ urlpatterns = [
         IncidentStatusView.as_view(),
         name="incident-status",
     ),
+    # ISSUE 27 - COUPURES PROGRAMMÉES
+    # 28 et 30 - Liste et création
+    path(
+        "scheduled-outages/",
+        ScheduledOutageListCreateView.as_view(),
+        name="scheduled-outage-list-create",
+    ),
+    # 29 et 31 - Détail et modification
+    path(
+        "scheduled-outages/<int:id>/",
+        ScheduledOutageDetailView.as_view(),
+        name="scheduled-outage-detail",
+    ),
+    # 32 - Annulation d'une coupure programmée
+    path(
+        "scheduled-outages/<int:id>/cancel/",
+        ScheduledOutageCancelView.as_view(),
+        name="scheduled-outage-cancel",
+    ),
 ]
 
 # À faire :
-#   28 GET    /scheduled-outages
-#   29 GET    /scheduled-outages/{id}
-#   30 POST   /scheduled-outages
-#   31 PATCH  /scheduled-outages/{id}
-#   32 POST   /scheduled-outages/{id}/cancel
 #   33 GET    /moderation/reports
 #   34 POST   /moderation/reports/{id}/reject
 #   35 POST   /moderation/users/{id}/block
