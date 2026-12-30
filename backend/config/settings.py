@@ -124,7 +124,7 @@ SIMPLE_JWT = {
 SPECTACULAR_SETTINGS = {
     "TITLE": "Coupures.mr API",
     "DESCRIPTION": API_DESCRIPTION,
-    "VERSION": "1.0.0",
+    "VERSION": "1.1.0",
     "SCHEMA_PATH_PREFIX": "/api/v1",
     "SERVE_INCLUDE_SCHEMA": False,
     # Sépare entrée et sortie : la photo est un fichier à l'envoi, une URL à la lecture.
