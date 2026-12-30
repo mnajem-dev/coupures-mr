@@ -1,17 +1,18 @@
 # Contrat d'API et modèle de données — Coupures.mr
 
-**Version 1.1 du 30 décembre 2026** (v1.0 figée le 22 décembre 2026, voir « Historique des versions »). Ce fichier reprend en entier le document « Coupures.mr — Modèle de données et contrat d'API » et sert de référence au groupe. Un changement passe par une issue avec le modèle « Changement du contrat d'API » (étiquette `contrat-api`) : Mouhamed décide, puis ce fichier et `docs/mocks/` sont mis à jour dans la même PR.
+**Version 1.1.1 du 30 décembre 2026** (v1.0 figée le 22 décembre 2026, voir « Historique des versions »). Ce fichier reprend en entier le document « Coupures.mr — Modèle de données et contrat d'API » et sert de référence au groupe. Un changement passe par une issue avec le modèle « Changement du contrat d'API » (étiquette `contrat-api`) : Mouhamed décide, puis ce fichier et `docs/mocks/` sont mis à jour dans la même PR.
 
 ## Historique des versions
 
 | Version | Date | Changement |
 | --- | --- | --- |
+| 1.1.1 | 30 décembre 2026 | Suite de l’issue #72. Route 35 : renvoie la forme de `author` avec `blocked_reason` en plus, au lieu d’un `User` complet, donc sans numéro de téléphone. Route 13 : débloquer un compte remet `blocked_reason` à `null`. Route 34 : la baisse de fiabilité est un réglage du serveur |
 | 1.1 | 30 décembre 2026 | Issue #72. Routes 33 et 34 : `author` ajouté au `Report`, sans numéro de téléphone. Routes 12, 13 et 35 : `blocked_reason` ajouté au `User`. Les autres routes ne changent pas |
 | 1.0 | 22 décembre 2026 | Contrat figé |
 
 ## Résumé
 
-Ce document fixe les 11 tables de la base et les 45 routes de l’API de Coupures.mr. Il est figé depuis le 22 décembre (version actuelle : v1.1) : désormais, le mobile (Eminou, Hassen) et le web (Abdellahi) codent avec de fausses données qui ont exactement cette forme, sans attendre le backend.
+Ce document fixe les 11 tables de la base et les 45 routes de l’API de Coupures.mr. Il est figé depuis le 22 décembre (version actuelle : v1.1.1) : désormais, le mobile (Eminou, Hassen) et le web (Abdellahi) codent avec de fausses données qui ont exactement cette forme, sans attendre le backend.
 
 Règles de travail :
 
@@ -39,7 +40,7 @@ User et Incident sont les deux centres : presque toutes les autres tables pointe
 | language | enum | `ar` · `fr`, défaut `fr` |
 | reliability | decimal(3,2) | score de fiabilité de 0 à 1, défaut 1.00 |
 | is_blocked | bool | défaut false, bloqué par un modérateur |
-| blocked_reason | varchar(280), nullable | motif donné par le modérateur (route 35) |
+| blocked_reason | varchar(280), nullable | motif donné par le modérateur (route 35), remis à `null` au déblocage (route 13) |
 | created_at | timestamptz | auto |
 
 ### 2. `Neighborhood` — quartier (Oussama)
@@ -173,6 +174,7 @@ Règles automatiques, fixées au gel. Le rayon, la durée et les seuils sont des
 - **Passage à confirmé :** 3 personnes différentes au total, auteurs de signalements et « Moi aussi » confondus. L’auteur d’un signalement qui fait aussi « Moi aussi » ne compte qu’une fois.
 - **Fermeture automatique :** 3 « C’est revenu » de personnes différentes, tous plus récents que le dernier « Moi aussi », font passer un incident `confirmed` ou `in_progress` à `resolved`.
 - **Rejet :** un modérateur peut passer un incident `reported`, `confirmed` ou `in_progress` à `rejected` par la route 27.
+- **Baisse de fiabilité :** rejeter un signalement (route 34) baisse `reliability` de son auteur. Le montant est un réglage du serveur, choisi par le responsable backend de #28. Les valeurs de `docs/mocks/moderation.json` ne sont qu’un exemple : le web affiche la valeur reçue, sans la calculer.
 - **Confirmation impossible :** « Moi aussi » ou « C’est revenu » sur un incident `resolved` ou `rejected` répond 409.
 - **Opérateur d’un incident :** `power` relève de `somelec`, `water` de `snde`. Un agent n’agit que sur les incidents de son opérateur.
 - **Coupure programmée :** un incident est lié à une coupure programmée non annulée du même type, qui couvre son quartier et dont la plage contient `started_at`.
@@ -200,7 +202,7 @@ Règles de forme, fixées au gel :
 - **Listes paginées :** routes 12, 21, 23, 28, 33 et 36, au format de la ligne Pagination. Les routes 8, 14, 25, 40 et 41 renvoient un tableau simple.
 - **Noms de quartier :** les réponses publiques donnent `name` dans la langue d’Accept-Language ; les routes admin 17 et 18 reçoivent et renvoient `name_fr` et `name_ar`.
 - **Compte bloqué :** la connexion (route 2) et toute route connectée répondent 403 avec le code `account_blocked`.
-- **Hors périmètre (v1.0 et v1.1) :** code SMS, changement et oubli du mot de passe, déliaison de Telegram. Personne ne les code avant une issue `contrat-api` acceptée.
+- **Hors périmètre (v1.0 à v1.1.1) :** code SMS, changement et oubli du mot de passe, déliaison de Telegram. Personne ne les code avant une issue `contrat-api` acceptée.
 
 Toutes les erreurs ont la même forme, pour que le mobile et le web les affichent avec un seul composant :
 
@@ -257,7 +259,7 @@ L’API compte 45 routes REST et un canal temps réel, réparties entre 4 membre
 | 10 | `PATCH /subscriptions/{id}` | Connecté | `types`, `notify_end` | `Subscription` |
 | 11 | `DELETE /subscriptions/{id}` | Connecté | — | 204 |
 | 12 | `GET /admin/users` | Admin | `?role=&search=` | liste paginée de `User` avec `blocked_reason` |
-| 13 | `PATCH /admin/users/{id}` | Admin | `role`, `operator`, `is_blocked` | `User` avec `blocked_reason` |
+| 13 | `PATCH /admin/users/{id}` | Admin | `role`, `operator`, `is_blocked` | `User` avec `blocked_reason` ; `is_blocked: false` remet `blocked_reason` à `null` |
 
 ### Quartiers et carte — Oussama
 
@@ -293,8 +295,8 @@ L’API compte 45 routes REST et un canal temps réel, réparties entre 4 membre
 | 31 | `PATCH /scheduled-outages/{id}` | Agent (auteur), Admin | mêmes champs | coupure programmée |
 | 32 | `POST /scheduled-outages/{id}/cancel` | Agent (auteur), Admin | — | `is_cancelled: true`, abonnés prévenus |
 | 33 | `GET /moderation/reports` | Modérateur, Admin | `?status=pending&suspect=true` | liste paginée de `Report` avec `author` ; suspect = fiabilité de l’auteur sous 0,50 |
-| 34 | `POST /moderation/reports/{id}/reject` | Modérateur, Admin | `reason` | `Report` avec `author` ; fiabilité de l’auteur baissée |
-| 35 | `POST /moderation/users/{id}/block` | Modérateur, Admin | `reason` | `User` avec `is_blocked: true` et `blocked_reason` |
+| 34 | `POST /moderation/reports/{id}/reject` | Modérateur, Admin | `reason` | `Report` avec `author` ; fiabilité de l’auteur baissée (montant réglable côté serveur) |
+| 35 | `POST /moderation/users/{id}/block` | Modérateur, Admin | `reason` | `id`, `full_name`, `reliability`, `is_blocked: true`, `blocked_reason` ; sans numéro de téléphone |
 
 ### Notifications, statistiques et estimation — Oussama
 
@@ -337,7 +339,7 @@ Ces exemples sont la forme exacte des réponses : les fausses données du mobile
 }
 ```
 
-Les routes 12 et 13 (admins) et 35 (modérateurs et admins) ajoutent `blocked_reason` : le motif donné à la route 35, ou `null`. Les routes 1, 2, 4 et 5 ne le renvoient jamais.
+Les routes 12 et 13 (admins) ajoutent `blocked_reason` : le motif donné à la route 35, ou `null`. Quand un admin débloque un compte par la route 13 (`is_blocked: false`), `blocked_reason` est remis à `null`. Les routes 1, 2, 4 et 5 ne le renvoient jamais. La route 35 ne renvoie pas un `User`, voir « Bloquer un compte ».
 
 ```json
 {
@@ -430,7 +432,21 @@ Les routes de modération 33 et 34 renvoient le même objet avec `author` en plu
 "author": { "id": 12, "full_name": "Aicha Mint Ahmed", "reliability": 1.0, "is_blocked": false }
 ```
 
-`author.id` est l’id à envoyer à la route 35. `author` ne contient pas le numéro de téléphone. Dans la réponse de la route 34, `author.reliability` est la valeur déjà baissée. Les routes 21 et 22 ne renvoient pas `author`, même à un modérateur.
+`author.id` est l’id à envoyer à la route 35. `author` ne contient pas le numéro de téléphone. Dans la réponse de la route 34, `author.reliability` est la valeur déjà baissée ; le montant de la baisse est un réglage du serveur. Les routes 21 et 22 ne renvoient pas `author`, même à un modérateur.
+
+### Bloquer un compte : `POST /moderation/users/{id}/block`
+
+La réponse a la forme de `author` (routes 33 et 34) avec `blocked_reason` en plus. Elle ne contient pas le numéro de téléphone, ni les autres champs de `User`.
+
+```json
+{
+  "id": 12,
+  "full_name": "Aicha Mint Ahmed",
+  "reliability": 1.0,
+  "is_blocked": true,
+  "blocked_reason": "Faux signalements répétés"
+}
+```
 
 ### Liste paginée : exemple de GET /incidents
 
