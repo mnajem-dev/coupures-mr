@@ -8,6 +8,11 @@ from .incident_views import (
     IncidentEventListView,
     IncidentListView,
 )
+from .moderation_views import (
+    ModerationReportListView,
+    ModerationReportRejectView,
+    ModerationUserBlockView,
+)
 from .scheduled_views import (
     ScheduledOutageCancelView,
     ScheduledOutageDetailView,
@@ -87,9 +92,23 @@ urlpatterns = [
         ScheduledOutageCancelView.as_view(),
         name="scheduled-outage-cancel",
     ),
+    # ISSUE 28 - MODÉRATION ET ANTI-ABUS
+    # 33 - Liste des signalements à modérer
+    path(
+        "moderation/reports/",
+        ModerationReportListView.as_view(),
+        name="moderation-report-list",
+    ),
+    # 34 - Rejeter un signalement
+    path(
+        "moderation/reports/<int:id>/reject/",
+        ModerationReportRejectView.as_view(),
+        name="moderation-report-reject",
+    ),
+    # 35 - Bloquer un utilisateur
+    path(
+        "moderation/users/<int:id>/block/",
+        ModerationUserBlockView.as_view(),
+        name="moderation-user-block",
+    ),
 ]
-
-# À faire :
-#   33 GET    /moderation/reports
-#   34 POST   /moderation/reports/{id}/reject
-#   35 POST   /moderation/users/{id}/block
