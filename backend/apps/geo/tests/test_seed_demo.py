@@ -11,16 +11,18 @@ from django.core.management.base import CommandError
 from django.utils import timezone
 from rest_framework.test import APIClient
 
-from apps.accounts.models import User
+from apps.accounts.models import Device, Subscription, User
 from apps.geo.management.commands.seed_demo import DEMO_PHONES, OPERATOR_OF
 from apps.geo.models import Neighborhood
 from apps.incidents.incident_views import ACTIVE_STATUSES, calculate_severity, count_participants
-from apps.incidents.models import Confirmation, Incident, Report
+from apps.incidents.models import Confirmation, Incident, Report, ScheduledOutage
+from apps.notifications.models import Notification
 
 pytestmark = pytest.mark.django_db
 
 PASSWORD = "mot-de-passe-de-test"
 S = Incident.Status
+MODELS = (User, Report, Incident, Confirmation, ScheduledOutage, Subscription, Notification)
 
 
 def seed():
@@ -28,7 +30,7 @@ def seed():
 
 
 def totals():
-    return [model.objects.count() for model in (User, Report, Incident, Confirmation)]
+    return [model.objects.count() for model in MODELS]
 
 
 def test_every_neighborhood_status_and_type_is_represented():
@@ -61,7 +63,7 @@ def test_counters_and_history_are_consistent():
     now = timezone.now()
     for incident in Incident.objects.prefetch_related("reports", "events__actor", "confirmations"):
         people = count_participants(incident)
-        assert incident.reports_count == incident.reports.count()
+        assert incident.reports_count == incident.reports.exclude(status="rejected").count()
         assert incident.severity == calculate_severity(people)
         assert (incident.resolved_at is not None) == (incident.status == S.RESOLVED)
 
@@ -82,6 +84,60 @@ def test_counters_and_history_are_consistent():
         votes = Counter(vote.kind for vote in incident.confirmations.all())
         assert votes["restored"] in (0, 3)
         assert all(incident.started_at <= vote.created_at <= now for vote in incident.confirmations.all())
+
+
+def client_for(phone):
+    client = APIClient()
+    client.force_authenticate(User.objects.get(phone=phone))
+    return client
+
+
+def test_scheduled_outages_cover_every_situation():
+    seed()
+    now = timezone.now()
+    outages = ScheduledOutage.objects.filter(is_cancelled=False)
+    assert outages.filter(end_at__lt=now).exists()
+    assert outages.filter(start_at__gt=now).exists()
+    assert ScheduledOutage.objects.filter(is_cancelled=True, start_at__gt=now).count() == 1
+    assert outages.get(start_at__lte=now, end_at__gte=now).incidents.filter(status=S.CONFIRMED).exists()
+    for outage in ScheduledOutage.objects.select_related("created_by"):
+        assert outage.operator == OPERATOR_OF[outage.type] == outage.created_by.operator
+        assert outage.neighborhoods.exists()
+        for incident in outage.incidents.all():
+            assert incident.type == outage.type
+            assert outage.start_at <= incident.started_at <= outage.end_at
+            assert outage.neighborhoods.contains(incident.neighborhood)
+
+
+def test_moderator_finds_a_suspect_report_to_reject():
+    seed()
+    moderator = client_for("+22220000002")
+    url = "/api/v1/moderation/reports/"
+    suspects = moderator.get(url, {"suspect": "true", "status": "attached"}).json()["results"]
+    assert [report["author"]["reliability"] for report in suspects] == [0.4]
+    assert moderator.post(f"{url}{suspects[0]['id']}/reject/", {"reason": "Faux"}, format="json").status_code == 200
+
+    for user in User.objects.filter(reliability__lt=1):
+        rejected = user.reports.filter(status="rejected")
+        assert round(10 * (1 - user.reliability)) == rejected.count()
+        assert not rejected.filter(rejection_reason=None).exists()
+    assert User.objects.get(is_blocked=True).blocked_reason
+
+
+def test_first_citizen_has_subscriptions_and_notifications():
+    seed()
+    now = timezone.now()
+    citizen = User.objects.get(phone="+22220000101")
+    assert citizen.subscriptions.count() == 3
+    assert citizen.reports.exists()
+    kinds = set(Notification.objects.values_list("kind", flat=True))
+    assert kinds == set(Notification.Kind.values)
+    for unread in ("true", "false"):
+        assert client_for(citizen.phone).get("/api/v1/notifications/", {"unread": unread}).json()["count"] > 0
+    for notification in Notification.objects.all():
+        assert notification.sent_at <= now
+        assert notification.read_at is None or notification.sent_at < notification.read_at <= now
+    assert not Device.objects.exists()  # de faux téléphones feraient échouer les envois à Expo
 
 
 def test_demo_accounts_can_log_in():

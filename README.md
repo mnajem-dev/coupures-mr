@@ -76,7 +76,9 @@ Le premier `docker compose up --build` télécharge les images et installe GDAL 
 | `+22220000002` | Modératrice | dashboard |
 | `+22220000003` | Agent SOMELEC (électricité) | dashboard |
 | `+22220000004` | Agent SNDE (eau) | dashboard |
-| `+22220000101` à `+22220000140` | Citoyens | app mobile |
+| `+22220000101` à `+22220000138` | Citoyens | app mobile ; le premier est abonné à 3 quartiers et a des notifications |
+| `+22220000139` | Citoyen suspect | un signalement douteux à rejeter depuis la modération |
+| `+22220000140` | Citoyen bloqué | sa connexion est refusée (`account_blocked`) |
 
 Choisissez **votre propre mot de passe**. Sans `--password`, la commande utilise `demo12345` en local : il est écrit dans ce dépôt, donc public, et l'API est ouverte à tout le Wi-Fi. Avec `DJANGO_DEBUG=0`, `--password` est obligatoire.
 
