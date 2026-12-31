@@ -1,15 +1,19 @@
-"""Routes de statistiques — responsable : Oussama.
+"""Routes de statistiques — responsable : Oussama."""
 
-Routes du contrat d'API à écrire ici (numéros du document de contrat) :
-"""
+from django.urls import path
 
-from django.urls import path  # noqa: F401
+from .views import ExportView, HoursView, NeighborhoodRankingView, OverviewView
+
+urlpatterns = [
+    # 39 - Chiffres par type
+    path("stats/overview/", OverviewView.as_view(), name="stats-overview"),
+    # 40 - Classement des quartiers
+    path("stats/neighborhoods/", NeighborhoodRankingView.as_view(), name="stats-neighborhoods"),
+    # 41 - Coupures par heure de la journée
+    path("stats/hours/", HoursView.as_view(), name="stats-hours"),
+    # 42 - Export CSV
+    path("stats/export.csv/", ExportView.as_view(), name="stats-export"),
+]
 
 # À faire :
-#   39 GET    /stats/overview
-#   40 GET    /stats/neighborhoods
-#   41 GET    /stats/hours
-#   42 GET    /stats/export.csv
 #   43 GET    /incidents/{id}/estimate
-
-urlpatterns = []
