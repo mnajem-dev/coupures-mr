@@ -285,6 +285,26 @@ ROUTES = {
         "who": "Connecté",
         "errors": ["not_found"],
     },
+    # 12 et 13 - Administration des utilisateurs
+    ("get", "/admin/users/"): {
+        "summary": "Liste des utilisateurs",
+        "who": "Admin",
+        "description": "Du plus récent au plus ancien. `search` cherche dans le nom et le numéro de téléphone.",
+        "response": page({**USER, "blocked_reason": None}),
+        "errors": ["validation_error", "forbidden", "not_found"],
+    },
+    ("patch", "/admin/users/{id}/"): {
+        "summary": "Changer le rôle, l'opérateur ou le blocage",
+        "who": "Admin",
+        "description": (
+            "Un agent doit avoir un opérateur ; il est vidé pour les autres rôles. Débloquer un compte remet "
+            "`blocked_reason` à null.\n\n"
+            "Un admin ne peut ni changer son propre rôle, ni bloquer un compte admin (403 `forbidden`)."
+        ),
+        "request": {"role": "agent", "operator": "somelec"},
+        "response": {**USER, "role": "agent", "operator": "somelec", "blocked_reason": None},
+        "errors": ["validation_error", "forbidden", "not_found"],
+    },
     # 14 à 16 - Quartiers
     ("get", "/neighborhoods/"): {
         "summary": "Liste des quartiers",

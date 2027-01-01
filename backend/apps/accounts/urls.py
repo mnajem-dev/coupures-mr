@@ -2,6 +2,7 @@
 
 from django.urls import path
 
+from .admin_views import AdminUserDetailView, AdminUserListView
 from .subscription_views import DeviceCreateView, DeviceDeleteView, SubscriptionDetailView, SubscriptionListView
 from .views import LoginView, MeView, RefreshView, RegisterView
 
@@ -22,8 +23,8 @@ urlpatterns = [
     path("subscriptions/", SubscriptionListView.as_view(), name="subscription-list"),
     # 10 et 11 - Modifier un abonnement, se désabonner
     path("subscriptions/<int:id>/", SubscriptionDetailView.as_view(), name="subscription-detail"),
+    # 12 - Liste des utilisateurs
+    path("admin/users/", AdminUserListView.as_view(), name="admin-user-list"),
+    # 13 - Changer le rôle, l'opérateur ou le blocage
+    path("admin/users/<int:id>/", AdminUserDetailView.as_view(), name="admin-user-detail"),
 ]
-
-# À faire :
-#   12 GET    /admin/users
-#   13 PATCH  /admin/users/{id}
