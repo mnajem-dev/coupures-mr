@@ -97,6 +97,13 @@ USER = {
     "is_blocked": False,
     "created_at": "2026-12-24T09:12:00Z",
 }
+DEVICE = {"id": 31, "expo_token": "ExponentPushToken[xxxxxxxxxxxxxxxxxxxxxx]", "platform": "android"}
+SUBSCRIPTION = {
+    "id": 9,
+    "neighborhood": {"id": 4, "name": "Tevragh Zeina"},
+    "types": "both",
+    "notify_end": True,
+}
 SESSION = {"user": USER, "access": "eyJ...jeton-d-acces", "refresh": "eyJ...jeton-de-rafraichissement"}
 NEIGHBORHOOD = {
     "id": 4,
@@ -238,6 +245,45 @@ ROUTES = {
         "request": {"full_name": "Aicha Mint Ahmed", "language": "ar"},
         "response": USER,
         "errors": ["validation_error"],
+    },
+    # 6 à 11 - Téléphones et abonnements
+    ("post", "/devices/"): {
+        "summary": "Enregistrer un téléphone",
+        "who": "Connecté",
+        "description": (
+            "Un jeton déjà connu répond 200 ; s'il était lié à un autre compte, il passe au compte connecté. "
+            "Gardez `id` pour supprimer le téléphone à la déconnexion."
+        ),
+        "request": {"expo_token": DEVICE["expo_token"], "platform": "android"},
+        "response": DEVICE,
+        "errors": ["validation_error"],
+    },
+    ("delete", "/devices/{id}/"): {
+        "summary": "Oublier un téléphone, à la déconnexion",
+        "who": "Connecté",
+        "errors": ["not_found"],
+    },
+    ("get", "/subscriptions/"): {"summary": "Mes abonnements", "who": "Connecté", "response": [SUBSCRIPTION]},
+    ("post", "/subscriptions/"): {
+        "summary": "S'abonner à un quartier",
+        "who": "Connecté",
+        "description": "Un seul abonnement par quartier (409 `duplicate`).",
+        "request": {"neighborhood_id": 4, "types": "both", "notify_end": True},
+        "response": SUBSCRIPTION,
+        "errors": ["validation_error", "duplicate"],
+    },
+    ("patch", "/subscriptions/{id}/"): {
+        "summary": "Modifier un abonnement",
+        "who": "Connecté",
+        "description": "`notify_end` : prévenir aussi au retour de l'eau ou du courant.",
+        "request": {"types": "both", "notify_end": True},
+        "response": SUBSCRIPTION,
+        "errors": ["validation_error", "not_found"],
+    },
+    ("delete", "/subscriptions/{id}/"): {
+        "summary": "Se désabonner",
+        "who": "Connecté",
+        "errors": ["not_found"],
     },
     # 14 à 16 - Quartiers
     ("get", "/neighborhoods/"): {
