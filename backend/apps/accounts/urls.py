@@ -2,6 +2,7 @@
 
 from django.urls import path
 
+from .subscription_views import DeviceCreateView, DeviceDeleteView, SubscriptionDetailView, SubscriptionListView
 from .views import LoginView, MeView, RefreshView, RegisterView
 
 urlpatterns = [
@@ -13,14 +14,16 @@ urlpatterns = [
     path("auth/refresh/", RefreshView.as_view(), name="auth-refresh"),
     # 4 et 5 - Lire et modifier mon profil
     path("auth/me/", MeView.as_view(), name="auth-me"),
+    # 6 - Enregistrer un téléphone
+    path("devices/", DeviceCreateView.as_view(), name="device-create"),
+    # 7 - Oublier un téléphone
+    path("devices/<int:id>/", DeviceDeleteView.as_view(), name="device-delete"),
+    # 8 et 9 - Mes abonnements, s'abonner
+    path("subscriptions/", SubscriptionListView.as_view(), name="subscription-list"),
+    # 10 et 11 - Modifier un abonnement, se désabonner
+    path("subscriptions/<int:id>/", SubscriptionDetailView.as_view(), name="subscription-detail"),
 ]
 
 # À faire :
-#   6  POST   /devices
-#   7  DELETE /devices/{id}
-#   8  GET    /subscriptions
-#   9  POST   /subscriptions
-#   10 PATCH  /subscriptions/{id}
-#   11 DELETE /subscriptions/{id}
 #   12 GET    /admin/users
 #   13 PATCH  /admin/users/{id}
