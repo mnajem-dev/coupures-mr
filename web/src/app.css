@@ -296,6 +296,24 @@ th {
   gap: var(--space-4);
 }
 
+/* Coupures programmées */
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.checks {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-4);
+}
+
 /* Carte */
 .map-layout {
   display: flex;

@@ -1,4 +1,4 @@
-// Client du contrat d'API v1.1.1 (routes 2, 3, 4, 14, 19, 23, 24, 27, 33, 34, 35).
+// Client du contrat d'API v1.1.1 (routes 2, 3, 4, 14, 19, 23, 24, 27 à 35).
 // Sans VITE_API_URL, on lit les fausses données de docs/mocks/ (web/README.md).
 
 export type Status = 'reported' | 'confirmed' | 'in_progress' | 'resolved' | 'rejected'
@@ -55,6 +55,29 @@ export interface Report {
   author: Author
 }
 
+export interface ScheduledOutage {
+  id: number
+  operator: string
+  type: OutageType
+  title: string
+  description: string
+  neighborhoods: { id: number; name: string }[]
+  start_at: string
+  end_at: string
+  created_by_id: number
+  is_cancelled: boolean
+}
+
+export interface ScheduledOutageInput {
+  operator?: string
+  type: OutageType
+  title: string
+  description: string
+  neighborhood_ids: number[]
+  start_at: string
+  end_at: string
+}
+
 export interface Neighborhood {
   id: number
   name: string
@@ -77,6 +100,14 @@ export interface IncidentFilters {
 export interface ReportFilters {
   status?: string
   suspect?: string
+  page?: number
+}
+
+export interface ScheduledOutageFilters {
+  from?: string
+  to?: string
+  type?: string
+  neighborhood?: string
   page?: number
 }
 
@@ -115,7 +146,9 @@ async function call<T>(path: string, init: RequestInit = {}, retry = true): Prom
   if (response.ok) return response.json() as Promise<T>
 
   const body = await response.json().catch(() => null)
-  const error = new ApiError(body?.error?.code ?? 'unknown', body?.error?.message ?? '')
+  // En 400, message dit seulement « Données invalides. » : le détail est dans fields.
+  const details = Object.values(body?.error?.fields ?? {}).flat().filter((d) => typeof d === 'string').join(' ')
+  const error = new ApiError(body?.error?.code ?? 'unknown', details || (body?.error?.message ?? ''))
   // Route 3 : jeton expiré → on rafraîchit puis on réessaie une seule fois.
   if (error.code === 'token_expired' && retry && (await refresh())) return call<T>(path, init, false)
   if (error.code === 'token_expired' || error.code === 'not_authenticated') clearSession()
@@ -144,12 +177,21 @@ const mocks = {
   incidents: () => import('../../docs/mocks/incidents.json'),
   neighborhoods: () => import('../../docs/mocks/neighborhoods.json'),
   map: () => import('../../docs/mocks/incidents_map.geojson?raw'),
+  outages: () => import('../../docs/mocks/scheduled_outages.json'),
   moderation: () => import('../../docs/mocks/moderation.json'),
 }
 
 // Le mock de connexion est un citoyen : on le passe admin pour voir tous les écrans sans backend.
 const mockUser = async () => ({ ...((await mocks.login()).default as { user: User }).user, role: 'admin' }) as User
 const mockReports = async () => (await mocks.moderation()).default.reports.response.results as Report[]
+
+// Modifié sur place : sans backend, une coupure créée ou annulée reste visible jusqu'au rechargement.
+const mockOutages = async () => (await mocks.outages()).default.results as ScheduledOutage[]
+const mockOutage = async ({ neighborhood_ids, ...input }: ScheduledOutageInput) => ({
+  ...input,
+  operator: input.operator ?? '',
+  neighborhoods: (await listNeighborhoods()).filter((n) => neighborhood_ids.includes(n.id)),
+})
 
 const queryOf = (filters: object) => {
   const query = new URLSearchParams()
@@ -231,6 +273,50 @@ export async function rejectReport(id: number, reason: string): Promise<Report> 
 export async function blockUser(id: number, reason: string): Promise<Author> {
   if (!BASE) return { ...(await mockReports()).find((r) => r.author.id === id)!.author, is_blocked: true }
   return call<Author>(`/moderation/users/${id}/block/`, { method: 'POST', body: JSON.stringify({ reason }) })
+}
+
+export async function listScheduledOutages(filters: ScheduledOutageFilters): Promise<Page<ScheduledOutage>> {
+  if (!BASE) {
+    const results = (await mockOutages()).filter(
+      (o) =>
+        (!filters.type || o.type === filters.type) &&
+        (!filters.neighborhood || o.neighborhoods.some((n) => String(n.id) === filters.neighborhood)) &&
+        (!filters.from || o.end_at.slice(0, 10) >= filters.from) &&
+        (!filters.to || o.start_at.slice(0, 10) <= filters.to),
+    )
+    return { count: results.length, next: null, previous: null, results }
+  }
+  return call<Page<ScheduledOutage>>(`/scheduled-outages/?${queryOf(filters)}`)
+}
+
+export async function getScheduledOutage(id: number): Promise<ScheduledOutage> {
+  if (!BASE) {
+    const found = (await mockOutages()).find((o) => o.id === id)
+    if (!found) throw new ApiError('not_found', '')
+    return found
+  }
+  return call<ScheduledOutage>(`/scheduled-outages/${id}/`)
+}
+
+export async function createScheduledOutage(input: ScheduledOutageInput): Promise<ScheduledOutage> {
+  if (!BASE) {
+    const all = await mockOutages()
+    const id = Math.max(...all.map((o) => o.id)) + 1
+    const outage = { ...(await mockOutage(input)), id, created_by_id: (await mockUser()).id, is_cancelled: false }
+    all.push(outage)
+    return outage
+  }
+  return call<ScheduledOutage>('/scheduled-outages/', { method: 'POST', body: JSON.stringify(input) })
+}
+
+export async function updateScheduledOutage(id: number, input: ScheduledOutageInput): Promise<ScheduledOutage> {
+  if (!BASE) return Object.assign(await getScheduledOutage(id), await mockOutage(input))
+  return call<ScheduledOutage>(`/scheduled-outages/${id}/`, { method: 'PATCH', body: JSON.stringify(input) })
+}
+
+export async function cancelScheduledOutage(id: number): Promise<ScheduledOutage> {
+  if (!BASE) return Object.assign(await getScheduledOutage(id), { is_cancelled: true })
+  return call<ScheduledOutage>(`/scheduled-outages/${id}/cancel/`, { method: 'POST' })
 }
 
 export async function listNeighborhoods(): Promise<Neighborhood[]> {

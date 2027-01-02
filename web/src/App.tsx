@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { BrowserRouter, Navigate, NavLink, Route, Routes } from 'react-router-dom'
+import { canPublishOutages } from './actions'
 import { clearSession, hasSession, me, type User } from './api'
 import { t } from './i18n'
 import IncidentDetail from './pages/IncidentDetail'
@@ -7,6 +8,8 @@ import Incidents from './pages/Incidents'
 import IncidentMap from './pages/IncidentMap'
 import Login from './pages/Login'
 import Moderation from './pages/Moderation'
+import ScheduledOutageDrawer from './pages/ScheduledOutageDrawer'
+import ScheduledOutages from './pages/ScheduledOutages'
 
 export default function App() {
   const [user, setUser] = useState<User | null>(null)
@@ -34,6 +37,7 @@ export default function App() {
             <nav className="nav text-body-strong">
               <NavLink to="/incidents">{t.incidents}</NavLink>
               <NavLink to="/map">{t.map}</NavLink>
+              <NavLink to="/scheduled-outages">{t.outages}</NavLink>
               {moderates && <NavLink to="/moderation">{t.moderation}</NavLink>}
             </nav>
             <span className="text-small topbar-user">{user.full_name}</span>
@@ -44,6 +48,13 @@ export default function App() {
                 <Route path=":id" element={<IncidentDetail user={user} />} />
               </Route>
               <Route path="/map" element={<IncidentMap />} />
+              <Route path="/scheduled-outages" element={<ScheduledOutages user={user} />}>
+                <Route
+                  path="new"
+                  element={canPublishOutages(user) ? <ScheduledOutageDrawer user={user} /> : <Navigate to="/scheduled-outages" replace />}
+                />
+                <Route path=":id" element={<ScheduledOutageDrawer user={user} />} />
+              </Route>
               {moderates && <Route path="/moderation" element={<Moderation />} />}
               <Route path="*" element={<Navigate to="/incidents" replace />} />
             </Routes>

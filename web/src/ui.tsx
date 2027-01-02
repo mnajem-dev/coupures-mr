@@ -1,4 +1,5 @@
-import type { ApiError, OutageType, ReportStatus, Status } from './api'
+import { outageState } from './actions'
+import type { ApiError, OutageType, ReportStatus, ScheduledOutage, Status } from './api'
 import { t } from './i18n'
 import { ICON_PATHS } from './icons'
 
@@ -16,6 +17,13 @@ export function TypeLabel({ type }: { type: OutageType }) {
 
 export function StatusBadge({ status }: { status: Status | ReportStatus }) {
   return <span className={`badge text-label status-${status}`}>{t[`status_${status}`]}</span>
+}
+
+const OUTAGE_COLORS = { cancelled: 'rejected', finished: 'reported', ongoing: 'in_progress', upcoming: 'resolved' }
+
+export function OutageBadge({ outage }: { outage: ScheduledOutage }) {
+  const state = outageState(outage)
+  return <span className={`badge text-label status-${OUTAGE_COLORS[state]}`}>{t[`outage_${state}`]}</span>
 }
 
 interface PagerProps {
