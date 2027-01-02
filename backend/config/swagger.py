@@ -356,6 +356,17 @@ ROUTES = {
         "response": [{"hour": 0, "incidents": 3}, {"hour": 1, "incidents": 1}],
         "errors": ["validation_error"],
     },
+    # 43 - Estimation
+    ("get", "/incidents/{id}/estimate/"): {
+        "summary": "Fin estimée d'une coupure",
+        "who": "Public",
+        "description": (
+            "D'après la durée des coupures passées du même type, ou l'heure prévue si la coupure est programmée. "
+            "`estimated_end_at` vaut `null` quand aucune coupure passée n'est comparable."
+        ),
+        "response": {"incident_id": 88, "estimated_end_at": "2026-12-24T22:10:00Z", "confidence": "medium"},
+        "errors": ["not_found"],
+    },
     # 20 à 22 - Signalements
     ("post", "/reports/"): {
         "summary": "Créer un signalement",

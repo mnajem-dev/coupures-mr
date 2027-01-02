@@ -2,7 +2,7 @@
 
 from django.urls import path
 
-from .views import ExportView, HoursView, NeighborhoodRankingView, OverviewView
+from .views import EstimateView, ExportView, HoursView, NeighborhoodRankingView, OverviewView
 
 urlpatterns = [
     # 39 - Chiffres par type
@@ -13,7 +13,6 @@ urlpatterns = [
     path("stats/hours/", HoursView.as_view(), name="stats-hours"),
     # 42 - Export CSV
     path("stats/export.csv/", ExportView.as_view(), name="stats-export"),
+    # 43 - Fin estimée d'une coupure
+    path("incidents/<int:id>/estimate/", EstimateView.as_view(), name="incident-estimate"),
 ]
-
-# À faire :
-#   43 GET    /incidents/{id}/estimate
