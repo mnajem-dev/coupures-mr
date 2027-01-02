@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react'
-import { Link, useLocation, useParams } from 'react-router-dom'
-import { getIncident, type Incident } from '../api'
+import { Link, useLocation, useOutletContext, useParams } from 'react-router-dom'
+import { allowedActions, type Action } from '../actions'
+import { getIncident, setIncidentStatus, type Incident, type User } from '../api'
 import { formatTime, t } from '../i18n'
 import { ErrorMessage, StatusBadge, TypeLabel } from '../ui'
 
 // Route 24 : fiche d'un incident, en panneau latéral au-dessus de la liste.
-export default function IncidentDetail() {
+export default function IncidentDetail({ user }: { user: User }) {
+  const onListChange = useOutletContext<(incident: Incident) => void>()
   const { id } = useParams()
   const { search } = useLocation()
   // Résultat rangé avec sa clé : un autre id repasse en « Chargement… ».
@@ -68,9 +70,61 @@ export default function IncidentDetail() {
                 </div>
               ))}
             </dl>
+            <IncidentActions
+              key={`${incident.id}-${incident.status}`}
+              user={user}
+              incident={incident}
+              onDone={(updated) => {
+                setLoaded({ key, incident: updated })
+                onListChange(updated)
+              }}
+            />
           </>
         )}
       </aside>
     </>
+  )
+}
+
+// Route 27 : prendre en charge, résoudre ou rejeter, avec une note facultative pour l'historique.
+function IncidentActions({ user, incident, onDone }: { user: User; incident: Incident; onDone: (incident: Incident) => void }) {
+  const [note, setNote] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<unknown>(null)
+  const actions = allowedActions(user, incident)
+  if (actions.length === 0) return null
+
+  const run = async (action: Action) => {
+    setBusy(true)
+    setError(null)
+    try {
+      onDone(await setIncidentStatus(incident.id, action, note.trim()))
+    } catch (e) {
+      setError(e)
+      setBusy(false)
+    }
+  }
+
+  return (
+    <div className="actions">
+      <label className="field">
+        <span className="text-small">{t.note}</span>
+        <textarea className="text-body" rows={2} maxLength={280} value={note} onChange={(e) => setNote(e.target.value)} />
+      </label>
+      {error !== null && <ErrorMessage error={error} />}
+      <div className="filters">
+        {actions.map((action) => (
+          <button
+            key={action}
+            type="button"
+            className={`btn text-body-strong ${action === 'rejected' ? 'btn-danger' : 'btn-primary'}`}
+            disabled={busy}
+            onClick={() => run(action)}
+          >
+            {t[`action_${action}`]}
+          </button>
+        ))}
+      </div>
+    </div>
   )
 }

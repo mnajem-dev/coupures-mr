@@ -13,6 +13,7 @@ cp .env.example .env    # adresse de l'API ; sans ce fichier, les données affic
 npm run dev      # http://localhost:5173
 npm run build    # vérifie les types puis construit dist/
 npm run lint
+npm test         # règles des actions par rôle
 ```
 
 Dans l'invite de commandes Windows (cmd), remplacez `cp` par `copy`.
