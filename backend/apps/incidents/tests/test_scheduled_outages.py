@@ -701,3 +701,252 @@ def test_citizen_cannot_cancel(citizen, outage):
     outage.refresh_from_db()
 
     assert outage.is_cancelled is False
+
+
+# ISSUE 42 - Tests de régression des coupures programmées
+
+
+# Test 1 - Structure de la pagination
+def test_regression_pagination_structure(outage):
+    response = APIClient().get(URL)
+
+    assert response.status_code == 200
+
+    assert set(response.data) == {
+        "count",
+        "next",
+        "previous",
+        "results",
+    }
+
+    assert response.data["count"] == 1
+    assert len(response.data["results"]) == 1
+
+
+# Test 2 - Navigation entre deux pages
+def test_regression_second_page(outage, agent, neighborhood):
+    second = ScheduledOutage.objects.create(
+        operator="somelec",
+        type="power",
+        title="Deuxième intervention",
+        description="Maintenance du réseau.",
+        start_at=outage.start_at + timedelta(days=2),
+        end_at=outage.end_at + timedelta(days=2),
+        created_by=agent,
+    )
+
+    second.neighborhoods.add(neighborhood)
+
+    client = APIClient()
+
+    first_page = client.get(
+        URL,
+        {"page": 1, "page_size": 1},
+    )
+
+    second_page = client.get(
+        URL,
+        {"page": 2, "page_size": 1},
+    )
+
+    assert first_page.status_code == 200
+    assert second_page.status_code == 200
+
+    assert first_page.data["count"] == 2
+    assert second_page.data["count"] == 2
+
+    assert first_page.data["next"] is not None
+    assert first_page.data["previous"] is None
+
+    assert second_page.data["next"] is None
+    assert second_page.data["previous"] is not None
+
+    assert first_page.data["results"][0]["id"] == outage.pk
+    assert second_page.data["results"][0]["id"] == second.pk
+
+
+# Test 3 - Page inexistante
+def test_regression_invalid_page(outage):
+    response = APIClient().get(
+        URL,
+        {"page": 99999},
+    )
+
+    assert response.status_code == 404
+
+
+# Test 4 - Date de début invalide
+def test_regression_invalid_start_filter(outage):
+    response = APIClient().get(
+        URL,
+        {"from": "date-invalide"},
+    )
+
+    assert response.status_code == 400
+
+
+# Test 5 - Date de fin invalide
+def test_regression_invalid_end_filter(outage):
+    response = APIClient().get(
+        URL,
+        {"to": "2027-02-30"},
+    )
+
+    assert response.status_code == 400
+
+
+# Test 6 - Coupure située avant la période demandée
+def test_regression_outage_before_period(outage):
+    future_date = outage.end_at.date() + timedelta(days=2)
+
+    response = APIClient().get(
+        URL,
+        {"from": future_date.isoformat()},
+    )
+
+    assert response.status_code == 200
+    assert response.data["count"] == 0
+
+
+# Test 7 - Coupure située après la période demandée
+def test_regression_outage_after_period(outage):
+    past_date = outage.start_at.date() - timedelta(days=2)
+
+    response = APIClient().get(
+        URL,
+        {"to": past_date.isoformat()},
+    )
+
+    assert response.status_code == 200
+    assert response.data["count"] == 0
+
+
+# Test 8 - Plusieurs filtres simultanés
+def test_regression_combined_filters(outage, neighborhood):
+    response = APIClient().get(
+        URL,
+        {
+            "type": "power",
+            "neighborhood": neighborhood.pk,
+            "from": outage.start_at.date().isoformat(),
+            "to": outage.end_at.date().isoformat(),
+        },
+    )
+
+    assert response.status_code == 200
+    assert response.data["count"] == 1
+    assert response.data["results"][0]["id"] == outage.pk
+
+
+# Test 9 - Modification d'une coupure annulée
+def test_regression_update_cancelled_outage(agent, outage):
+    outage.is_cancelled = True
+    outage.save(update_fields=["is_cancelled"])
+
+    original_title = outage.title
+
+    response = authenticated_client(agent).patch(
+        detail_url(outage),
+        {"title": "Modification interdite"},
+        format="json",
+    )
+
+    assert response.status_code == 409
+    assert response.data["error"]["code"] == "invalid_transition"
+
+    outage.refresh_from_db()
+
+    assert outage.title == original_title
+    assert outage.is_cancelled is True
+
+
+# Test 10 - Modification interdite même pour un admin
+def test_regression_admin_update_cancelled(admin, outage):
+    outage.is_cancelled = True
+    outage.save(update_fields=["is_cancelled"])
+
+    response = authenticated_client(admin).patch(
+        detail_url(outage),
+        {"title": "Nouvelle intervention"},
+        format="json",
+    )
+
+    assert response.status_code == 409
+
+    outage.refresh_from_db()
+
+    assert outage.is_cancelled is True
+
+
+# Test 11 - Empêcher un agent de changer son opérateur
+def test_regression_agent_change_operator(agent, outage):
+    response = authenticated_client(agent).patch(
+        detail_url(outage),
+        {"operator": "snde"},
+        format="json",
+    )
+
+    assert response.status_code == 400
+
+    outage.refresh_from_db()
+
+    assert outage.operator == "somelec"
+
+
+# Test 12 - Empêcher la suppression de tous les quartiers
+def test_regression_remove_all_neighborhoods(agent, outage):
+    response = authenticated_client(agent).patch(
+        detail_url(outage),
+        {"neighborhood_ids": []},
+        format="json",
+    )
+
+    assert response.status_code == 400
+
+    outage.refresh_from_db()
+
+    assert outage.neighborhoods.count() == 1
+
+
+# Test 13 - Conservation des champs non modifiés
+def test_regression_partial_update(agent, outage):
+    original_start = outage.start_at
+    original_end = outage.end_at
+    original_operator = outage.operator
+
+    response = authenticated_client(agent).patch(
+        detail_url(outage),
+        {"title": "Titre actualisé"},
+        format="json",
+    )
+
+    assert response.status_code == 200
+
+    outage.refresh_from_db()
+
+    assert outage.title == "Titre actualisé"
+    assert outage.start_at == original_start
+    assert outage.end_at == original_end
+    assert outage.operator == original_operator
+    assert outage.created_by_id == agent.pk
+
+
+# Test 14 - Modification sans authentification
+def test_regression_update_without_auth(outage):
+    response = APIClient().patch(
+        detail_url(outage),
+        {"title": "Modification anonyme"},
+        format="json",
+    )
+
+    assert response.status_code == 401
+
+
+# Test 15 - Quartier négatif
+def test_regression_negative_neighborhood(outage):
+    response = APIClient().get(
+        URL,
+        {"neighborhood": -1},
+    )
+
+    assert response.status_code == 400
