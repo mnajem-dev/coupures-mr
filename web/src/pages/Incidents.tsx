@@ -1,15 +1,16 @@
 import { useEffect, useState } from 'react'
-import { Link, Outlet, useSearchParams } from 'react-router-dom'
+import { Link, Outlet } from 'react-router-dom'
 import { listIncidents, listNeighborhoods, type Incident, type Neighborhood, type Page } from '../api'
+import { useFilters } from '../filters'
 import { formatTime, t } from '../i18n'
-import { ErrorMessage, StatusBadge, TypeLabel } from '../ui'
+import { ErrorMessage, Pager, StatusBadge, TypeLabel } from '../ui'
 
 const STATUSES = ['reported', 'confirmed', 'in_progress', 'resolved', 'rejected'] as const
 const TYPES = ['power', 'water'] as const
 
-// Route 23 : les filtres vivent dans l'URL, donc un lien filtré se partage.
+// Route 23 : liste filtrée.
 export default function Incidents() {
-  const [params, setParams] = useSearchParams()
+  const [params, setFilter] = useFilters()
   const [neighborhoods, setNeighborhoods] = useState<Neighborhood[]>([])
   const [neighborhoodsError, setNeighborhoodsError] = useState<unknown>(null)
 
@@ -39,19 +40,11 @@ export default function Incidents() {
     }
   }, [status, type, neighborhood, page, key])
 
-  const setFilter = (key: string, value: string) => {
-    const next = new URLSearchParams(params)
-    if (value) next.set(key, value)
-    else next.delete(key)
-    next.delete('page')
-    setParams(next)
-  }
-
-  const goTo = (target: number) => {
-    const next = new URLSearchParams(params)
-    next.set('page', String(target))
-    setParams(next)
-  }
+  // Après une action dans la fiche (route 27), la ligne de la liste suit sans recharger.
+  const onChange = (incident: Incident) =>
+    setLoaded(
+      (l) => l?.data ? { ...l, data: { ...l.data, results: l.data.results.map((i) => (i.id === incident.id ? incident : i)) } } : l,
+    )
 
   return (
     <>
@@ -129,19 +122,11 @@ export default function Incidents() {
               ))}
             </tbody>
           </table>
-          <div className="pager text-small">
-            <span>{t.total(data.count)}</span>
-            <button type="button" className="btn btn-ghost text-body-strong" disabled={!data.previous} onClick={() => goTo(page - 1)}>
-              {t.previous}
-            </button>
-            <button type="button" className="btn btn-ghost text-body-strong" disabled={!data.next} onClick={() => goTo(page + 1)}>
-              {t.next}
-            </button>
-          </div>
+          <Pager total={t.total(data.count)} page={page} data={data} goTo={(p) => setFilter('page', String(p))} />
         </div>
       )}
 
-      <Outlet />
+      <Outlet context={onChange} />
     </>
   )
 }
