@@ -184,17 +184,9 @@ def update_incident_after_confirmation(incident, kind):
         incident.severity = severity
         incident.save(update_fields=["severity"])
 
-    confirmation_threshold = getattr(
-        settings,
-        "INCIDENT_CONFIRMATION_THRESHOLD",
-        3,
-    )
-
-    restoration_threshold = getattr(
-        settings,
-        "INCIDENT_RESTORATION_THRESHOLD",
-        3,
-    )
+        # Utiliser les seuils configurés dans les paramètres Django
+    confirmation_threshold = settings.CONFIRMATION_THRESHOLD
+    restoration_threshold = settings.INCIDENT_RESTORATION_THRESHOLD
 
     # Confirmation automatique
     if incident.status == Incident.Status.REPORTED and participants >= confirmation_threshold:
