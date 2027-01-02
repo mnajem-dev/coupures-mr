@@ -1,0 +1,31 @@
+{
+  "count": 2,
+  "next": null,
+  "previous": null,
+  "results": [
+    {
+      "id": 15,
+      "operator": "snde",
+      "type": "water",
+      "title": "Réparation d'une conduite",
+      "description": "",
+      "neighborhoods": [{ "id": 1, "name": "Arafat" }],
+      "start_at": "2026-12-26T09:00:00Z",
+      "end_at": "2026-12-26T11:00:00Z",
+      "created_by_id": 8,
+      "is_cancelled": true
+    },
+    {
+      "id": 17,
+      "operator": "somelec",
+      "type": "power",
+      "title": "Travaux sur le réseau",
+      "description": "Remplacement d'un transformateur.",
+      "neighborhoods": [{ "id": 7, "name": "Tevragh Zeina" }, { "id": 4, "name": "Ksar" }],
+      "start_at": "2026-12-28T08:00:00Z",
+      "end_at": "2026-12-28T12:00:00Z",
+      "created_by_id": 7,
+      "is_cancelled": false
+    }
+  ]
+}
